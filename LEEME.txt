@@ -1,4 +1,4 @@
-CUADERNO DE EVALUACIÓN · VERSIÓN WEB (generada desde la versión de escritorio 1.8.0)
+CUADERNO DE EVALUACIÓN · VERSIÓN WEB (generada desde la versión de escritorio 1.9.2)
 ==================================================================================
 
 QUÉ ES
@@ -50,3 +50,20 @@ solo se abren en la versión de escritorio; en la web aparecen como «Solo escri
 Para regenerar desde escritorio: python3 parches-web/aplicar-recursos-1.8.0.py RUTA/version-escritorio
 (y después python3 tutorial/aplicar-tutorial.py). Si el escritorio ya incluye el material en su código,
 el script solo actualiza esos bloques.
+
+INFORME PARA EL ALUMNADO Y NOVEDADES (1.9.2)
+- Criterios → «Informe PDF para el alumnado»: un alumno se abre en otra pestaña para Imprimir →
+  «Guardar como PDF» (activa «Gráficos de fondo»); «Todo el alumnado» descarga un ZIP con un archivo
+  HTML por alumno, listo para abrir e imprimir. También desde el enlace «PDF» de cada alumno y desde
+  Evaluación individualizada.
+- Cada criterio admite una explicación en lenguaje sencillo y consejos para mejorar (a mano o con
+  «Importar explicaciones para el alumnado» y una IA).
+- «Exportar notas a Excel» permite elegir qué incluir (descripciones, Criterios, Evidencias, observaciones).
+- «Importar rúbrica» acepta la rúbrica en forma de tabla (pegada o como CSV/Excel), sin JSON.
+
+CÓMO SE REGENERA DESDE ESCRITORIO (DESDE 1.9.2)
+Con este repositorio clonado junto a la carpeta del escritorio (version-escritorio):
+  1. En version-escritorio:  npm run update:web
+  2. En esta carpeta:        python3 tutorial/aplicar-tutorial.py
+El script de escritorio (tools/update-web.cjs) sustituye solo lo que viene del escritorio y conserva la capa
+web, el tutorial y la ayuda. Detalle en WEB.md del escritorio. Los scripts de parches-web ya no hacen falta.

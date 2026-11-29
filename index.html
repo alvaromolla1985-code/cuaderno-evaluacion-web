@@ -12,7 +12,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuaderno de evaluación</title>
-<!-- Versión web generada desde la versión de escritorio 1.6.3 -->
+<!-- Versión web generada desde la versión de escritorio 1.9.2 -->
 <style>
 :root{--accent:#2563eb;--bg:#f4f6f8;--card:#fff;--text:#172033;--muted:#657084;--line:#dfe4ea;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--shadow:0 8px 24px rgba(15,23,42,.08)}
 *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
@@ -40,6 +40,7 @@ table{border-collapse:separate;border-spacing:0;width:100%} th,td{padding:8px;bo
 .activity-edit{border:1px solid #e6eaf0;border-radius:10px;padding:10px;margin:10px 0;background:#fafbfc}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:180px}
 .criteria-checks{display:flex;gap:6px;flex-wrap:wrap}.checkpill{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;background:#fff}
 .notice{border-left:4px solid var(--accent);background:#eef5ff;padding:10px 12px;border-radius:7px;margin:10px 0}.warn{border-left-color:#d97706;background:#fff7ed}.dangerbox{border-left-color:#b91c1c;background:#fef2f2}
+.link-btn{background:none;border:none;padding:0 0 0 6px;color:var(--accent);cursor:pointer;font:inherit;text-decoration:underline}.report-scope{gap:18px;margin:8px 0}.export-options{display:grid;gap:8px;margin:10px 0}.export-option{display:flex;gap:8px;align-items:flex-start}.criterion-student{margin-top:6px}.criterion-student summary{cursor:pointer;font-size:13px;color:var(--accent)}.student-text-field{display:block;margin:6px 0;font-size:13px}.student-text-field textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:inherit}
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}.modal.open{display:flex}.modal-box{background:#fff;border-radius:14px;max-width:1000px;width:100%;max-height:92vh;overflow:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .rub-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;align-items:stretch}.rub-levels>div{border:1px solid var(--line);padding:7px;border-radius:8px}.rub-choice{cursor:pointer}.rub-choice.selected{outline:2px solid var(--accent);background:#eef5ff}
 .home{padding:24px}.home-head{max-width:1300px;margin:0 auto 18px}.home-grid{max-width:1300px;margin:0 auto}
@@ -428,7 +429,6 @@ button.cal-day{cursor:pointer;color:#1f3557}button.cal-day:focus-visible{outline
   return 'Primero analiza la programación completa adjunta y conviértela a cuaderno-programacion v1. No inventes información. Conserva literalmente códigos y descripciones de criterios, orden de unidades/SDA/temas y profundidad real. No crees sesiones si no existen: listas directas de actividades usan dos niveles; sesiones reales usan tres. Respeta exactamente structure.levels y no inventes niveles intermedios. Unidad → Actividad conserva dos niveles sin sesiones; SDA → Sesión → Actividad conserva tres. evidence e instrument solo pueden aparecer en actividades del último nivel evaluable. No pongas evidence ni instrument en SDA, unidad, tema, bloque, sesión, fase ni ningún otro nivel estructural superior. Si una sesión produce una evidencia evaluable, crea un hijo del nivel actividad y coloca allí título (title), descripción (description), criterios (criteria), evidence e instrument. Los metadatos pedagógicos de niveles superiores van en pedagogy. Conserva los códigos de criterios exactamente. No inventes instrumentos: si no aparece instrumento, omítelo. Si una parte es rechazada por estructura, regenera ESA MISMA PARTE antes de avanzar. No avances de secuencia hasta que la parte actual sea válida. Para otros nombres usa structure.levels (dos o tres niveles). Declara criterios una vez y referencia sus IDs. Usa null solo en campos que lo admitan; en los demás campos opcionales omite el dato ausente. Si faltan datos obligatorios, solicítalos antes de generar el JSON; no los inventes. Devuelve únicamente JSON válido, sin explicaciones fuera del JSON. Si cabe, utiliza un único cuaderno-programacion v1 completo. Si es demasiado extenso, NO devuelvas un error y NO truncas el JSON: utiliza automáticamente cuaderno-programacion-fragment v1. Primera respuesta: initial con course, structure, criterios y metadatos generales; planning puede estar vacío. Usa programmingId estable, fragment.id único, sequence 1, total conocido o null, hasMore true. Cuando el usuario escriba SIGUIENTE, devuelve exclusivamente el siguiente planning fragment válido, con el mismo programmingId y structure, sequence consecutivo, nuevo fragment.id y hasMore false al terminar. No repitas course ni todos los criterios: referencia IDs ya declarados; evaluation.criteria solo incluye criterios nuevos o idénticos necesarios. Mantén IDs estables globalmente únicos. planning añade unidades completas; attachments añade sesiones o actividades nuevas al parentId ya declarado, respetando su profundidad. Para unidades enormes, decláralas primero con children vacío y completa sus hijos en fragmentos posteriores. Cada respuesta es un JSON completo importable por separado: nunca concatenar texto manualmente.\n\nEjemplo breve válido SDA → Sesión → Actividad (ficticio; solo la actividad contiene evidence e instrument):\n'+JSON.stringify(example,null,2)+'\n\nContrato vigente (además: IDs únicos, kind acorde a su profundidad, referencias válidas, sin ciclos ni claves duplicadas, números seguros):\n'+JSON.stringify(definition,null,2)+'\n\nModelos validados:\n'+JSON.stringify(examples(),null,2)+'\n\nContrato complementario de fragmentos:\n'+JSON.stringify(fragmentDefinition,null,2)+'\n\nParte inicial y posterior:\n'+JSON.stringify(fragmentExamples(),null,2)}
  return {definition,validate,normalize,examples,instructions,instruments,fragmentDefinition,validateFragment,fragmentExamples,initialFragment,mergeFragment};
 });
-
 </script>
 <script>/* student-export.js */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.StudentExport=factory()})(globalThis,function(){
@@ -438,7 +438,6 @@ button.cal-day{cursor:pointer;color:#1f3557}button.cal-day:focus-visible{outline
  function csv(values){const quote=s=>'"'+String(s).replace(/"/g,'""')+'"';return '\ufeff'+[headers,...values.map(name=>[name])].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'}
  return {headers,names,csv};
 });
-
 </script>
 <script>/* rubric-contract.js */
 // Portable v2 rubric; v1 and legacy stored rows are adapted without mutating them.
@@ -471,7 +470,34 @@ button.cal-day{cursor:pointer;color:#1f3557}button.cal-day:focus-visible{outline
  function instructions(){return `Extrae exclusivamente la estructura visible de la rúbrica del texto, imagen, captura, PDF, Word, Excel o tabla que adjunto. No inventes filas, niveles, descriptores ni pesos; conserva textos, puntuaciones y orden. Si falta el nombre, solicita aclaración. Si la fuente no indica ponderación, usa weight: null. Nunca inventes ni repartas pesos; lo decidirá el profesor. Usa criterion solo si aparece claramente; si no, null. Es una referencia de origen: no asumas que pertenece al curso actual. Devuelve exclusivamente JSON válido cuaderno-rubrica v2, sin Markdown ni explicaciones, IDs, alumnado, notas ni puntuaciones guardadas. Cada fila contiene levels: una lista de value numérico finito entre 0 y 10 (incluido 0 y decimales), label opcional y description. No repitas valores dentro de una fila y no conviertas la escala a cuatro niveles. Si la fuente está fuera de 0–10, solicita aclaración sin normalizarla.
 Ejemplo: {"format":"cuaderno-rubrica","version":2,"name":"Exposición oral","description":"","rows":[{"label":"Argumentación","weight":null,"criterion":null,"levels":[{"value":10,"label":"Excelente","description":"Precisa"},{"value":0,"label":"No entregado","description":"No realiza la tarea"}]}]}`}
  function equalWeights(count){if(!Number.isInteger(count)||count<1||count>1000)throw Error('Número de filas no válido.');const base=Math.floor(10000/count),remaining=10000%count;return Array.from({length:count},(_,i)=>(base+(i<remaining?1:0))/100)}
- return {descriptors,headers,legacyHeaders,validate,template,external,fromActivity,validateBank,apply,table,fromTable,csv,instructions,clone,equalWeights,levels,validateLevels};
+ // Rúbrica «natural» (cuadrícula): 1.ª columna = indicador; una columna por nivel con la puntuación en la cabecera.
+ const cellText=x=>x===null||x===undefined?'':String(x).replace(/ /g,' ').trim();
+ const plainHeader=s=>cellText(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const shown=v=>String(v).replace('.',',');
+ function gridNumber(x){if(typeof x==='number')return Number.isFinite(x)?x:null;const s=cellText(x).replace(/\s+/g,'');if(!/^\d{1,3}(?:[.,]\d+)?$/.test(s))return null;return Number(s.replace(',','.'))}
+ function headerScore(h){const s=cellText(h);if(!s)return null;const alone=gridNumber(s);if(alone!==null)return {value:alone,label:''};const nums=[...s.matchAll(/\d{1,3}(?:[.,]\d+)?/g)];if(!nums.length||nums.length>2)return null;if(nums.length===2&&!/^\s*(?:-|–|—|a|al|hasta)\s*$/i.test(s.slice(nums[0].index+nums[0][0].length,nums[1].index)))return null;const value=Math.max(...nums.map(m=>Number(m[0].replace(',','.'))));const last=nums.at(-1);let label=(s.slice(0,nums[0].index)+' '+s.slice(last.index+last[0].length)).replace(/\b(?:puntos?|ptos?|pts?|nivel)\b\.?/gi,' ').replace(/[()[\]:=/]/g,' ').replace(/\s+/g,' ').trim().replace(/^[-–—,;\s]+|[-–—,;\s]+$/g,'').replace(/^de\s+|\s+de$/gi,'').trim();return {value,label}}
+ function gridRole(h){const n=plainHeader(h);if(/^(peso|ponderacion|%)/.test(n))return 'weight';if(/^(codigo|cod\b|criterio de evaluacion|criterio de origen|criterio origen|ce\b)/.test(n))return 'origin';return null}
+ function gridWeight(x,line){const s=cellText(x).replace(/\s+/g,'').replace(/%$/,'');if(!s)return null;const n=gridNumber(s);if(n===null)throw Error('Peso no válido en la fila '+line+': «'+cellText(x)+'».');return n}
+ function fromGrid(cells,fallbackName=''){
+  if(!Array.isArray(cells)||!cells.length)throw Error('La tabla está vacía.');if(cells.length>2000)throw Error('La tabla supera 2000 filas.');
+  const rows=cells.map(r=>(Array.isArray(r)?r:[]).map(cellText));rows.forEach(r=>{while(r.length&&!r.at(-1))r.pop()});
+  let header=-1,levels=null,scoreRow=false;
+  for(let i=0;i<Math.min(rows.length,15);i++){const r=rows[i];if(r.length<3)continue;const found=r.map((h,j)=>j>0&&!gridRole(h)?headerScore(h):null);if(found.filter(Boolean).length>=2){header=i;levels=found;break}const next=rows[i+1]||[],below=r.map((h,j)=>j>0&&h&&!gridRole(h)&&gridNumber(next[j])!==null?{value:gridNumber(next[j]),label:h}:null);if(below.filter(Boolean).length>=2&&next.slice(1).every((x,k)=>!x||gridNumber(x)!==null||gridRole(r[k+1]))){header=i;levels=below;scoreRow=true;break}}
+  if(header<0)throw Error('No encuentro la fila de cabecera con las puntuaciones. La primera columna debe tener los indicadores y cada nivel una columna con su puntuación en la cabecera, por ejemplo: Indicador | Excelente (10) | Notable (7,5) | Suficiente (5) | Insuficiente (2,5).');
+  const notes=[],head=rows[header],levelCols=[],seen=new Map();let weightCol=-1,originCol=-1;
+  head.forEach((h,j)=>{if(j===0)return;const role=gridRole(h);if(role==='weight'&&weightCol<0)weightCol=j;else if(role==='origin'&&originCol<0)originCol=j;else if(levels[j]){const v=levels[j].value;if(v>10)throw Error('La puntuación '+shown(v)+' («'+h+'») está fuera de la escala 0–10. Cambia la cabecera a una puntuación entre 0 y 10.');if(seen.has(v))throw Error('Las columnas «'+seen.get(v)+'» y «'+h+'» tienen la misma puntuación ('+shown(v)+'). Cada nivel necesita una puntuación distinta.');seen.set(v,h);levelCols.push(j)}else if(h)notes.push('Se ha ignorado la columna «'+h+'» porque su cabecera no tiene puntuación.')});
+  let name=fallbackName;for(let i=0;i<header;i++){const filled=[...new Set(rows[i].filter(Boolean))];if(filled.length===1){name=filled[0];break}}
+  name=cellText(name).slice(0,200)||'Rúbrica importada';
+  const out=[];
+  for(let i=header+1+(scoreRow?1:0);i<rows.length;i++){const r=rows[i],line=i+1;if(!r.some(Boolean))continue;const label=r[0]||'',filled=levelCols.some(j=>r[j]);if(!label){if(filled)throw Error('La fila '+line+' tiene descriptores pero le falta el nombre del indicador en la primera columna. Si en el original era una celda combinada, repite el nombre o une los textos.');continue}if(!filled){notes.push('Se ha omitido «'+label+'» (fila '+line+') porque no tiene descriptores: parece un título de bloque.');continue}out.push({label,weight:weightCol>=0?gridWeight(r[weightCol],line):null,criterion:originCol>=0&&r[originCol]?r[originCol]:null,levels:levelCols.map(j=>({value:levels[j].value,label:levels[j].label,description:r[j]||''}))})}
+  if(!out.length)throw Error('No hay indicadores con descriptores debajo de la cabecera.');
+  const max=Math.max(...levelCols.map(j=>levels[j].value));if(max<10)notes.push('La puntuación más alta es '+shown(max)+': con esta rúbrica la nota máxima será '+shown(max)+'. Si tu escala es otra (por ejemplo, de 1 a 4), cambia antes las cabeceras a la escala 0–10.');
+  return {data:validate({format:'cuaderno-rubrica',version:2,name,description:'',rows:out}),notes};
+ }
+ function fromCells(cells,fallbackName=''){const first=JSON.stringify((cells?.[0]||[]).map(cellText));if(first===JSON.stringify(headers)||first===JSON.stringify(legacyHeaders))return {data:fromTable(cells),notes:[]};return fromGrid(cells,fallbackName)}
+ function detectDelimiter(text){const counts={'\t':0,';':0,',':0};let quoted=false;String(text??'').replace(/^﻿/,'').split(/\r\n|\r|\n/).filter(l=>l.trim()).slice(0,5).forEach(line=>{for(const ch of line){if(ch==='"')quoted=!quoted;else if(!quoted&&ch in counts)counts[ch]++}});const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];return best[1]?best[0]:','}
+ function decodeText(bytes){try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{return new TextDecoder('windows-1252').decode(bytes)}}
+ return {descriptors,headers,legacyHeaders,validate,template,external,fromActivity,validateBank,apply,table,fromTable,csv,instructions,clone,equalWeights,levels,validateLevels,fromGrid,fromCells,detectDelimiter,decodeText,headerScore};
 });
 </script>
 <script>/* rubric-ui.js */
@@ -559,12 +585,13 @@ function blankBankRow(){return {label:'Nuevo indicador',weight:1,originCriterion
 function openBankEditor(id=null){const item=id?getRubricBank().find(t=>t.id===id):{name:'Nueva rúbrica',description:'',rows:[blankBankRow()]};if(!item)return;RB_EDITOR={id,template:RubricContract.template(RubricContract.external(item)),before:dataFingerprint(APP)};renderBankEditor()}
 function renderBankEditor(){const t=RB_EDITOR.template;openModal(`<h2>Editar plantilla del banco</h2><p>Editar esta plantilla no cambia actividades ya creadas. El criterio de origen es solo una referencia.</p><input aria-label="Nombre de plantilla" value="${esc(t.name)}" oninput="RB_EDITOR.template.name=this.value"><textarea aria-label="Descripción de plantilla" oninput="RB_EDITOR.template.description=this.value">${esc(t.description)}</textarea>${t.rows.map((r,i)=>`<div class="card"><input aria-label="Fila ${i+1}" value="${esc(r.label)}" oninput="RB_EDITOR.template.rows[${i}].label=this.value"><input type="number" min="0" step="any" aria-label="Peso fila ${i+1}" value="${r.weight??''}" oninput="RB_EDITOR.template.rows[${i}].weight=this.value.trim()===''?null:Number(this.value)"><input aria-label="Referencia origen ${i+1}" value="${esc(r.originCriterion??'')}" oninput="RB_EDITOR.template.rows[${i}].originCriterion=this.value||null">${bankLevelEditor(r,i)}<button class="btn danger" onclick="RB_EDITOR.template.rows.splice(${i},1);renderBankEditor()">Eliminar fila</button></div>`).join('')}<div class="toolbar"><button class="btn" onclick="RB_EDITOR.template.rows.push(blankBankRow());renderBankEditor()">Añadir fila</button><button class="btn primary" onclick="commitBankEditor()">Guardar plantilla</button><button class="btn" onclick="openRubricBank(RB_CONTEXT?.aid||null)">Cancelar</button></div>`)}
 async function commitBankEditor(){const editor=RB_EDITOR;try{if(!editor||editor.before!==dataFingerprint(APP))throw Error('Los datos cambiaron. Abre de nuevo la plantilla.');const neutral=RubricContract.template(RubricContract.external(editor.template));let result;if(editor.id)result=await changeRubricBank(bank=>{const index=bank.findIndex(t=>t.id===editor.id);if(index<0)throw Error('Plantilla inexistente.');bank[index]={id:editor.id,...neutral}},'editar plantilla del banco');else result=await saveRubricTemplate(neutral,neutral.name);if(result.ok){RB_EDITOR=null;openRubricBank(RB_CONTEXT?.aid||null)}return result}catch(e){alert(e.message);return {ok:false,error:e.message}}}
-function openRubricImport(aid=null){RB_CONTEXT=aid?{courseId:course().id,aid}:null;RB_DRAFT=null;openModal(`${modalTitle('Importar rúbrica','rubric')}<p>Pega cuaderno-rubrica v2 (también admite v1) o selecciona JSON, CSV UTF-8 o XLSX (hoja Rúbrica). Los criterios importados son solo referencias, nunca se asignan automáticamente.</p><textarea id="rubricJson" aria-label="JSON de rúbrica" rows="8"></textarea><div class="toolbar"><button class="btn primary" onclick="previewRubricJson()">Previsualizar rúbrica</button><button class="btn" onclick="rubricFilePick()">Seleccionar archivo de rúbrica</button><button class="btn" onclick="closeModal()">Cancelar</button></div><div id="rubricImportStatus" role="status"></div>`)}
-function previewRubricJson(){try{const text=document.getElementById('rubricJson').value;if(text.length>4000000)throw Error('El JSON supera 4 millones de caracteres.');return openRubricMapping(RubricContract.template(parseImportJson(text)),RB_CONTEXT?.aid||null)}catch(e){document.getElementById('rubricImportStatus').textContent='No se ha importado la rúbrica: '+e.message;return {ok:false,error:e.message}}}
-function rubricFilePick(){const input=document.createElement('input');input.type='file';input.accept='.json,.csv,.xlsx';input.onchange=()=>{const file=input.files[0];if(!file)return;if(file.size>4000000){alert('El archivo supera 4 MB.');return}const reader=new FileReader();reader.onerror=()=>alert('No se pudo leer el archivo.');reader.onload=async()=>{try{let data;if(/\.xlsx$/i.test(file.name)){const result=await window.desktopAPI.importarRubricaExcel(Array.from(new Uint8Array(reader.result)));if(!result?.ok)throw Error(result?.error||'No se pudo leer Excel.');data=result.data}else{const text=new TextDecoder('utf-8',{fatal:true}).decode(reader.result);data=/\.csv$/i.test(file.name)?RubricContract.fromTable(parseStudentTable(text,',').rows.map(r=>r.cells)):parseImportJson(text)}openRubricMapping(RubricContract.template(data),RB_CONTEXT?.aid||null)}catch(e){alert('No se ha importado la rúbrica: '+e.message)}};reader.readAsArrayBuffer(file)};input.click()}
+function openRubricImport(aid=null){RB_CONTEXT=aid?{courseId:course().id,aid}:null;RB_DRAFT=null;openModal(`${modalTitle('Importar rúbrica','rubric')}<p>Pega aquí la tabla de tu rúbrica copiada desde Excel, Word o Google Docs, o selecciona un archivo CSV o Excel. La primera columna debe tener los indicadores y cada nivel, una columna con su puntuación en la cabecera; por ejemplo: <i>Indicador | Excelente (10) | Notable (7,5) | Suficiente (5) | Insuficiente (2,5)</i>. Opcionalmente, una columna <i>Peso</i>. También se admite el JSON cuaderno-rubrica. Los criterios nunca se asignan automáticamente: los eliges en el paso siguiente.</p><label>Nombre de la rúbrica (opcional)<input id="rubricImportName" aria-label="Nombre de la rúbrica importada" placeholder="Si lo dejas vacío, se usa el título de la tabla o del archivo"></label><textarea id="rubricJson" aria-label="JSON de rúbrica" rows="8" placeholder="Pega aquí la tabla (o el JSON)"></textarea><div class="toolbar"><button class="btn primary" onclick="previewRubricJson()">Previsualizar rúbrica</button><button class="btn" onclick="rubricFilePick()">Seleccionar archivo de rúbrica</button><button class="btn" onclick="closeModal()">Cancelar</button></div><div id="rubricImportStatus" role="status"></div>`)}
+function rubricFromText(text,name){return RubricContract.fromCells(parseStudentTable(text,RubricContract.detectDelimiter(text)).rows.map(r=>r.cells),name)}
+function previewRubricJson(){try{const text=document.getElementById('rubricJson').value,name=String(document.getElementById('rubricImportName')?.value||'').trim();if(text.length>4000000)throw Error('El texto supera 4 millones de caracteres.');if(/^\s*[{[]/.test(text))return openRubricMapping(RubricContract.template(parseImportJson(text)),RB_CONTEXT?.aid||null);if(!text.trim())throw Error('Pega la tabla de la rúbrica o su JSON.');const read=rubricFromText(text,name||'Rúbrica pegada');if(name)read.data.name=name.slice(0,200);return openRubricMapping(RubricContract.template(read.data),RB_CONTEXT?.aid||null,read.notes)}catch(e){document.getElementById('rubricImportStatus').textContent='No se ha importado la rúbrica: '+e.message;return {ok:false,error:e.message}}}
+function rubricFilePick(){const input=document.createElement('input');input.type='file';input.accept='.json,.csv,.txt,.xlsx';input.onchange=()=>{const file=input.files[0];if(!file)return;if(file.size>4000000){alert('El archivo supera 4 MB.');return}const reader=new FileReader();reader.onerror=()=>alert('No se pudo leer el archivo.');reader.onload=async()=>{try{let read;const base=file.name.replace(/\.[^.]+$/,'');if(/\.xlsx$/i.test(file.name)){const result=await window.desktopAPI.importarRubricaExcel(Array.from(new Uint8Array(reader.result)),base);if(!result?.ok)throw Error(result?.error||'No se pudo leer Excel.');read={data:result.data,notes:result.notes||[]}}else{const text=RubricContract.decodeText(reader.result);read=/\.(csv|txt)$/i.test(file.name)?rubricFromText(text,base):{data:parseImportJson(text),notes:[]}}openRubricMapping(RubricContract.template(read.data),RB_CONTEXT?.aid||null,read.notes)}catch(e){alert('No se ha importado la rúbrica: '+e.message)}};reader.readAsArrayBuffer(file)};input.click()}
 async function copyRubricInstructions(){const text=RubricContract.instructions(),el=document.getElementById('rubricImportStatus');try{await navigator.clipboard.writeText(text);el.textContent='Instrucciones copiadas. Adjunta el documento a la IA externa; la aplicación no envía datos.';return {ok:true}}catch(e){el.innerHTML=`<p>Copia manualmente:</p><textarea aria-label="Instrucciones de rúbrica para IA">${esc(text)}</textarea>`;return {ok:false}}}
-function openRubricMapping(template,aid=null){const neutral=RubricContract.template(RubricContract.external(template));const c=aid?course():null,ac=aid?findActivity(c,aid)?.ac:null;if(aid&&(!ac||!indicatorInstrument(ac)))throw Error('Selecciona una actividad con instrumento Rúbrica o Lista de cotejo.');RB_DRAFT={template:neutral,aid,courseId:c?.id||null,before:dataFingerprint(APP),assignments:neutral.rows.map(()=>''),saved:false};renderRubricMapping();return {ok:true,preview:true}}
-function renderRubricMapping(){const d=RB_DRAFT,c=d.aid?course():null,ac=d.aid?findActivity(c,d.aid)?.ac:null;if(d.aid&&(!ac||c.id!==d.courseId)){alert('El curso o actividad cambió. Vuelve a importar.');return}const allowed=ac?rubricAllowedCriteria(c,ac):[];openModal(`<h2>Previsualizar y mapear rúbrica</h2>${rubricPedagogicalPreview(d.template)}${rubricWeightsPanel()}<p>Ningún criterio se ha asignado automáticamente. Solo se ofrecen criterios del curso actual ya asociados a esta actividad. Sin criterio asociado es válido.</p>${d.aid?`<div class="table-wrap"><table id="rubricMapping"><thead><tr><th>Fila</th><th>Criterio de origen</th><th>Criterio en este curso</th></tr></thead><tbody>${d.template.rows.map((r,i)=>`<tr><td>${esc(r.label)}</td><td>${esc(r.originCriterion??'Sin referencia')}</td><td><select id="rubricMap-${i}" aria-label="Asignar criterio fila ${i+1}" onchange="RB_DRAFT.assignments[${i}]=this.value"><option value="">Sin criterio asociado</option>${allowed.map(cr=>`<option value="${esc(cr.code)}" ${d.assignments[i]===cr.code?'selected':''}>${esc(criterionLabel(c,cr.code))} · ${esc(cr.description)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:''}<div class="toolbar">${d.aid?'<button id="applyRubricButton" class="btn primary" onclick="applyRubricDraft()">Aplicar rúbrica</button>':''}<button class="btn" onclick="saveRubricDraftToBank()" ${d.saved?'disabled':''}>Guardar en banco</button><button class="btn" onclick="RB_DRAFT=null;closeModal()">Cancelar</button></div><div id="rubricDraftStatus" role="status"></div>`);refreshDraftWeightControls()}
+function openRubricMapping(template,aid=null,notes=[]){const neutral=RubricContract.template(RubricContract.external(template));const c=aid?course():null,ac=aid?findActivity(c,aid)?.ac:null;if(aid&&(!ac||!indicatorInstrument(ac)))throw Error('Selecciona una actividad con instrumento Rúbrica o Lista de cotejo.');RB_DRAFT={template:neutral,aid,courseId:c?.id||null,before:dataFingerprint(APP),assignments:neutral.rows.map(()=>''),saved:false,notes:Array.isArray(notes)?notes:[]};renderRubricMapping();return {ok:true,preview:true}}
+function renderRubricMapping(){const d=RB_DRAFT,c=d.aid?course():null,ac=d.aid?findActivity(c,d.aid)?.ac:null;if(d.aid&&(!ac||c.id!==d.courseId)){alert('El curso o actividad cambió. Vuelve a importar.');return}const allowed=ac?rubricAllowedCriteria(c,ac):[];openModal(`<h2>Previsualizar y mapear rúbrica</h2>${(d.notes||[]).map(n=>`<div class="notice warn">${esc(n)}</div>`).join('')}${rubricPedagogicalPreview(d.template)}${rubricWeightsPanel()}<p>Ningún criterio se ha asignado automáticamente. Solo se ofrecen criterios del curso actual ya asociados a esta actividad. Sin criterio asociado es válido.</p>${d.aid?`<div class="table-wrap"><table id="rubricMapping"><thead><tr><th>Fila</th><th>Criterio de origen</th><th>Criterio en este curso</th></tr></thead><tbody>${d.template.rows.map((r,i)=>`<tr><td>${esc(r.label)}</td><td>${esc(r.originCriterion??'Sin referencia')}</td><td><select id="rubricMap-${i}" aria-label="Asignar criterio fila ${i+1}" onchange="RB_DRAFT.assignments[${i}]=this.value"><option value="">Sin criterio asociado</option>${allowed.map(cr=>`<option value="${esc(cr.code)}" ${d.assignments[i]===cr.code?'selected':''}>${esc(criterionLabel(c,cr.code))} · ${esc(cr.description)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:''}<div class="toolbar">${d.aid?'<button id="applyRubricButton" class="btn primary" onclick="applyRubricDraft()">Aplicar rúbrica</button>':''}<button class="btn" onclick="saveRubricDraftToBank()" ${d.saved?'disabled':''}>Guardar en banco</button><button class="btn" onclick="RB_DRAFT=null;closeModal()">Cancelar</button></div><div id="rubricDraftStatus" role="status"></div>`);refreshDraftWeightControls()}
 function rubricActivityHasScores(c,aid){return Object.entries(c.grades).some(([key,value])=>key.split('|')[1]===aid&&value!==''&&value!==null&&value!==undefined)||Object.entries(c.rubricScores).some(([key,values])=>key.split('|')[1]===aid&&Object.keys(values).length>0)}
 async function applyRubricDraft(confirmed=false){try{const d=RB_DRAFT,c=course(),ac=d?.aid?findActivity(c,d.aid)?.ac:null;if(!d||!ac||c.id!==d.courseId||APP.selectedCourseId!==d.courseId||d.before!==dataFingerprint(APP)||!indicatorInstrument(ac))throw Error('Los datos, curso o actividad cambiaron. Vuelve a previsualizar.');if(rubricActivityHasScores(c,d.aid))throw Error('Esta actividad ya está evaluada. Se bloquea la sustitución para conservar todas las notas y puntuaciones.');d.assignments=d.assignments.map((value,i)=>document.getElementById('rubricMap-'+i)?.value??value);const rubric=RubricContract.apply(d.template,d.assignments,rubricAllowedCriteria(c,ac).map(cr=>cr.code),uid);if(ac.rubric?.rows?.length&&!confirmed){askConfirm('Sustituir rúbrica','Esta actividad ya tiene una rúbrica. ¿Quieres sustituirla? Se reemplazarán sus filas. No hay puntuaciones ni notas que puedan perderse.',()=>applyRubricDraft(true),()=>renderRubricMapping());return {ok:false,confirmation:true}}const result=await changeCourse(target=>{findActivity(target,d.aid).ac.rubric=rubric},'aplicar rúbrica');if(result.ok){RB_DRAFT=null;closeModal()}return result}catch(e){alert('Las rúbricas no se han cambiado: '+e.message);return {ok:false,error:e.message}}}
 async function saveRubricDraftToBank(){const d=RB_DRAFT;if(!d||d.before!==dataFingerprint(APP)){alert('Los datos cambiaron. Vuelve a importar.');return {ok:false}}const result=await saveRubricTemplate(d.template,d.template.name);if(result.ok){d.before=dataFingerprint(APP);d.saved=true;document.getElementById('rubricDraftStatus').textContent='Plantilla guardada en el banco. Puedes aplicarla a la actividad sin volver a importar.'}return result}
@@ -573,7 +600,6 @@ function openRubricExportBank(id){const t=getRubricBank().find(x=>x.id===id);if(
 function openRubricExport(template){RB_EXPORT=RubricContract.external(template);openModal(`<h2>Exportar rúbrica</h2><p>${esc(RB_EXPORT.name)}. Solo estructura pedagógica, sin alumnado, notas ni puntuaciones.</p><div class="toolbar"><button class="btn primary" onclick="exportRubricFormat('xlsx')">Excel (.xlsx)</button><button class="btn" onclick="exportRubricFormat('csv')">CSV</button><button class="btn" onclick="exportRubricFormat('json')">JSON</button><button class="btn" onclick="copyRubricJson()">Copiar JSON</button><button class="btn" onclick="closeModal()">Cerrar</button></div><div id="rubricExportStatus" role="status"></div>`)}
 async function exportRubricFormat(format){try{if(!RB_EXPORT)throw Error('Selecciona una rúbrica.');const data=RubricContract.validate(RB_EXPORT);if(format==='json')download('rubrica.json',JSON.stringify(data,null,2));else if(format==='csv')download('rubrica.csv',RubricContract.csv(data),'text/csv;charset=utf-8');else if(format==='xlsx'){const result=await window.desktopAPI.exportarRubricaExcel(data);if(!result?.ok)throw Error(result?.error||'No se confirmó Excel.');download('rubrica.xlsx',new Uint8Array(result.bytes),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}else throw Error('Formato desconocido.');return {ok:true}}catch(e){document.getElementById('rubricExportStatus').textContent='No se pudo exportar: '+e.message;return {ok:false,error:e.message}}}
 async function copyRubricJson(){try{await navigator.clipboard.writeText(JSON.stringify(RubricContract.validate(RB_EXPORT),null,2));document.getElementById('rubricExportStatus').textContent='JSON copiado.';return {ok:true}}catch(e){document.getElementById('rubricExportStatus').innerHTML=`<p>Copia manualmente:</p><textarea aria-label="JSON para copiar">${esc(JSON.stringify(RB_EXPORT,null,2))}</textarea>`;return {ok:false}}}
-
 </script>
 <script>/* individual-model.js */
 /* Local, deterministic follow-up model. Existing grades/comments are never migrated. */
@@ -852,7 +878,6 @@ async function copyRubricJson(){try{await navigator.clipboard.writeText(JSON.str
   }
   return {defaults,ABSENCE,BANDS,date,state,ensure,validate,activities,sessions,observations,inPeriod,select,evidence,absences,absenceSummary,addNotes,cleanup,analyze,generate};
 });
-
 </script>
 <script>/* calendar-model.js */
 /* Calendar of the programme. Dates of ordinary sessions are never stored: they are computed by placing the
@@ -1124,7 +1149,6 @@ ${JSON.stringify(data,null,1)}`;
   function exportSchool(s){return {format:'cuaderno-calendario-escolar',version:1,...(s.name?{name:s.name}:{}),start:s.start,end:s.end,nonTeaching:s.nonTeaching}}
   return {NO_SESSION_KINDS,FOLLOW_KINDS,followUp,followUpText,followUpForAi,TERM_MODES,FINAL_MODES,validateEvaluations,proposeBlocks,KINDS,STATUSES,STATUS_LABELS,WEEKDAYS,normalizeYear,yearOfDate,validateSchools,iso,addDays,weekday,validateSchool,validateCourse,blank,hasSessions,sessions,teachingDays,plan,storedDate,fixedDate,prune,parseSchool,exportSchool};
 });
-
 </script>
 <script>/* resource-model.js */
 /* Recursos (material) de una materia: enlaces a archivos, carpetas, páginas web y notas breves.
@@ -1837,7 +1861,7 @@ function renderIndividual(c){
  shell(`<section class="individual"><h1>Evaluación individualizada</h1><p class="muted">${esc(c.subject||c.name)} · ${esc(c.year||'Curso escolar sin indicar')}</p>
  <div class="toolbar"><label>Buscar alumnado<input type="text" aria-label="Buscar alumnado en ficha" oninput="filterIndividualStudents(this.value)"></label><label>Alumno<select id="individualStudent" aria-label="Alumno de la ficha" onchange="individualSet('studentId',this.value)">${individualOptions(c.students,v.studentId,s=>s.name)}</select></label>
  <button class="btn" ${index<=0?'disabled':''} onclick="individualMove(-1)">Alumno anterior</button><button class="btn" ${index<0||index>=c.students.length-1?'disabled':''} onclick="individualMove(1)">Alumno siguiente</button>${individualPeriodControl(c,v)}</div>
- ${st?`<h2>${esc(st.name)}</h2><div class="grid metrics"><div class="card metric"><strong>${fmt(globalScore(c,st.id))}</strong><span>Evaluación actual · curso completo</span></div><div class="card metric"><strong>${new Set(done.map(x=>x.activityId)).size}</strong><span>Evidencias evaluadas en el periodo</span></div><div class="card metric"><strong>${notes.length}</strong><span>Observaciones en el periodo</span></div><div class="card metric"><strong>${new Set(done.map(x=>x.criterion)).size} / ${c.criteria.length}</strong><span>Criterios con evidencias en el periodo</span></div><div class="card metric ${missed.length?'has-absences':''}"><strong>${missed.length}</strong><span>Faltas en el periodo</span></div></div>
+ ${st?`<div class="row"><h2>${esc(st.name)}</h2>${c.criteria.length?`<button class="btn small right" onclick="openStudentReport(${jsArg(st.id)})">Informe PDF por criterios</button>`:''}</div><div class="grid metrics"><div class="card metric"><strong>${fmt(globalScore(c,st.id))}</strong><span>Evaluación actual · curso completo</span></div><div class="card metric"><strong>${new Set(done.map(x=>x.activityId)).size}</strong><span>Evidencias evaluadas en el periodo</span></div><div class="card metric"><strong>${notes.length}</strong><span>Observaciones en el periodo</span></div><div class="card metric"><strong>${new Set(done.map(x=>x.criterion)).size} / ${c.criteria.length}</strong><span>Criterios con evidencias en el periodo</span></div><div class="card metric ${missed.length?'has-absences':''}"><strong>${missed.length}</strong><span>Faltas en el periodo</span></div></div>
  <p class="muted">El periodo filtra el historial, no la nota de evaluación actual. Los registros sin fecha verificable se consultan en «Curso completo».</p>
  <div class="toolbar" role="tablist" aria-label="Ficha individual">${tabs.map(t=>`<button class="btn ${v.tab===t?'primary':''}" role="tab" aria-selected="${v.tab===t}" onclick="individualSet('tab',${jsArg(t)})">${esc(t)}</button>`).join('')}</div>
  <div role="tabpanel">${v.tab==='Calificaciones'?individualGrades(c,grades):v.tab==='Progreso'?individualProgress(c,grades):v.tab==='Informe cualitativo'?individualReports(c):v.tab==='Faltas'?individualAbsences(c,missed):individualObservations(c)}</div>`:'<div class="empty">Añade alumnado a la materia para consultar su ficha.</div>'}</section>`);
@@ -2008,7 +2032,256 @@ async function copyIndividualReport(){
 window.addEventListener('beforeunload',event=>{
  if([...INDIVIDUAL_VIEWS.values()].some(v=>v.draft?.dirty)){event.preventDefault();event.returnValue='Hay un informe sin guardar.'}
 });
+</script>
+<script>/* student-report-html.js */
+// Informe del alumnado: valida el modelo de studentReportModel y genera un HTML autónomo (CSS y
+// gráficos SVG en línea, sin scripts ni recursos externos) listo para imprimir a PDF.
+// UMD: lo usa el proceso principal de escritorio y podrá reutilizarlo la versión web.
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.StudentReportHtml=factory()})(globalThis,function(){
+ 'use strict';
+ const LIMITS={text:20000,list:2000,criteria:300,total:6000000,depth:8};
+ const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ function fail(message){throw new Error('Informe no válido: '+message)}
+ // Only plain JSON data: no functions, no huge strings, bounded depth and size.
+ function plainData(x,depth=0,budget={size:0}){
+  if(depth>LIMITS.depth)fail('estructura demasiado profunda');
+  if(x===null||typeof x==='boolean')return;
+  if(typeof x==='number'){if(!Number.isFinite(x))fail('número no finito');return}
+  if(typeof x==='string'){if(x.length>LIMITS.text)fail('texto demasiado largo');budget.size+=x.length;if(budget.size>LIMITS.total)fail('informe demasiado grande');return}
+  if(Array.isArray(x)){if(x.length>LIMITS.list)fail('lista demasiado larga');x.forEach(v=>plainData(v,depth+1,budget));return}
+  if(!object(x)||Object.getPrototypeOf(x)!==Object.prototype&&Object.getPrototypeOf(x)!==null)fail('valor no permitido');
+  Object.values(x).forEach(v=>plainData(v,depth+1,budget));
+ }
+ const str=(x,label)=>{if(typeof x!=='string')fail(label);return x},score=(x,label)=>{if(x!==null&&!(typeof x==='number'&&x>=0&&x<=10))fail(label);return x};
+ function validate(m){
+  plainData(m);
+  if(!object(m)||!object(m.course)||!object(m.student)||!object(m.evaluation)||!object(m.global)||!Array.isArray(m.criteria))fail('estructura');
+  str(m.student.name,'nombre del alumno/a');str(m.course.name,'materia');str(m.evaluation.label,'evaluación');str(m.generatedOn,'fecha');
+  if(m.course.accent!==undefined&&!/^#[0-9a-f]{6}$/i.test(m.course.accent))fail('color');
+  score(m.global.score,'nota global');if(!Array.isArray(m.global.breakdown)||!Array.isArray(m.global.terms||[]))fail('desglose');
+  if(m.criteria.length>LIMITS.criteria)fail('demasiados criterios');
+  m.criteria.forEach(cr=>{
+   if(!object(cr)||!object(cr.evidence)||!Array.isArray(cr.trace)||!Array.isArray(cr.evolution)||!Array.isArray(cr.recommendations)||!Array.isArray(cr.tips))fail('criterio');
+   str(cr.label,'código del criterio');str(cr.description,'descripción del criterio');score(cr.score,'nota del criterio');
+   ['programmed','done','pending','graded','missing','recoveries'].forEach(k=>{if(!Number.isInteger(cr.evidence[k])||cr.evidence[k]<0)fail('recuento de evidencias')});
+   cr.evolution.forEach(e=>{score(e.grade,'evolución');score(e.cumulative,'evolución')});cr.trace.forEach(t=>score(t.grade,'nota de evidencia'));
+  });
+  if(!Array.isArray(m.observations))fail('observaciones');
+  return m;
+ }
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ // Same rule as the app: grades are truncated, never rounded.
+ const trunc=v=>Math.trunc(Number((v*100).toPrecision(12)))/100;
+ const num=(v,n=2)=>Number.isFinite(v)?trunc(v).toFixed(n).replace('.',','):'—';
+ const pct=v=>Number.isFinite(v)?num(v).replace(/,00$/,'')+' %':'—';
+ const date=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:''};
+ const BANDS=[{min:9,label:'Sobresaliente',color:'#0f766e',soft:'#ccfbf1'},{min:7,label:'Notable',color:'#15803d',soft:'#dcfce7'},{min:6,label:'Bien',color:'#a16207',soft:'#fef9c3'},{min:5,label:'Suficiente',color:'#c2410c',soft:'#ffedd5'},{min:0,label:'Insuficiente',color:'#b91c1c',soft:'#fee2e2'}];
+ const NONE={label:'Sin nota',color:'#64748b',soft:'#f1f5f9'};
+ const band=v=>Number.isFinite(v)?BANDS.find(b=>v>=b.min):NONE;
+ const SERIES=['#2563eb','#7c3aed','#db2777','#ea580c','#0891b2','#65a30d','#ca8a04','#4f46e5','#0d9488','#be123c','#9333ea','#0284c7'];
+ const plural=(n,one,many)=>n+' '+(n===1?one:many);
 
+ // ---------- Gráficos SVG ----------
+ function gauge(v,size=150){
+  const r=58,c=2*Math.PI*r,b=band(v),part=Number.isFinite(v)?Math.max(0,Math.min(1,v/10)):0;
+  return `<svg class="gauge" width="${size}" height="${size}" viewBox="0 0 150 150" role="img" aria-label="Nota ${esc(num(v))}"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="16"/>${part?`<circle cx="75" cy="75" r="${r}" fill="none" stroke="${b.color}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${(c*part).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 75 75)"/>`:''}<text x="75" y="78" text-anchor="middle" font-size="34" font-weight="700" fill="#0f172a">${esc(num(v))}</text><text x="75" y="102" text-anchor="middle" font-size="12" fill="#64748b">sobre 10</text></svg>`;
+ }
+ function criteriaBars(criteria){
+  const row=28,left=118,width=400,h=criteria.length*row+40,x=v=>left+width*v/10;
+  const ticks=[0,2,4,6,8,10].map(t=>`<line x1="${x(t)}" y1="6" x2="${x(t)}" y2="${h-22}" stroke="#e2e8f0"/><text x="${x(t)}" y="${h-8}" font-size="10" text-anchor="middle" fill="#64748b">${t}</text>`).join('');
+  const bars=criteria.map((cr,i)=>{const y=16+i*row,b=band(cr.score),w=Number.isFinite(cr.score)?Math.max(2,width*cr.score/10):0,name=cr.label.length>16?cr.label.slice(0,15)+'…':cr.label;
+   return `<text x="${left-8}" y="${y+14}" font-size="11.5" text-anchor="end" fill="#0f172a" font-weight="600">${esc(name)}</text>${w?`<rect x="${left}" y="${y+2}" width="${w.toFixed(1)}" height="17" rx="4" fill="${b.color}"/><text x="${(left+w+6).toFixed(1)}" y="${y+15}" font-size="11" fill="#0f172a" font-weight="700">${esc(num(cr.score))}</text>`:`<text x="${left+6}" y="${y+15}" font-size="11" fill="#64748b" font-style="italic">Sin nota todavía</text>`}`}).join('');
+  return `<svg class="chart" width="100%" viewBox="0 0 560 ${h}" role="img" aria-label="Nota de cada criterio">${ticks}<line x1="${x(5)}" y1="10" x2="${x(5)}" y2="${h-22}" stroke="#0f172a" stroke-dasharray="4 3"/><text x="${x(5)+4}" y="9" font-size="9" fill="#0f172a">aprobado</text>${bars}</svg>`;
+ }
+ function contributionBar(global){
+  const parts=global.breakdown.filter(p=>Number.isFinite(p.points)),W=520,x0=20,unit=W/10;let x=x0;
+  const segs=parts.map((p,i)=>{const w=p.points*unit,color=SERIES[i%SERIES.length],s=`<rect x="${x.toFixed(1)}" y="14" width="${Math.max(0,w).toFixed(1)}" height="30" fill="${color}"/>${w>38?`<text x="${(x+w/2).toFixed(1)}" y="33" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="700">${esc(p.label.length>8?p.label.slice(0,7)+'…':p.label)}</text>`:''}`;x+=w;return s}).join('');
+  const ticks=[0,2,4,5,6,8,10].map(t=>`<line x1="${x0+t*unit}" y1="46" x2="${x0+t*unit}" y2="52" stroke="#94a3b8"/><text x="${x0+t*unit}" y="64" font-size="10" text-anchor="middle" fill="#64748b">${t}</text>`).join('');
+  const legend=parts.map((p,i)=>`<span class="legend-item"><i style="background:${SERIES[i%SERIES.length]}"></i>${esc(p.label)}: <b>${esc(num(p.points))}</b> puntos</span>`).join('');
+  return `<svg class="chart" width="100%" viewBox="0 0 560 70" role="img" aria-label="Aportación de cada criterio a la nota"><rect x="${x0}" y="14" width="${W}" height="30" rx="6" fill="#f1f5f9"/>${segs}${ticks}</svg><div class="legend">${legend||'<span class="muted">Todavía no hay criterios con nota.</span>'}</div>`;
+ }
+ function termColumns(terms){
+  const list=terms.filter(t=>t&&typeof t.label==='string');if(!list.length||!list.some(t=>Number.isFinite(t.score)))return '';
+  const H=100,bw=Math.min(70,360/list.length),gap=30,W=list.length*(bw+gap)+gap;
+  const cols=list.map((t,i)=>{const x=gap+i*(bw+gap),b=band(t.score),h=Number.isFinite(t.score)?Math.max(2,(H-30)*t.score/10):0,y=H-10-h;
+   return `${h?`<rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="5" fill="${b.color}"/><text x="${x+bw/2}" y="${(y-4).toFixed(1)}" font-size="11" text-anchor="middle" font-weight="700" fill="#0f172a">${esc(num(t.score))}</text>`:`<text x="${x+bw/2}" y="${H-14}" font-size="10" text-anchor="middle" fill="#64748b">sin nota</text>`}<text x="${x+bw/2}" y="${H+6}" font-size="10" text-anchor="middle" fill="#334155">${esc(t.label.length>16?t.label.slice(0,15)+'…':t.label)}</text>`}).join('');
+  return `<svg class="chart terms" width="${Math.min(560,W)}" viewBox="0 0 ${W} ${H+12}" role="img" aria-label="Nota por evaluación"><line x1="0" y1="${H-10}" x2="${W}" y2="${H-10}" stroke="#cbd5e1"/>${cols}</svg>`;
+ }
+ function evolutionChart(points,accent){
+  const n=points.length,W=540,H=160,l=34,r=14,t=16,b=26,iw=W-l-r,ih=H-t-b,bw=Math.max(6,Math.min(26,iw/n*0.45)),pad=bw/2+12,X=i=>l+pad+(n===1?(iw-2*pad)/2:(iw-2*pad)*i/(n-1)),Y=v=>t+ih*(1-v/10);
+  const grid=[0,2.5,5,7.5,10].map(v=>`<line x1="${l}" y1="${Y(v)}" x2="${W-r}" y2="${Y(v)}" stroke="${v===5?'#0f172a':'#e2e8f0'}" ${v===5?'stroke-dasharray="4 3"':''}/><text x="${l-6}" y="${Y(v)+3}" font-size="9.5" text-anchor="end" fill="#64748b">${num(v).replace(/,00$/,'').replace(',50',',5')}</text>`).join('');
+   const bars=points.map((p,i)=>{const bd=band(p.grade);return `<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Y(p.grade).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(0)-Y(p.grade)).toFixed(1)}" rx="3" fill="${bd.soft}" stroke="${bd.color}"/><text x="${X(i).toFixed(1)}" y="${H-8}" font-size="9.5" text-anchor="middle" fill="#334155">E${i+1}</text>`}).join('');
+  const line=points.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p.cumulative).toFixed(1)}`).join(' ');
+  const dots=points.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.cumulative).toFixed(1)}" r="3.6" fill="#fff" stroke="${accent}" stroke-width="2"/>`).join('');
+  const last=points.at(-1);
+  return `<svg class="chart" width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de la nota del criterio">${grid}${bars}<path d="${line}" fill="none" stroke="${accent}" stroke-width="2.5"/>${dots}<text x="${X(n-1).toFixed(1)}" y="${(Y(last.cumulative)-9).toFixed(1)}" font-size="10.5" font-weight="700" fill="${accent}" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(num(last.cumulative))}</text></svg>
+  <div class="legend"><span class="legend-item"><i class="box"></i>Nota de cada evidencia (E1, E2…)</span><span class="legend-item"><i style="background:${accent}"></i>Tu nota del criterio después de cada evidencia</span><span class="legend-item"><i class="dash"></i>Aprobado (5)</span></div>`;
+ }
+ function evidenceBar(e){
+  const total=Math.max(1,e.programmed),gradedDone=Math.min(e.done,Math.max(0,e.done-e.missing)),seg=(n,color,label)=>n?`<div class="seg" style="width:${(100*n/total).toFixed(2)}%;background:${color}" title="${esc(label)}"></div>`:'';
+  return `<div class="evbar">${seg(gradedDone,'#16a34a','Realizadas con nota')}${seg(e.missing,'#f59e0b','Realizadas sin nota')}${seg(e.pending,'#cbd5e1','Pendientes')}</div>
+  <div class="legend"><span class="legend-item"><i style="background:#16a34a"></i>Realizadas con tu nota</span>${e.missing?'<span class="legend-item"><i style="background:#f59e0b"></i>Realizadas sin tu nota</span>':''}<span class="legend-item"><i style="background:#cbd5e1"></i>Pendientes</span></div>`;
+ }
+
+ // ---------- Apartados ----------
+ const ICONS={none:'⏳',excellent:'★',rubric:'↗',low:'⚑',recovery:'⟳',missing:'✎',pending:'➜','trend-up':'▲','trend-down':'▼'};
+ const TONES={excellent:'good','trend-up':'good',rubric:'info',pending:'info',none:'neutral',low:'warn',recovery:'warn',missing:'warn','trend-down':'warn'};
+ function pill(v){const b=band(v);return `<span class="pill" style="background:${b.soft};color:${b.color}">${esc(Number.isFinite(v)?b.label:NONE.label)}</span>`}
+ function stateOf(t){if(t.used)return '<span class="state ok">Cuenta</span>';if(t.inEvaluation===false&&t.grade!==null&&!t.excluded)return '<span class="state muted">Cuenta en '+esc(t.evaluation||'otra evaluación')+'</span>';if(t.excluded)return '<span class="state muted">Sustituida por la recuperación</span>';if(t.grade!==null)return '<span class="state muted">No cuenta</span>';if(t.recoveryOf)return '<span class="state muted">Recuperación sin nota</span>';return t.done?'<span class="state warn">Sin tu nota</span>':'<span class="state pending">Pendiente</span>'}
+ function summaryCards(m){
+  // Una actividad puede evaluar varios criterios: se cuenta una sola vez.
+  const acts=new Map();m.criteria.forEach(cr=>cr.trace.filter(x=>!x.recoveryOf).forEach(x=>{const key=x.activityId||x.activity;acts.set(key,!!(acts.get(key)||x.done))}));
+  const t={programmed:acts.size,done:[...acts.values()].filter(Boolean).length};t.pending=t.programmed-t.done;
+  const scored=m.criteria.filter(cr=>Number.isFinite(cr.score)).length,passed=m.criteria.filter(cr=>Number.isFinite(cr.score)&&cr.score>=5).length;
+  const card=(value,label,sub='')=>`<div class="card"><div class="card-value">${value}</div><div class="card-label">${label}</div>${sub?`<div class="card-sub">${sub}</div>`:''}</div>`;
+  return `<div class="cards">${card(`${scored}<small>/${m.criteria.length}</small>`,'criterios con nota',scored<m.criteria.length?plural(m.criteria.length-scored,'aún sin nota','aún sin nota'):'todos calificados')}${card(`${passed}<small>/${scored||0}</small>`,'criterios aprobados',scored?'de los que tienen nota':'')}${card(pct(m.global.coverage),'del peso ya evaluado','parte de la nota que ya cuenta')}${card(`${t.done}<small>/${t.programmed}</small>`,'evidencias realizadas',plural(t.pending,'pendiente','pendientes'))}</div>`;
+ }
+ function calculation(m){
+  const g=m.global,rows=g.breakdown.map((p,i)=>`<tr><td><i class="dot" style="background:${Number.isFinite(p.points)?SERIES[g.breakdown.filter((q,j)=>j<i&&Number.isFinite(q.points)).length%SERIES.length]:'#cbd5e1'}"></i><b>${esc(p.label)}</b></td><td class="n">${esc(num(p.score))}</td><td class="n">${esc(pct(p.weight))}</td><td class="n">${Number.isFinite(p.share)?esc(pct(p.share)):'—'}</td><td class="n"><b>${Number.isFinite(p.points)?esc(num(p.points)):'—'}</b></td></tr>`).join('');
+  const average=g.mode==='average';
+  return `<section class="block"><h2><span class="num">2</span>Cómo se calcula tu nota</h2><p class="lead">${esc(g.explanation)}</p>
+  ${average?termColumns(g.terms):`${contributionBar(g)}<table class="grid"><thead><tr><th>Criterio</th><th class="n">Tu nota</th><th class="n">Peso oficial</th><th class="n">Peso en el cálculo</th><th class="n">Puntos que aporta</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4">Tu nota (suma de los puntos)</td><td class="n"><b>${esc(num(g.score))}</b></td></tr></tfoot></table>
+  <div class="formula"><span>Fórmula</span>${esc(g.formula)}</div>`}
+  ${g.unscored.length&&!average?`<p class="note">Todavía no tienen nota: ${g.unscored.map(esc).join(', ')}. No cuentan como cero: cuando se califiquen, entrarán en el cálculo con su peso.</p>`:''}
+  ${!average&&g.terms.some(t=>Number.isFinite(t.score))?`<h3>Tu nota en cada evaluación</h3>${termColumns(g.terms)}`:''}</section>`;
+ }
+ function criterionSheet(cr,i,m){
+  const b=band(cr.score),e=cr.evidence,accent=m.course.accent||'#2563eb';let n=0;
+  const trace=cr.trace.map(t=>{const label=t.used?'E'+(++n):'';const other=t.inEvaluation===false?`<span class="other-ev">${esc(t.evaluation||'Otra evaluación')}</span> `:'';return `<tr class="${t.used?'':'dim'}"><td class="n">${label?`<span class="enum">${label}</span>`:''}</td><td><b>${esc(t.activity)}</b><div class="sub">${other}${esc([t.block,t.session].filter(Boolean).join(' · '))}${t.instrument?' · '+esc(t.instrument):''}</div></td><td>${esc(date(t.date))}</td><td class="n"><b>${t.grade===null?'—':esc(num(t.grade))}</b></td><td class="n">${esc(num(t.factor))}</td><td>${stateOf(t)}</td></tr>`}).join('');
+  const recs=cr.recommendations.map(r=>`<li class="rec ${TONES[r.type]||'info'}"><span class="ico">${ICONS[r.type]||'•'}</span><span>${esc(r.text)}</span></li>`).join('');
+  return `<article class="crit"><header class="crit-head" style="border-color:${b.color}"><div><div class="kicker">Criterio ${i+1} de ${m.criteria.length}</div><h2>${esc(cr.label)}</h2><div class="weights">Peso oficial ${esc(pct(cr.weight))}${Number.isFinite(cr.effectiveWeight)?' · peso en esta evaluación '+esc(pct(cr.effectiveWeight)):''}</div></div><div class="crit-score" style="background:${b.soft};color:${b.color}"><div class="big">${esc(num(cr.score))}</div><div>${esc(Number.isFinite(cr.score)?b.label:'Sin nota')}</div></div></header>
+  <section class="sub-block keep"><h3>Qué tienes que demostrar</h3><div class="texts ${cr.studentText?'two':''}"><div class="official"><div class="tag">Criterio oficial</div><p>${esc(cr.description)}</p></div>${cr.studentText?`<div class="simple" style="border-color:${accent}"><div class="tag" style="color:${accent}">Explicado para ti</div><p>${esc(cr.studentText).replace(/\n/g,'<br>')}</p></div>`:''}</div></section>
+  <section class="sub-block keep"><h3>Tus evidencias</h3><div class="tiles"><div class="tile"><b>${e.programmed}</b><span>programadas</span></div><div class="tile ok"><b>${e.done}</b><span>realizadas</span></div><div class="tile pend"><b>${e.pending}</b><span>quedan</span></div><div class="tile mine"><b>${e.graded}</b><span>con tu nota</span></div>${e.recoveries?`<div class="tile recov"><b>${e.recoveries}</b><span>${e.recoveries===1?'recuperación':'recuperaciones'}</span></div>`:''}</div>${evidenceBar(e)}${e.outside?`<p class="course-note">Se cuentan todas las evidencias del curso que evalúan este criterio${e.outside?' ('+plural(e.outside,'es de otra evaluación','son de otras evaluaciones')+')':''}. Tu nota de ${esc(m.evaluation.label.toLowerCase())} solo usa las de esta evaluación; las demás son tus oportunidades para recuperar o subir la nota.</p>`:''}<p class="disclaimer">ⓘ ${esc(cr.disclaimer)}</p></section>
+  <section class="sub-block"><h3>De dónde sale tu nota</h3>${cr.trace.length?`<table class="grid trace"><thead><tr><th class="n">Nº</th><th>Evidencia</th><th>Fecha</th><th class="n">Nota</th><th class="n">Factor</th><th>Estado</th></tr></thead><tbody>${trace}</tbody></table>`:'<p class="note">Este criterio todavía no tiene evidencias programadas.</p>'}<div class="formula"><span>Cálculo</span>${esc(cr.formula)}</div><p class="hint">El factor indica cuánto pesa cada evidencia: una evidencia con factor 2 cuenta el doble que una con factor 1.</p></section>
+  <section class="sub-block keep"><h3>Tu evolución</h3>${cr.evolution.length>=2?evolutionChart(cr.evolution,accent):`<p class="note">${cr.evolution.length?'Solo hay una evidencia con nota: la gráfica de evolución aparecerá cuando tengas al menos dos.':'Todavía no hay evidencias calificadas en este criterio.'}</p>`}${cr.terms.some(t=>Number.isFinite(t.score))?`<div class="term-chips">${cr.terms.map(t=>`<span class="chip" style="background:${band(t.score).soft};color:${band(t.score).color}">${esc(t.label)}: <b>${esc(num(t.score))}</b></span>`).join('')}</div>`:''}</section>
+  <section class="sub-block improve"><h3>Cómo mejorar</h3>${recs?`<ul class="recs">${recs}</ul>`:''}${cr.tips.length?`<div class="tips"><div class="tag">Consejos de tu profesor o profesora</div><ul>${cr.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}${!recs&&!cr.tips.length?'<p class="note">Sigue trabajando como hasta ahora.</p>':''}</section></article>`;
+ }
+ const CSS=`@page{size:A4;margin:12mm 12mm 16mm}*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#0f172a;font-size:11.5px;line-height:1.45}
+h1,h2,h3{margin:0;line-height:1.2;break-after:avoid}h3{font-size:13px;margin:0 0 6px;color:#1e293b}p{margin:4px 0}.muted{color:#64748b}
+.cover{border-radius:14px;padding:18px 22px;color:#fff;display:flex;justify-content:space-between;gap:16px}
+.cover .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.9}.cover h1{font-size:22px;margin:4px 0}.cover .meta{font-size:12px;opacity:.95}.cover .date{text-align:right;font-size:11px;opacity:.9;white-space:nowrap}
+.hero{display:flex;align-items:center;gap:22px;margin:16px 0 8px;padding:14px 18px;border:1px solid #e2e8f0;border-radius:14px}.hero .who{flex:1}.hero .who .name{font-size:22px;font-weight:700}.hero .who .ev{color:#475569;margin:2px 0 8px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:700;font-size:12.5px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 4px}.card{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#f8fafc}.card-value{font-size:22px;font-weight:700}.card-value small{font-size:13px;color:#64748b;font-weight:600}.card-label{font-weight:600;color:#334155}.card-sub{font-size:10.5px;color:#64748b}
+.block{margin:14px 0}.block h2,.crit-head h2{font-size:17px}.block h2{display:flex;align-items:center;gap:8px;margin-bottom:6px}.num{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:12px;background:var(--accent)}
+.lead{color:#334155;font-size:12px}.chart{display:block;margin:6px 0}.chart.terms{margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:10.5px;color:#334155;margin:2px 0 6px}.legend-item{display:inline-flex;align-items:center;gap:5px}.legend-item i{display:inline-block;width:10px;height:10px;border-radius:3px}.legend-item i.box{background:#f1f5f9;border:1px solid #64748b}.legend-item i.dash{height:0;width:14px;border-top:2px dashed #0f172a;border-radius:0}
+table.grid{width:100%;border-collapse:collapse;margin:6px 0;font-size:11px}table.grid th{background:#f1f5f9;text-align:left;font-weight:600;color:#334155;padding:5px 7px;border-bottom:1px solid #cbd5e1}table.grid td{padding:5px 7px;border-bottom:1px solid #e2e8f0;vertical-align:top}table.grid tfoot td{border-top:2px solid #cbd5e1;border-bottom:none;font-weight:600}table.grid tr{break-inside:avoid}table.grid thead{display:table-header-group}table.grid tfoot{display:table-footer-group}
+.cover,.hero,.cards,.chart,.legend,.legend-bands,.formula,.note,.tiles,.evbar,.disclaimer,.rec,.tips,.term-chips,.texts,.crit-head,.obs-item{break-inside:avoid}.n{text-align:right;white-space:nowrap}.sub{color:#64748b;font-size:10px}tr.dim td{color:#64748b}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.enum{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:0 5px;font-weight:700;font-size:10px}
+.formula{background:#f8fafc;border:1px dashed #94a3b8;border-radius:8px;padding:6px 10px;font-family:Consolas,"Courier New",monospace;font-size:10.5px;margin:6px 0;word-break:break-word}.formula span{font-family:"Segoe UI",Arial,sans-serif;font-weight:700;color:#475569;margin-right:8px;text-transform:uppercase;font-size:9.5px;letter-spacing:.05em}
+.note{background:#f8fafc;border-left:4px solid #94a3b8;padding:6px 10px;border-radius:6px;color:#334155}.hint{font-size:10px;color:#64748b}
+.legend-bands{display:flex;flex-wrap:wrap;gap:6px}.legend-bands .pill{font-size:10.5px;padding:2px 9px}
+.crit{break-before:page}.crit-head{display:flex;justify-content:space-between;align-items:center;gap:14px;border-left:8px solid;padding:6px 0 6px 14px;margin-bottom:10px}.kicker{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#64748b}.weights{font-size:10.5px;color:#475569;margin-top:2px}
+.crit-score{border-radius:14px;padding:8px 16px;text-align:center;font-weight:700;min-width:110px}.crit-score .big{font-size:28px;line-height:1.1}
+.sub-block{margin:10px 0}.sub-block.keep{break-inside:avoid}.texts{display:grid;gap:10px}.texts.two{grid-template-columns:1fr 1fr}.official{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;color:#334155;font-style:italic}.simple{border:2px solid;border-radius:10px;padding:8px 12px;font-size:12.5px;background:#fff}
+.tag{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:#64748b;font-style:normal;margin-bottom:2px}
+.tiles{display:flex;gap:8px;margin-bottom:6px}.tile{flex:1;border-radius:10px;padding:6px 8px;background:#f1f5f9;text-align:center}.tile b{display:block;font-size:20px}.tile span{font-size:10.5px;color:#334155}.tile.ok{background:#dcfce7}.tile.pend{background:#e2e8f0}.tile.mine{background:#dbeafe}.tile.recov{background:#fef3c7}
+.evbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:4px 0}.seg{height:100%}
+.other-ev{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:6px;padding:0 6px;font-weight:600;margin-right:4px}.course-note{font-size:10.5px;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:5px 9px;margin-top:6px}.disclaimer{font-size:10px;color:#475569;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:5px 9px;margin-top:6px}
+.state{font-size:10px;border-radius:999px;padding:1px 8px;white-space:nowrap}.state.ok{background:#dcfce7;color:#166534}.state.warn{background:#fef3c7;color:#92400e}.state.pending{background:#e2e8f0;color:#334155}.state.muted{background:#f1f5f9;color:#64748b}
+.term-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{border-radius:999px;padding:2px 10px;font-size:10.5px}
+.recs{list-style:none;padding:0;margin:0;display:grid;gap:6px}.rec{display:flex;gap:9px;align-items:flex-start;border-radius:10px;padding:7px 10px;font-size:11.5px}.rec .ico{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.rec.good{background:#f0fdf4}.rec.good .ico{background:#16a34a}.rec.info{background:#eff6ff}.rec.info .ico{background:#2563eb}.rec.warn{background:#fff7ed}.rec.warn .ico{background:#ea580c}.rec.neutral{background:#f8fafc}.rec.neutral .ico{background:#64748b}
+.tips{margin-top:8px;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px}.tips ul{margin:4px 0 0;padding-left:18px}.tips li{margin:2px 0}
+.obs{break-before:page}.obs-title{font-size:17px;margin-bottom:6px}.obs-item{border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;margin:6px 0;break-inside:avoid}
+.end{margin-top:14px;font-size:10px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:6px}`;
+ // options.web: versión web (sin printToPDF): pie de página con CSS y aviso en pantalla para guardarlo en PDF.
+ function build(model,options={}){
+  const m=validate(model),web=!!options.web,accent=m.course.accent||'#2563eb',b=band(m.global.score),c=m.course;
+  const meta=[c.subject,c.level,c.group,c.year].filter(Boolean).map(esc).join(' · ');
+  const obs=m.includeObservations&&m.observations.length?`<section class="obs"><h2 class="obs-title">Observaciones de tu profesor o profesora</h2>${m.observations.map(o=>`<div class="obs-item"><div class="tag">${esc(o.activity)}${o.block?' · '+esc(o.block):''}</div><p>${esc(o.text).replace(/\n/g,'<br>')}</p></div>`).join('')}</section>`:'';
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><title>${esc('Informe de '+m.student.name)}</title><style>:root{--accent:${accent}}${CSS}${web?webCss(m):''}</style></head><body>${web?'<div class="web-banner">Para guardar este informe en PDF: <b>Ctrl+P</b> (o Imprimir) → destino <b>«Guardar como PDF»</b>. Activa «Gráficos de fondo» si no ves los colores. Este aviso no se imprime.</div>':''}
+<header class="cover" style="background:linear-gradient(120deg,${accent},#0f172a)"><div><div class="eyebrow">Informe de evaluación por criterios</div><h1>${esc(c.name)}</h1><div class="meta">${meta}</div></div><div class="date">${esc(m.evaluation.label)}<br>Generado el ${esc(date(m.generatedOn))}</div></header>
+<section class="hero"><div class="who"><div class="name">${esc(m.student.name)}</div><div class="ev">${esc(m.evaluation.label)}${m.global.mode==='average'?' · media de las evaluaciones':''}</div>${pill(m.global.score)}<p class="lead" style="margin-top:8px">${Number.isFinite(m.global.score)?`Tu nota en ${esc(m.evaluation.label.toLowerCase())} es <b>${esc(num(m.global.score))}</b> (${esc(b.label)}). En las páginas siguientes verás de dónde sale, cómo vas en cada criterio y qué puedes hacer para mejorar.`:'Todavía no tienes notas en esta evaluación. En las páginas siguientes verás qué evidencias hay programadas en cada criterio.'}</p></div>${gauge(m.global.score)}</section>
+${summaryCards(m)}
+<section class="block"><h2><span class="num">1</span>Tus criterios de un vistazo</h2>${m.criteria.length?criteriaBars(m.criteria):'<p class="note">No hay criterios seleccionados en esta evaluación.</p>'}<div class="legend-bands">${BANDS.slice().reverse().map(x=>`<span class="pill" style="background:${x.soft};color:${x.color}">${x.label}${x.min?' · desde '+x.min:' · menos de 5'}</span>`).join('')}</div></section>
+${calculation(m)}
+<section class="block"><h2><span class="num">3</span>Cómo leer las fichas de cada criterio</h2><p class="lead">A continuación tienes una página por criterio con: qué tienes que demostrar (el texto oficial y una explicación sencilla), cuántas evidencias hay, de dónde sale tu nota, cómo ha evolucionado y qué puedes hacer para mejorarla.</p></section>
+${m.criteria.map((cr,i)=>criterionSheet(cr,i,m)).join('')}
+${obs}
+<p class="end">Informe generado con el Cuaderno de evaluación el ${esc(date(m.generatedOn))}. Las notas se muestran truncadas a dos decimales, igual que en el cuaderno del profesorado. Los criterios y evidencias sin nota no cuentan como cero.</p>
+</body></html>`;
+ }
+ // Web: Chromium 131+ admite cajas de margen de @page; otros navegadores simplemente no muestran el pie.
+ function webCss(m){const q=t=>'"'+String(t).replace(/[\\"]/g,' ').replace(/[\u0000-\u001f]/g,' ').slice(0,120)+'"';
+  return `@page{@bottom-left{content:${q(m.student.name+' · '+m.course.name+' · '+m.evaluation.label)};font-size:8px;color:#64748b;font-family:"Segoe UI",Arial,sans-serif}@bottom-right{content:"Página " counter(page) " de " counter(pages);font-size:8px;color:#64748b;font-family:"Segoe UI",Arial,sans-serif}}
+.web-banner{background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:13px}@media print{.web-banner{display:none}}@media screen{body{max-width:820px;margin:16px auto;padding:0 16px}}`}
+ // Pie de página de printToPDF (Chromium lo pinta aparte: estilos en línea obligatorios).
+ function footer(model){const m=validate(model);return `<div style="font-family:'Segoe UI',Arial,sans-serif;font-size:8px;color:#64748b;width:100%;padding:0 12mm;display:flex;justify-content:space-between"><span>${esc(m.student.name)} · ${esc(m.course.name)} · ${esc(m.evaluation.label)}</span><span>Página <span class="pageNumber"></span> de <span class="totalPages"></span></span></div>`}
+ function fileName(model,extension='pdf'){const m=validate(model),clean=s=>String(s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/\s+/g,' ').trim().slice(0,70)||'alumno';return `${m.student.order?String(m.student.order).padStart(2,'0')+' - ':''}${clean(m.student.name)} - ${clean(m.evaluation.label)}.${extension==='html'?'html':'pdf'}`}
+ return {validate,build,footer,fileName,esc,num,band};
+});
+</script>
+<script>/* zip-store.js */
+// ZIP mínimo sin compresión (método «store»), sin dependencias. Suficiente para empaquetar PDF,
+// que ya van comprimidos, o los informes HTML de la versión web. Nombres en UTF-8 (bit 11) y fecha
+// local del momento de creación. UMD con Uint8Array: funciona en Node (escritorio) y en el navegador (web).
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.ZipStore=factory()})(globalThis,function(){
+'use strict';
+const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(bytes) { let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function dosDateTime(d) {
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2);
+  const date = ((Math.max(1980, d.getFullYear()) - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  return { time, date };
+}
+const LIMITS = { entries: 2000, name: 240, total: 0xFFFFFFFF - 1 };
+const utf8 = text => new TextEncoder().encode(text);
+function toBytes(data) {
+  if (data instanceof Uint8Array) return data;
+  if (data instanceof ArrayBuffer) return new Uint8Array(data);
+  if (typeof data === 'string') return utf8(data);
+  return Uint8Array.from(data || []);
+}
+function safeName(name) {
+  if (typeof name !== 'string' || !name || name.length > LIMITS.name) throw new Error('Nombre de archivo del ZIP no válido.');
+  // Plain file names only: no folders, no traversal, no control characters.
+  if (/[\\/:*?"<>|\u0000-\u001f]/.test(name) || name === '.' || name === '..' || name.trim() !== name) throw new Error('Nombre de archivo del ZIP no válido: ' + name);
+  return name;
+}
+function buildZip(entries, now = new Date()) {
+  if (!Array.isArray(entries) || !entries.length || entries.length > LIMITS.entries) throw new Error('El ZIP necesita entre 1 y ' + LIMITS.entries + ' archivos.');
+  const { time, date } = dosDateTime(now), parts = [], centrals = [], seen = new Set();
+  let offset = 0;
+  for (const entry of entries) {
+    const name = safeName(entry?.name), lower = name.toLowerCase();
+    if (seen.has(lower)) throw new Error('Nombre repetido en el ZIP: ' + name);
+    seen.add(lower);
+    const data = toBytes(entry.data), nameBytes = utf8(name), crc = crc32(data);
+    if (offset + data.length + 30 + nameBytes.length > LIMITS.total) throw new Error('El ZIP supera 4 GB.');
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true); local.setUint16(4, 20, true); local.setUint16(6, 0x0800, true); local.setUint16(8, 0, true);
+    local.setUint16(10, time, true); local.setUint16(12, date, true); local.setUint32(14, crc, true);
+    local.setUint32(18, data.length, true); local.setUint32(22, data.length, true); local.setUint16(26, nameBytes.length, true); local.setUint16(28, 0, true);
+    const central = new DataView(new ArrayBuffer(46));
+    central.setUint32(0, 0x02014b50, true); central.setUint16(4, 20, true); central.setUint16(6, 20, true); central.setUint16(8, 0x0800, true); central.setUint16(10, 0, true);
+    central.setUint16(12, time, true); central.setUint16(14, date, true); central.setUint32(16, crc, true);
+    central.setUint32(20, data.length, true); central.setUint32(24, data.length, true); central.setUint16(28, nameBytes.length, true);
+    central.setUint32(42, offset, true);
+    parts.push(new Uint8Array(local.buffer), nameBytes, data); centrals.push(new Uint8Array(central.buffer), nameBytes);
+    offset += 30 + nameBytes.length + data.length;
+  }
+  const centralSize = centrals.reduce((n, b) => n + b.length, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, centralSize, true); end.setUint32(16, offset, true);
+  const all = [...parts, ...centrals, new Uint8Array(end.buffer)], out = new Uint8Array(all.reduce((n, b) => n + b.length, 0));
+  let at = 0; for (const b of all) { out.set(b, at); at += b.length; }
+  return out;
+}
+// Ensures unique names (case-insensitive) by appending « (2)», « (3)»… before the extension.
+function uniqueNames(names) {
+  const used = new Set();
+  return names.map(name => {
+    const dot = name.lastIndexOf('.'), base = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot) : '';
+    let candidate = name, n = 2;
+    while (used.has(candidate.toLowerCase())) candidate = `${base} (${n++})${ext}`;
+    used.add(candidate.toLowerCase()); return candidate;
+  });
+}
+return { buildZip, uniqueNames, crc32 };
+});
 </script>
 <script>/* ExcelJS 4.4.0 (MIT) incluido localmente */
 /*! ExcelJS 19-10-2023 */
@@ -2503,6 +2776,9 @@ function validateData(data) {
     });
     c.students.forEach(s => requireValue(object(s) && typeof s.id === 'string', 'alumno inválido'));
     c.criteria.forEach(cr => requireValue(object(cr) && typeof cr.code === 'string' && typeof cr.description === 'string' && Number.isFinite(Number(cr.weight)), 'criterio inválido'));
+    // Optional student-facing texts (informe del alumnado): absent, or a non-empty string ≤ 2000.
+    c.criteria.forEach(cr => ['studentText', 'improvementTips'].forEach(k => requireValue(cr[k] === undefined ||
+      (typeof cr[k] === 'string' && cr[k].trim().length > 0 && cr[k].length <= 2000), `criterio ${cr.code}: ${k} inválido`)));
     if (c.evaluationSelection !== undefined) {
       const config = c.evaluationSelection, codes = new Set(c.criteria.map(cr => cr.code));
       requireValue(object(config) && Object.keys(config).every(k => k === 'excludedCriteria') &&
@@ -2580,7 +2856,15 @@ async function buildTableWorkbook(model) {
     head.font = { bold: true }; head.alignment = { vertical: 'middle', wrapText: true };
     head.eachCell(cell => { cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF5FC' } }; });
     let frozen = header;
-    if (spec.subheader) { const sub = sheet.addRow(spec.subheader.map(v => v === '' ? null : v)); sub.font = { italic: true, color: { argb: 'FF526480' } }; frozen++; }
+    if (spec.subheader) {
+      const sub = sheet.addRow(spec.subheader.map(v => v === '' ? null : v)); sub.font = { italic: true, color: { argb: 'FF526480' } };
+      if (spec.subheaderWrap) {
+        // Long texts (criterion descriptions): wrapped, top-aligned and outside the frozen pane.
+        sub.alignment = { vertical: 'top', wrapText: true };
+        const lines = Math.max(1, ...spec.subheader.map((v, i) => Math.ceil(String(v ?? '').length / Math.max(1, (spec.columns[i].width || 14) * 1.1))));
+        sub.height = Math.min(409, 15 * lines);
+      } else frozen++;
+    }
     // Numbers are never rounded: number columns are written truncated to two decimals, so the
     // cell value is exactly what Excel shows with the 0.00 format.
     const numeric = spec.columns.map(col => !!col.number);
@@ -2597,7 +2881,6 @@ async function buildTableWorkbook(model) {
 }
 
 module.exports = { buildTableWorkbook, validate, truncate2 };
-
 ;return module.exports;})();
 CuadernoWeb.modules["student-xlsx"]=(function(){const module={exports:{}};let exports=module.exports;
 const require=n=>({exceljs:window.ExcelJS,'./rubric-contract':window.RubricContract,'./student-export':window.StudentExport})[n]||(()=>{throw new Error('Módulo no disponible: '+n)})();
@@ -2612,18 +2895,67 @@ async function buildStudentWorkbook(names) {
   return book.xlsx.writeBuffer();
 }
 module.exports = { buildStudentWorkbook };
-
 ;return module.exports;})();
 CuadernoWeb.modules["rubric-xlsx"]=(function(){const module={exports:{}};let exports=module.exports;
 const require=n=>({exceljs:window.ExcelJS,'./rubric-contract':window.RubricContract,'./student-export':window.StudentExport})[n]||(()=>{throw new Error('Módulo no disponible: '+n)})();
 const Buffer={from:b=>new Uint8Array(b)};
 const ExcelJS=require('exceljs');
 const contract=require('./rubric-contract');
+// Node (escritorio) usa Buffer; el navegador (web) acepta Uint8Array.
+const toBinary=bytes=>typeof Buffer!=='undefined'?Buffer.from(bytes):Uint8Array.from(bytes);
 async function write(data){const cells=contract.table(data),book=new ExcelJS.Workbook(),sheet=book.addWorksheet('Rúbrica');cells.forEach(row=>sheet.addRow(row));sheet.getRow(1).font={bold:true};sheet.columns.forEach((column,i)=>{column.width=i<5?25:45});return book.xlsx.writeBuffer()}
-async function read(bytes){if(!Array.isArray(bytes)||bytes.length>4000000||bytes.some(n=>!Number.isInteger(n)||n<0||n>255))throw Error('Archivo Excel no válido o mayor de 4 MB.');const book=new ExcelJS.Workbook();await book.xlsx.load(Buffer.from(bytes));const sheet=book.getWorksheet('Rúbrica');if(!sheet||sheet.rowCount<2||sheet.rowCount>40001||sheet.columnCount!==contract.headers.length)throw Error('Usa una hoja Rúbrica con las nueve columnas del modelo.');const cells=[];for(let i=1;i<=sheet.rowCount;i++){const row=[];for(let j=1;j<=contract.headers.length;j++){const value=sheet.getRow(i).getCell(j).value;if(value!==null&&!['string','number'].includes(typeof value))throw Error('No se admiten fórmulas, enlaces ni objetos de celda.');row.push(value??'')}cells.push(row)}return contract.fromTable(cells)}
-module.exports={write,read};
-
+async function read(bytes){if(!Array.isArray(bytes)||bytes.length>4000000||bytes.some(n=>!Number.isInteger(n)||n<0||n>255))throw Error('Archivo Excel no válido o mayor de 4 MB.');const book=new ExcelJS.Workbook();await book.xlsx.load(toBinary(bytes));const sheet=book.getWorksheet('Rúbrica');if(!sheet||sheet.rowCount<2||sheet.rowCount>40001||sheet.columnCount!==contract.headers.length)throw Error('Usa una hoja Rúbrica con las nueve columnas del modelo.');const cells=[];for(let i=1;i<=sheet.rowCount;i++){const row=[];for(let j=1;j<=contract.headers.length;j++){const value=sheet.getRow(i).getCell(j).value;if(value!==null&&!['string','number'].includes(typeof value))throw Error('No se admiten fórmulas, enlaces ni objetos de celda.');row.push(value??'')}cells.push(row)}return contract.fromTable(cells)}
+function cellValue(cell){if(cell.isMerged&&cell.master!==cell)return '';const v=cell.value;if(v===null||v===undefined)return '';if(typeof v==='string'||typeof v==='number')return v;if(typeof v==='boolean')return String(v);if(v instanceof Date)return v.toLocaleDateString('es-ES');if(Array.isArray(v.richText))return v.richText.map(t=>t.text).join('');if('result' in v)return v.result===null||v.result===undefined||typeof v.result==='object'?'':v.result;if('text' in v)return typeof v.text==='string'?v.text:Array.isArray(v.text?.richText)?v.text.richText.map(t=>t.text).join(''):'';return ''}
+// Acepta el modelo de la aplicación (hoja Rúbrica, nueve columnas) o una rúbrica en cuadrícula en la primera hoja con datos.
+async function readAny(bytes,name=''){if(!Array.isArray(bytes)||bytes.length>4000000||bytes.some(n=>!Number.isInteger(n)||n<0||n>255))throw Error('Archivo Excel no válido o mayor de 4 MB.');const book=new ExcelJS.Workbook();await book.xlsx.load(toBinary(bytes));const named=book.getWorksheet('Rúbrica');if(named&&named.columnCount===contract.headers.length){const first=[];for(let j=1;j<=contract.headers.length;j++)first.push(String(named.getRow(1).getCell(j).value??''));if([contract.headers,contract.legacyHeaders].some(h=>JSON.stringify(h)===JSON.stringify(first)))return {data:await read(bytes),notes:[]}}const sheet=named||book.worksheets.find(s=>s.rowCount>0);if(!sheet)throw Error('El Excel no tiene ninguna hoja con datos.');if(sheet.rowCount>2000)throw Error('La hoja supera 2000 filas.');const columns=Math.min(sheet.columnCount,60),cells=[];for(let i=1;i<=sheet.rowCount;i++){const row=sheet.getRow(i),line=[];for(let j=1;j<=columns;j++)line.push(cellValue(row.getCell(j)));cells.push(line)}const result=contract.fromGrid(cells,typeof name==='string'?name:'');if(!named&&book.worksheets.filter(s=>s.rowCount>0).length>1)result.notes.unshift('El Excel tiene varias hojas: se ha leído «'+sheet.name+'».');return result}
+module.exports={write,read,readAny};
 ;return module.exports;})();
+</script>
+<script>/* informe-web.js */
+/* Versión web: amplía la API de web-store.js (window.desktopAPI) con lo que añadió el escritorio 1.8.2–1.9.2.
+   - Informe del alumnado: un alumno se abre en una pestaña para imprimir o «Guardar como PDF»;
+     todo el alumnado se descarga como ZIP con un HTML por alumno (decisión del usuario).
+   - Importar rúbrica en forma de tabla (CSV/Excel en cuadrícula): readAny devuelve datos y avisos.
+   Se inserta con tools/update-web.cjs después de «módulos Excel»; no modifica web-store.js. */
+(function(){
+'use strict';
+const W=window.CuadernoWeb||{},api=window.desktopAPI;
+if(!api)throw new Error('informe-web.js necesita web-store.js');
+const fail=error=>({ok:false,error:error?.message||String(error)});
+const clean=s=>String(s||'').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/\s+/g,' ').trim().slice(0,70);
+function openReport(html,name){
+ const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),tab=window.open(url,'_blank');
+ setTimeout(()=>URL.revokeObjectURL(url),120000);
+ if(tab)return {ok:true,opened:true,fileName:name};
+ // Pestaña bloqueada (o iPad sin ventanas emergentes): se entrega el archivo para abrirlo e imprimirlo.
+ const a=document.createElement('a'),download=URL.createObjectURL(blob);a.href=download;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(download),120000);
+ return {ok:true,downloaded:true,fileName:name};
+}
+let cancelled=false;const listeners=new Set();
+Object.assign(api,{
+ web:true,
+ importarRubricaExcel:async(bytes,name)=>{try{const result=await W.modules['rubric-xlsx'].readAny(bytes,name);return {ok:true,data:result.data,notes:result.notes||[]}}catch(e){return fail(e)}},
+ generarInformePdf:async model=>{try{const R=window.StudentReportHtml;return openReport(R.build(model,{web:true}),R.fileName(model,'html'))}catch(e){return fail(e)}},
+ generarInformesZip:async models=>{
+  try{
+   const R=window.StudentReportHtml,Z=window.ZipStore;cancelled=false;
+   if(!Array.isArray(models)||!models.length||models.length>500)throw new Error('Se necesitan entre 1 y 500 informes.');
+   models.forEach(R.validate);
+   const names=Z.uniqueNames(models.map(m=>R.fileName(m,'html'))),entries=[];
+   for(let i=0;i<models.length;i++){
+    if(cancelled)return {ok:false,cancelled:true,error:'Generación cancelada.'};
+    entries.push({name:names[i],data:R.build(models[i],{web:true})});
+    listeners.forEach(fn=>fn({done:i+1,total:models.length,name:models[i].student.name}));
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+   const first=models[0];
+   return {ok:true,bytes:Array.from(Z.buildZip(entries)),fileName:`${clean(first.course.name)||'materia'} - informes - ${clean(first.evaluation.label)||'evaluación'} - ${first.generatedOn}.zip`,count:entries.length};
+  }catch(e){return fail(e)}
+ },
+ cancelarInformes:async()=>{cancelled=true;return {ok:true}},
+ alProgresoInforme:callback=>{listeners.add(callback);return ()=>listeners.delete(callback)}
+});
+})();
 </script>
 <script type="text/plain" id="cuaderno-main">
 const SEED = {schemaVersion:3,selectedCourseId:null,lastBackup:null,courses:[]};
@@ -2872,6 +3204,7 @@ function flatStructure(c){return structureLevels(c).length===2}
 function levelName(c,index){return structureLevels(c)[index]}
 function evidenceName(c,sd,se){return sd.title+(flatStructure(c)?'':' · '+(c.structure?levelName(c,1)+' '+se.num:'S'+se.num))}
 function sdaLabel(c,sd){if(c.structure)return levelName(c,0)+': '+sd.title;const list=c.sdas.filter(x=>/sda/i.test(String(x.id||''))),n=list.findIndex(x=>x.id===sd.id);return n>=0?`SDA ${n+1}: ${sd.title}`:sd.title}
+function sdaTag(c,sd){const n=c.sdas.findIndex(x=>x.id===sd.id);if(n<0)return'';const level=c.structure?levelName(c,0):'SDA';return `${level} ${n+1}`}
 function activityName(c){return structureLevels(c).at(-1)}
 function emptyContainer(){return {id:uid('container'),num:1,date:'',title:'',theory:'',activities:[]}}
 function findActivity(c,id){for(const sd of c.sdas)for(const se of sd.sessions)for(const ac of se.activities)if(ac.id===id)return{sd,se,ac};return null}
@@ -3422,10 +3755,10 @@ function openCriterionTrace(stuid,crit){
  const used=tr.filter(x=>x.used);
  const sum=used.reduce((a,x)=>a+x.weighted,0),den=used.reduce((a,x)=>a+x.factor,0),score=den?sum/den:null;
  const rows=tr.length?tr.map(x=>{
-   const origin=evidenceName(c,x.sd,x.se);
+   const origin=evidenceName(c,x.sd,x.se),tag=sdaTag(c,x.sd);
    const status=x.excluded?'Sustituida por recuperación':x.ac.recoveryOf?'Recuperación':Number.isFinite(x.grade)?'Computa':'Sin calificar';
    const contribution=x.used?`${fmt(x.grade,2)} × ${fmt(x.factor,2)} = ${fmt(x.weighted,2)}`:'—';
-   return `<tr class="${x.excluded?'trace-muted-row':''}"><td><b>${esc(origin)}</b><div class="tiny muted">${esc(x.ac.name)}</div>${rubricTraceHtml(c,stuid,x.ac,crit)}</td><td>${fmt(x.grade,2)}</td><td>×${fmt(x.factor,2)}</td><td>${contribution}</td><td><span class="pill">${esc(status)}</span></td></tr>`;
+   return `<tr class="${x.excluded?'trace-muted-row':''}"><td>${tag?`<span class="pill trace-sda">${esc(tag)}</span> `:''}<b>${esc(origin)}</b><div class="tiny muted">${esc(x.ac.name)}</div>${rubricTraceHtml(c,stuid,x.ac,crit)}</td><td>${fmt(x.grade,2)}</td><td>×${fmt(x.factor,2)}</td><td>${contribution}</td><td><span class="pill">${esc(status)}</span></td></tr>`;
  }).join(''):'<tr><td colspan="5" class="empty">No hay evidencias asociadas a este criterio.</td></tr>';
  const formula=den?`${used.map(x=>`(${fmt(x.grade,2)} × ${fmt(x.factor,2)})`).join(' + ')} ÷ ${fmt(den,2)} = ${fmt(score,2)}`:'Sin evidencias calificadas: todavía no puede calcularse el criterio.';
  openModal(`<div class="row"><div><h2>Trazabilidad · criterio ${esc(criterionLabel(c,crit))}</h2><div class="muted">${esc(st.name)}</div></div><button class="btn small right" onclick="closeModal()">Cerrar</button></div>
@@ -3434,22 +3767,166 @@ function openCriterionTrace(stuid,crit){
  <h3 style="margin-top:14px">Cálculo del criterio</h3><div class="trace-formula">${formula}</div>
  <div class="tiny muted" style="margin-top:8px">Las recuperaciones específicas sustituyen únicamente la evidencia recuperada. Las evidencias sin calificar no entran en el cálculo.</div>`);
 }
-function gradesWorkbookModel(c){
+// Notas a Excel con opciones: la hoja de notas siempre; descripciones, hoja Criterios, hoja Evidencias y
+// observaciones se pueden quitar (p. ej. para compartir un libro sin anotaciones del profesorado).
+const GRADES_EXPORT_DEFAULTS={descriptions:true,criteria:true,evidences:true,observations:true};
+let GRADES_EXPORT_OPTIONS={...GRADES_EXPORT_DEFAULTS};
+function gradesWorkbookModel(c,options={}){
+ const o={...GRADES_EXPORT_DEFAULTS,...options};if(!o.evidences)o.observations=false;
  const selected=selectedEvaluationCriteria(c),students=[...c.students].sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)),today=new Date().toISOString().slice(0,10);
  const value=v=>Number.isFinite(v)?v:null,weight=v=>Number.isFinite(v)?fmt(v)+' %':'—',included=new Set(selected.map(cr=>cr.code));
  const evaluation={name:'Evaluación actual',title:`${c.name} · ${currentEvaluation(c)?currentEvaluation(c).label:'Evaluación actual'}: ${selected.length} de ${c.criteria.length} criterios · ${today}. Celda vacía: sin calificar (no cuenta como cero).`,freezeColumns:2,
-  columns:[{header:'Nº',width:6},{header:'Alumno/a',width:36},...selected.map(cr=>({header:`${criterionLabel(c,cr.code)} · ${weight(effectiveCriterionWeight(c,cr.code))}`,width:13,number:true})),{header:'Nota evaluación',width:15,number:true}],
+  columns:[{header:'Nº',width:6},{header:'Alumno/a',width:36},...selected.map(cr=>({header:`${criterionLabel(c,cr.code)} · ${weight(effectiveCriterionWeight(c,cr.code))}`,width:o.descriptions?24:13,number:true})),{header:'Nota evaluación',width:15,number:true}],
   rows:students.map(st=>[Number(st.order)||null,st.name,...selected.map(cr=>value(criterionScore(c,st.id,cr.code))),value(globalScore(c,st.id))])};
- const criteria={name:'Criterios',freezeColumns:1,columns:[{header:'Código',width:12},{header:'Descripción',width:60},{header:'Peso oficial %',width:14,number:true},{header:'Incluido en la evaluación',width:14},{header:'Peso en esta evaluación %',width:16,number:true},{header:'Media del grupo',width:14,number:true},{header:'Alumnado con nota',width:14}],
-  rows:c.criteria.map(cr=>{const scores=students.map(st=>criterionScore(c,st.id,cr.code)).filter(Number.isFinite);return [visibleCriterionCode(cr.code)||'',cr.description||'',value(Number(cr.weight)),included.has(cr.code)?'Sí':'No',value(effectiveCriterionWeight(c,cr.code)),scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null,`${scores.length} de ${students.length}`]})};
- const activities=allActivities(c).filter(x=>x.ac.evaluable),evidence=[];
- for(const st of students)for(const {sd,se,ac} of activities)for(const cr of ac.criteria){const v=getGrade(c,st.id,ac,cr);if(!Number.isFinite(v))continue;
-  const replaced=activities.some(x=>x.ac.recoveryOf===ac.id&&x.ac.criteria.includes(cr)&&Number.isFinite(getGrade(c,st.id,x.ac,cr))),original=ac.recoveryOf?activities.find(x=>x.ac.id===ac.recoveryOf)?.ac.name||'':'';
-  evidence.push([st.name,sdaLabel(c,sd),flatStructure(c)?'':`${c.structure?levelName(c,1)+' ':'S'}${se.num} · ${se.title}`,ac.name,ac.instrumentDetails?.label||INSTRUMENTS[ac.instrument]||ac.instrument||'',value(Number(ac.factor??1)),criterionLabel(c,cr),v,original,replaced?'No (sustituida por recuperación)':'Sí',c.comments[st.id+'|'+ac.id]||''])}
- const evidences={name:'Evidencias',freezeColumns:1,columns:[{header:'Alumno/a',width:30},{header:levelName(c,0),width:30},{header:flatStructure(c)?'—':levelName(c,1),width:26},{header:activityName(c),width:30},{header:'Instrumento',width:18},{header:'Factor',width:8,number:true},{header:'Criterio',width:12},{header:'Nota',width:8,number:true},{header:'Recupera a',width:24},{header:'Cuenta en la nota',width:16},{header:'Observación',width:40}],rows:evidence};
- return {fileName:`${(c.name||'curso').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim().slice(0,80)}-notas-${today}.xlsx`,sheets:[evaluation,criteria,evidences]};
+ if(o.descriptions){evaluation.subheader=['','Descripción del criterio',...selected.map(cr=>cr.description||''),''];evaluation.subheaderWrap=true}
+ const sheets=[evaluation];
+ if(o.criteria)sheets.push({name:'Criterios',freezeColumns:1,columns:[{header:'Código',width:12},{header:'Descripción',width:60},{header:'Peso oficial %',width:14,number:true},{header:'Incluido en la evaluación',width:14},{header:'Peso en esta evaluación %',width:16,number:true},{header:'Media del grupo',width:14,number:true},{header:'Alumnado con nota',width:14}],
+  rows:c.criteria.map(cr=>{const scores=students.map(st=>criterionScore(c,st.id,cr.code)).filter(Number.isFinite);return [visibleCriterionCode(cr.code)||'',cr.description||'',value(Number(cr.weight)),included.has(cr.code)?'Sí':'No',value(effectiveCriterionWeight(c,cr.code)),scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null,`${scores.length} de ${students.length}`]})});
+ if(o.evidences){
+  const activities=allActivities(c).filter(x=>x.ac.evaluable),evidence=[];
+  for(const st of students)for(const {sd,se,ac} of activities)for(const cr of ac.criteria){const v=getGrade(c,st.id,ac,cr);if(!Number.isFinite(v))continue;
+   const replaced=activities.some(x=>x.ac.recoveryOf===ac.id&&x.ac.criteria.includes(cr)&&Number.isFinite(getGrade(c,st.id,x.ac,cr))),original=ac.recoveryOf?activities.find(x=>x.ac.id===ac.recoveryOf)?.ac.name||'':'';
+   const row=[st.name,sdaLabel(c,sd),flatStructure(c)?'':`${c.structure?levelName(c,1)+' ':'S'}${se.num} · ${se.title}`,ac.name,ac.instrumentDetails?.label||INSTRUMENTS[ac.instrument]||ac.instrument||'',value(Number(ac.factor??1)),criterionLabel(c,cr),v,original,replaced?'No (sustituida por recuperación)':'Sí'];
+   if(o.observations)row.push(c.comments[st.id+'|'+ac.id]||'');evidence.push(row)}
+  sheets.push({name:'Evidencias',freezeColumns:1,columns:[{header:'Alumno/a',width:30},{header:levelName(c,0),width:30},{header:flatStructure(c)?'—':levelName(c,1),width:26},{header:activityName(c),width:30},{header:'Instrumento',width:18},{header:'Factor',width:8,number:true},{header:'Criterio',width:12},{header:'Nota',width:8,number:true},{header:'Recupera a',width:24},{header:'Cuenta en la nota',width:16},...(o.observations?[{header:'Observación',width:40}]:[])],rows:evidence});
+ }
+ return {fileName:`${(c.name||'curso').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim().slice(0,80)}-notas-${today}.xlsx`,sheets};
 }
-async function exportGradesExcel(){try{const c=course(),model=gradesWorkbookModel(c);const result=await window.desktopAPI.generarExcelNotas({sheets:model.sheets});if(!result?.ok)throw new Error(result?.error||'No se confirmó la exportación.');download(model.fileName,new Uint8Array(result.bytes),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {ok:true}}catch(e){alert('No se pudieron exportar las notas: '+e.message);return {ok:false,error:e.message}}}
+function openGradesExport(){const o=GRADES_EXPORT_OPTIONS,box=(id,label,checked,extra='')=>`<label class="export-option"><input type="checkbox" id="${id}" ${checked?'checked':''} ${extra}> ${label}</label>`;
+ openModal(`<h2>Exportar notas a Excel</h2><p>La hoja «Evaluación actual» (alumnado, nota de cada criterio seleccionado y nota de la evaluación) se incluye siempre. Marca o desmarca el resto. No se modifica ningún dato.</p>
+ <div class="export-options">${box('gxDescriptions','Descripción de cada criterio bajo su código, en la hoja de notas',o.descriptions)}${box('gxCriteria','Hoja «Criterios»: pesos, inclusión en la evaluación y media del grupo',o.criteria)}${box('gxEvidences','Hoja «Evidencias»: cada nota registrada con su actividad, instrumento y factor',o.evidences,'onchange="gradesExportSync()"')}${box('gxObservations','Observaciones del profesorado (en la hoja «Evidencias»)',o.observations&&o.evidences,o.evidences?'':'disabled')}</div>
+ <p class="tiny muted">Para compartir con jefatura, tutoría o familias sin anotaciones, desmarca «Evidencias» u «Observaciones».</p>
+ <div class="toolbar"><button class="btn primary" onclick="exportGradesExcel(gradesExportOptions())">Exportar Excel</button><button class="btn" onclick="GRADES_EXPORT_OPTIONS={...GRADES_EXPORT_DEFAULTS};openGradesExport()">Restablecer</button><button class="btn" onclick="closeModal()">Cancelar</button></div>`)}
+function gradesExportSync(){const ev=document.getElementById('gxEvidences'),obs=document.getElementById('gxObservations');obs.disabled=!ev.checked;if(!ev.checked)obs.checked=false}
+function gradesExportOptions(){const get=id=>!!document.getElementById(id)?.checked;return {descriptions:get('gxDescriptions'),criteria:get('gxCriteria'),evidences:get('gxEvidences'),observations:get('gxEvidences')&&get('gxObservations')}}
+// Informe PDF para el alumnado (fase 4: un alumno). Solo lee datos; el PDF se genera en el proceso principal.
+function openStudentReport(studentId){
+ const c=course(),students=[...c.students].sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)),list=evaluationList(c),cur=currentEvaluation(c),missing=selectedEvaluationCriteria(c,cur).filter(cr=>!cr.studentText);
+ if(!students.length){alert('Añade alumnado antes de generar informes.');return}
+ const chosen=students.some(s=>s.id===studentId)?studentId:students[0].id;
+ openModal(`<h2>Informe para el alumnado</h2><p>Genera un PDF por alumno/a con su nota por criterios, de dónde sale, cuántas evidencias hay, su evolución y cómo mejorar. No modifica ningún dato.</p>
+ <div class="row report-scope" role="radiogroup" aria-label="Alcance del informe"><label><input type="radio" name="reportScope" value="one" checked onchange="studentReportScope()"> ${REPORT_WEB?'Un alumno/a (se abre para imprimir o guardar en PDF)':'Un alumno/a (PDF)'}</label><label><input type="radio" name="reportScope" value="all" onchange="studentReportScope()"> ${REPORT_WEB?`Todo el alumnado (ZIP con ${students.length} informes HTML para imprimir)`:`Todo el alumnado (ZIP con ${students.length} PDF)`}</label></div>
+ <div class="row"><label id="reportStudentLabel">Alumno/a<select id="reportStudent">${students.map(s=>`<option value="${esc(s.id)}" ${s.id===chosen?'selected':''}>${esc((s.order?s.order+'. ':'')+s.name)}</option>`).join('')}</select></label>
+ ${list.length?`<label>Evaluación<select id="reportEvaluation">${list.map(x=>`<option value="${esc(x.id)}" ${x.id===cur.id?'selected':''}>${esc(x.label)}</option>`).join('')}</select></label>`:''}</div>
+ <label class="tiny" style="display:block;margin:10px 0"><input type="checkbox" id="reportObservations"> Incluir las observaciones de las actividades (desactivado por defecto: son anotaciones del profesorado)</label>
+ ${missing.length?`<div id="reportMissingExplanations" class="notice warn">${missing.length} ${missing.length===1?'criterio no tiene':'criterios no tienen'} explicación para el alumnado (${missing.map(cr=>esc(criterionLabel(c,cr.code))).join(', ')}): solo se mostrará su texto oficial. Puedes añadirla en Criterios o con «Importar explicaciones para el alumnado».</div>`:''}
+ <div class="toolbar"><button class="btn primary" id="reportGenerate" onclick="generateStudentReport()">${REPORT_WEB?'Abrir informe':'Generar PDF'}</button><button class="btn" id="reportCancel" hidden onclick="cancelStudentReports()">Cancelar generación</button><button class="btn" id="reportClose" onclick="closeModal()">Cerrar</button></div><progress id="reportProgress" hidden max="1" value="0" style="width:100%"></progress><div id="reportStatus" role="status" class="tiny"></div>`);
+}
+function studentReportScopeValue(){return document.querySelector?.('input[name="reportScope"]:checked')?.value||'one'}
+function studentReportScope(){const all=studentReportScopeValue()==='all',select=document.getElementById('reportStudent'),label=document.getElementById('reportStudentLabel'),button=document.getElementById('reportGenerate');if(select)select.disabled=all;if(label)label.hidden=all;if(button)button.textContent=all?'Generar ZIP':REPORT_WEB?'Abrir informe':'Generar PDF'}
+function generateStudentReport(){return studentReportScopeValue()==='all'?generateAllStudentReports():generateStudentReportPdf()}
+function studentReportOptions(){return {evaluationId:document.getElementById('reportEvaluation')?.value||undefined,includeObservations:!!document.getElementById('reportObservations')?.checked}}
+let REPORT_BUSY=false;
+const REPORT_WEB=!!window.desktopAPI?.web;
+// ZIP con el informe de todo el alumnado: los modelos se calculan aquí (mismas notas que la pantalla)
+// y el proceso principal genera los PDF uno a uno, informando del progreso.
+async function generateAllStudentReports(){
+ if(REPORT_BUSY)return {ok:false,error:'Ya se está generando un informe.'};
+ const status=document.getElementById('reportStatus'),button=document.getElementById('reportGenerate'),cancel=document.getElementById('reportCancel'),close=document.getElementById('reportClose'),bar=document.getElementById('reportProgress');
+ let stop=()=>{};REPORT_BUSY=true;if(button)button.disabled=true;if(close)close.disabled=true;
+ try{const c=course(),models=studentReportModels(c,studentReportOptions());if(!models.length)throw new Error('La materia no tiene alumnado.');
+  if(cancel)cancel.hidden=false;if(bar){bar.hidden=false;bar.max=models.length;bar.value=0}status.textContent=`Generando 0 de ${models.length} informes…`;
+  stop=window.desktopAPI.alProgresoInforme?.(p=>{if(bar)bar.value=p.done;status.textContent=`Generando ${p.done} de ${p.total} informes… (${p.name})`})||stop;
+  const result=await window.desktopAPI.generarInformesZip(models);
+  if(result?.cancelled){status.textContent='Generación cancelada. No se ha descargado ningún archivo.';return {ok:false,cancelled:true}}
+  if(!result?.ok)throw new Error(result?.error||'No se confirmó la generación.');
+  download(result.fileName,new Uint8Array(result.bytes),'application/zip');status.textContent=`ZIP generado con ${result.count} informes: ${result.fileName}`;return {ok:true,fileName:result.fileName,count:result.count}}
+ catch(e){const message='No se pudieron generar los informes: '+e.message;if(status)status.textContent=message;alert(message);return {ok:false,error:e.message}}
+ finally{stop();REPORT_BUSY=false;if(button)button.disabled=false;if(close)close.disabled=false;if(cancel)cancel.hidden=true;if(bar)bar.hidden=true}
+}
+async function cancelStudentReports(){const status=document.getElementById('reportStatus');if(status)status.textContent='Cancelando…';return window.desktopAPI.cancelarInformes()}
+async function generateStudentReportPdf(){
+ if(REPORT_BUSY)return {ok:false,error:'Ya se está generando un informe.'};
+ const status=document.getElementById('reportStatus'),button=document.getElementById('reportGenerate');REPORT_BUSY=true;if(button)button.disabled=true;
+ try{const c=course(),model=studentReportModel(c,document.getElementById('reportStudent').value,studentReportOptions());status.textContent='Generando el PDF de '+model.student.name+'…';
+  const result=await window.desktopAPI.generarInformePdf(model);if(!result?.ok)throw new Error(result?.error||'No se confirmó la generación.');
+  if(result.opened){status.textContent='Informe abierto en otra pestaña. Para guardarlo en PDF: Ctrl+P → «Guardar como PDF».';return {ok:true,fileName:result.fileName,opened:true}}
+  if(result.downloaded){status.textContent='El navegador bloqueó la pestaña nueva: se ha descargado '+result.fileName+'. Ábrelo y usa Ctrl+P → «Guardar como PDF».';return {ok:true,fileName:result.fileName,downloaded:true}}
+  download(result.fileName,new Uint8Array(result.bytes),'application/pdf');status.textContent='PDF generado: '+result.fileName;return {ok:true,fileName:result.fileName}}
+ catch(e){const message='No se pudo generar el informe: '+e.message;if(status)status.textContent=message;alert(message);return {ok:false,error:e.message}}
+ finally{REPORT_BUSY=false;if(button)button.disabled=false}
+}
+async function exportGradesExcel(options){try{const c=course(),model=gradesWorkbookModel(c,options);if(options)GRADES_EXPORT_OPTIONS={...GRADES_EXPORT_DEFAULTS,...options};const result=await window.desktopAPI.generarExcelNotas({sheets:model.sheets});if(!result?.ok)throw new Error(result?.error||'No se confirmó la exportación.');download(model.fileName,new Uint8Array(result.bytes),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');if(options)closeModal();return {ok:true}}catch(e){alert('No se pudieron exportar las notas: '+e.message);return {ok:false,error:e.message}}}
+// Informe del alumnado por criterios: modelo de solo lectura (no guarda ni modifica datos).
+// Las notas salen de criterionScore/globalScore/termScore, así que coinciden con la pantalla.
+function reportDate(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:String(iso||'')}
+function reportDisclaimer(iso){return `Estas son las evidencias programadas a fecha de ${reportDate(iso)}. El número de evidencias puede cambiar si el profesor o la profesora lo considera oportuno.`}
+function reportEvaluation(c,id){if(!evaluationSetup(c))return null;if(id===undefined||id===null)return currentEvaluation(c);const ev=evaluationList(c).find(x=>x.id===id);if(!ev)throw new Error('Evaluación inexistente.');return ev}
+function reportTodayIso(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+// Evidencias de un criterio para un alumno en TODO el curso, para que vea cuántas quedan aunque el
+// informe sea de una evaluación. Solo las de la evaluación elegida (inEvaluation) entran en su nota,
+// con la misma regla de recuperaciones que criterionScore. «Realizada» = alguien del grupo ya tiene
+// nota en ella o su sesión tiene fecha pasada.
+function criterionReportEvidence(c,stu,crit,ev,today){
+ const scope=evaluationScope(c,ev),setup=evaluationSetup(c),entries=allActivities(c).filter(x=>x.ac.evaluable&&x.ac.criteria.includes(crit));
+ const inScope=x=>!scope||scope.has(x.sd.id),overriddenScoped=new Set(),overriddenAll=new Set();
+ for(const x of entries)if(x.ac.recoveryOf&&Number.isFinite(getGrade(c,stu,x.ac,crit))){overriddenAll.add(x.ac.recoveryOf);if(inScope(x))overriddenScoped.add(x.ac.recoveryOf)}
+ const termOf=sd=>setup?.terms.find(t=>t.blocks.includes(sd.id))?.label||'';
+ return entries.map(x=>{
+  const inEvaluation=inScope(x),grade=getGrade(c,stu,x.ac,crit),factor=Number(x.ac.factor??1),excluded=(inEvaluation?overriddenScoped:overriddenAll).has(x.ac.id),used=inEvaluation&&Number.isFinite(grade)&&!excluded,iso=dateToISO(x.se.date||''),date=/^\d{4}-\d{2}-\d{2}$/.test(iso)?iso:'';
+  const groupGraded=c.students.some(st=>Number.isFinite(getGrade(c,st.id,x.ac,crit)));
+  return {activityId:x.ac.id,activity:x.ac.name||'',block:sdaLabel(c,x.sd),session:flatStructure(c)?'':`${c.structure?levelName(c,1)+' ':'S'}${x.se.num} · ${x.se.title}`,date,
+   instrument:x.ac.instrumentDetails?.label||INSTRUMENTS[x.ac.instrument]||x.ac.instrument||'',factor,grade:Number.isFinite(grade)?grade:null,used,excluded,inEvaluation,evaluation:termOf(x.sd),
+   recoveryOf:x.ac.recoveryOf||null,done:groupGraded||!!date&&date<=today,contribution:used?grade*factor:null,ac:x.ac};
+ });
+}
+// Siguiente nivel de rúbrica en los indicadores de este criterio (de menor a mayor puntuación actual).
+function criterionRubricSteps(c,stu,crit,rows){
+ const steps=[];
+ for(const row of rows.filter(r=>r.used&&usesIndicators(r.ac)))for(const ind of (row.ac.rubric?.rows||[]).filter(x=>x.criterion===crit)){
+  const raw=(c.rubricScores[rubKey(stu,row.activityId)]||{})[ind.id];if(raw===undefined||raw===null||raw==='')continue;const value=Number(raw);if(!Number.isFinite(value))continue;
+  let levels;try{levels=RubricContract.levels(ind).slice().sort((a,b)=>a.value-b.value)}catch(e){continue}
+  const current=[...levels].reverse().find(l=>l.value<=value)||null,next=levels.find(l=>l.value>value);
+  if(next&&(next.description||next.label))steps.push({activity:row.activity,indicator:ind.label||'',value,currentLabel:current?.label||'',next:{value:next.value,label:next.label||'',description:next.description||''}});
+ }
+ return steps.sort((a,b)=>a.value-b.value);
+}
+function criterionRecommendations(cr,score,rows,counts,steps){
+ const out=[],add=(type,text)=>out.push({type,text}),originals=rows.filter(r=>!r.recoveryOf),used=rows.filter(r=>r.used);
+ if(!Number.isFinite(score))add('none','Todavía no tienes nota en este criterio. Tu nota aparecerá cuando se califique su primera evidencia.');
+ else if(score>=9)add('excellent','¡Muy bien! Estás en Sobresaliente en este criterio: mantén el nivel en las próximas evidencias.');
+ steps.slice(0,3).forEach(s=>add('rubric',`En «${s.indicator}» (${s.activity}) estás en ${s.currentLabel?'«'+s.currentLabel+'»':'el nivel de '+fmt(s.value)+' sobre 10'}. Para subir al siguiente nivel${s.next.label?' («'+s.next.label+'»)':''}: ${s.next.description||'consulta la rúbrica con tu profesor o profesora.'}`));
+ const low=used.filter(r=>r.grade<5).sort((a,b)=>a.grade-b.grade)[0];
+ if(low)add('low',`Tu nota más baja está en «${low.activity}» (${fmt(low.grade)}). Revísala con tu profesor o profesora para saber qué mejorar.`);
+ rows.filter(r=>r.recoveryOf&&r.grade===null).forEach(r=>{const original=originals.find(o=>o.activityId===r.recoveryOf);if(original&&original.grade!==null&&original.grade<5)add('recovery',`Tienes una recuperación programada: «${r.activity}». Si la superas, sustituye la nota de «${original.activity}».`)});
+ if(counts.missing)add('missing',`Hay ${counts.missing} ${counts.missing===1?'evidencia ya realizada':'evidencias ya realizadas'} sin nota tuya (sin entregar o pendiente de corregir). Pregunta a tu profesor o profesora.`);
+ if(counts.pending)add('pending',`${counts.pending===1?'Queda':'Quedan'} ${counts.pending} ${counts.pending===1?'evidencia':'evidencias'} de este criterio: ${Number.isFinite(score)&&score>=9?'sirven para mantener tu nota.':'son tu oportunidad para mejorar la nota.'}`);
+ if(used.length>=3){const last=used.at(-1).grade,prev=used.slice(0,-1),mean=prev.reduce((s,r)=>s+r.grade,0)/prev.length;
+  if(last-mean>=1)add('trend-up','Vas mejorando: tu última evidencia supera tu media anterior.');else if(mean-last>=1)add('trend-down','Tu última evidencia está por debajo de tu media anterior: repasa lo que cambió y no bajes el ritmo.')}
+ return out;
+}
+function studentReportModel(c,stuId,options={}){
+ const st=c.students.find(s=>s.id===stuId);if(!st)throw new Error('Alumno/a inexistente.');
+ const ev=reportEvaluation(c,options.evaluationId),today=options.today||reportTodayIso(),selected=selectedEvaluationCriteria(c,ev),setup=evaluationSetup(c);
+ const totalWeight=selected.reduce((s,cr)=>s+Number(cr.weight),0),num=v=>Number.isFinite(v)?v:null;
+ const criteria=selected.map(cr=>{
+  const rows=criterionReportEvidence(c,st.id,cr.code,ev,today),score=num(criterionScore(c,st.id,cr.code,ev)),originals=rows.filter(r=>!r.recoveryOf),overridden=new Set(rows.filter(r=>r.recoveryOf&&r.grade!==null).map(r=>r.recoveryOf));
+  const done=originals.filter(r=>r.done).length,gradedForYou=originals.filter(r=>r.grade!==null||overridden.has(r.activityId)).length;
+  const counts={programmed:originals.length,done,pending:originals.length-done,graded:gradedForYou,missing:originals.filter(r=>r.done&&r.grade===null&&!overridden.has(r.activityId)).length,recoveries:rows.length-originals.length,outside:originals.filter(r=>!r.inEvaluation).length};
+  const used=rows.filter(r=>r.used),den=used.reduce((s,r)=>s+r.factor,0);let sum=0,w=0;
+  const evolution=used.map(r=>{sum+=r.grade*r.factor;w+=r.factor;return {activity:r.activity,date:r.date,grade:r.grade,cumulative:sum/w}});
+  const steps=criterionRubricSteps(c,st.id,cr.code,rows),weight=Number(cr.weight);
+  return {code:cr.code,label:criterionLabel(c,cr.code),description:cr.description,studentText:cr.studentText||'',tips:(cr.improvementTips||'').split('\n').map(s=>s.trim()).filter(Boolean),
+   weight,effectiveWeight:totalWeight>0?weight/totalWeight*100:null,score,qualitative:qualitativeGrade(score),status:cls(score),
+   evidence:counts,disclaimer:reportDisclaimer(today),
+   trace:rows.map(({ac,...r})=>r),formula:den?`${used.map(r=>`(${fmt(r.grade)} × ${fmt(r.factor)})`).join(' + ')} ÷ ${fmt(den)} = ${fmt(score)}`:'Sin evidencias calificadas: todavía no puede calcularse la nota del criterio.',
+   evolution,terms:setup?setup.terms.filter(t=>t.criteria.includes(cr.code)).map(t=>({id:t.id,label:t.label,score:num(criterionScore(c,st.id,cr.code,{...t,final:false}))})):[],
+   rubricSteps:steps,recommendations:criterionRecommendations(cr,score,rows,counts,steps)};
+ });
+ const scored=criteria.filter(x=>x.score!==null),scoredWeight=scored.reduce((s,x)=>s+x.weight,0),average=!!(ev?.final&&setup.final!=='criteria'),score=num(globalScore(c,st.id,ev));
+ const global={score,qualitative:qualitativeGrade(score),status:cls(score),mode:average?'average':'criteria',
+  breakdown:criteria.map(x=>({code:x.code,label:x.label,score:x.score,weight:x.weight,effectiveWeight:x.effectiveWeight,share:x.score!==null&&scoredWeight>0?x.weight/scoredWeight*100:null,points:x.score!==null&&scoredWeight>0?x.score*x.weight/scoredWeight:null})),
+  coverage:totalWeight>0?scoredWeight/totalWeight*100:null,unscored:criteria.filter(x=>x.score===null).map(x=>x.label),
+  terms:setup?setup.terms.map(t=>({id:t.id,label:t.label,score:num(termScore(c,st.id,t))})):[],
+  explanation:average?'Tu nota final es la media de las notas de las evaluaciones.':'Tu nota es la media ponderada de los criterios que ya tienen nota: cada criterio pesa según su porcentaje. Los criterios todavía sin nota no cuentan como cero.',
+  formula:average?'':scored.length?`${scored.map(x=>`(${fmt(x.score)} × ${fmt(x.weight)} %)`).join(' + ')} ÷ ${fmt(scoredWeight)} % = ${fmt(score)}`:'Todavía no hay criterios calificados.'};
+ const observations=options.includeObservations?allActivities(c).filter(x=>{const scope=evaluationScope(c,ev);return !scope||scope.has(x.sd.id)}).map(x=>({activity:x.ac.name||'',block:sdaLabel(c,x.sd),text:c.comments[st.id+'|'+x.ac.id]||''})).filter(o=>typeof o.text==='string'&&o.text.trim()):[];
+ return {generatedOn:today,course:{name:c.name||'',subject:c.subject||'',level:c.level||'',group:c.group||'',year:c.year||'',accent:/^#[0-9a-f]{6}$/i.test(c.accent||'')?c.accent:'#2563eb'},
+  student:{id:st.id,name:st.name,order:Number(st.order)||null},evaluation:{id:ev?.id||null,label:ev?.label||'Evaluación actual',final:!!ev?.final},
+  global,criteria,observations,includeObservations:!!options.includeObservations,
+  missingExplanations:criteria.filter(x=>!x.studentText).map(x=>x.label)};
+}
+function studentReportModels(c,options={}){return [...c.students].sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0)).map(st=>studentReportModel(c,st.id,options))}
 const CLOSING_VIEWS=new Map();
 // Closing view: grades come from the current criteria selection (as everywhere); the chosen blocks
 // filter comments and absences. The block choice is screen state only, never saved.
@@ -3534,12 +4011,12 @@ function renderRevision(c){
  <tbody>${r.criteria.map(x=>`<tr class="${x.status}"><td><b>${esc(x.label)}</b><div class="tiny muted">${esc(x.description)}</div></td><td>${fmt(x.weight)} %</td><td>${x.included?'Incluido':'No incluido'}</td><td>${x.activities}</td><td>${x.graded} de ${x.activities}</td><td>${x.blocks.map(esc).join('<br>')||'—'}</td><td><span class="review-state ${x.status}">${state[x.status]}</span></td></tr>`).join('')}</tbody></table></div></section>`);
 }
 function renderCriterios(c){
- const rows=c.students.map(st=>`<tr><td><b>${st.order}. ${esc(st.name)}</b><div class="tiny muted">${coverage(c,st.id).toFixed(0)}% cobertura</div></td>${c.criteria.map(cr=>{const v=criterionScore(c,st.id,cr.code);return`<td class="score ${cls(v)}">${Number.isFinite(v)?`<button class="trace-score-btn" title="Ver trazabilidad del criterio ${esc(criterionLabel(c,cr.code))}" onclick="openCriterionTrace('${st.id}',${jsArg(cr.code)})">${fmt(v,2)}</button>`:'—'}</td>`}).join('')}<td data-evaluation-score data-evaluation-student="${esc(st.id)}" class="score ${cls(globalScore(c,st.id))}">${fmt(globalScore(c,st.id),2)}</td></tr>`).join('');
- shell(`<div class="section-head criteria-heading"><h1>Criterios</h1>${c.criteria.length&&c.students.length?'<button class="btn" onclick="exportGradesExcel()">Exportar notas a Excel (.xlsx)</button>':''}</div>${evaluationSwitcher(c)}${evaluationSelectionNotice(c)}${c.criteria.length?(c.students.length?`<div class="table-wrap sticky-first"><table><thead><tr><th>Alumno/a</th>${c.criteria.map(cr=>`<th title="${esc(cr.description)}">${evaluationCriterionHeader(c,cr.code)}</th>`).join('')}<th>Nota evaluación<br>${evaluationMaster()}</th></tr></thead><tbody>${rows}</tbody></table></div>`:studentsEmpty()):evaluationEmpty()}
+ const rows=c.students.map(st=>`<tr><td><b>${st.order}. ${esc(st.name)}</b><div class="tiny muted">${coverage(c,st.id).toFixed(0)}% cobertura <button class="link-btn no-print" title="Informe PDF de ${esc(st.name)}" aria-label="Informe PDF de ${esc(st.name)}" onclick="openStudentReport(${jsArg(st.id)})">PDF</button></div></td>${c.criteria.map(cr=>{const v=criterionScore(c,st.id,cr.code);return`<td class="score ${cls(v)}">${Number.isFinite(v)?`<button class="trace-score-btn" title="Ver trazabilidad del criterio ${esc(criterionLabel(c,cr.code))}" onclick="openCriterionTrace('${st.id}',${jsArg(cr.code)})">${fmt(v,2)}</button>`:'—'}</td>`}).join('')}<td data-evaluation-score data-evaluation-student="${esc(st.id)}" class="score ${cls(globalScore(c,st.id))}">${fmt(globalScore(c,st.id),2)}</td></tr>`).join('');
+ shell(`<div class="section-head criteria-heading"><h1>Criterios</h1>${c.criteria.length&&c.students.length?'<button class="btn" onclick="openGradesExport()">Exportar notas a Excel (.xlsx)</button><button class="btn primary" onclick="openStudentReport()">Informe PDF para el alumnado</button>':''}</div>${evaluationSwitcher(c)}${evaluationSelectionNotice(c)}${c.criteria.length?(c.students.length?`<div class="table-wrap sticky-first"><table><thead><tr><th>Alumno/a</th>${c.criteria.map(cr=>`<th title="${esc(cr.description)}">${evaluationCriterionHeader(c,cr.code)}</th>`).join('')}<th>Nota evaluación<br>${evaluationMaster()}</th></tr></thead><tbody>${rows}</tbody></table></div>`:studentsEmpty()):evaluationEmpty()}
  <p class="notice">La nota global es la media ponderada de los criterios calificados. Los criterios todavía no trabajados no cuentan como cero. La cobertura indica el peso de los criterios calificados sobre el total.</p>
  <div class="section-head"><h2>Configuración de criterios</h2><button class="btn" onclick="openEvaluationSetup()">Configurar evaluación</button><button class="btn" onclick="openRubricBank()">Banco de rúbricas</button></div>
- ${weightSummary(c)}<div class="toolbar"><button class="btn" onclick="setEqualWeights()">Ponderación igual</button><button class="btn" onclick="document.getElementById('criteriaConfig').scrollIntoView()">Ponderación personalizada</button><button class="btn" onclick="openWeightsImport()">Importar ponderaciones</button><button class="btn primary" onclick="nav('Estructura')">Empezar a trabajar</button></div>
- <div id="criteriaConfig" class="card">${c.criteria.map((cr,i)=>`<div class="criterion-config" style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row"><input aria-label="Código del criterio ${i+1}" value="${esc(visibleCriterionCode(cr.code))}" placeholder="Código opcional" onchange="updateCriterion(${i},'code',this.value)"><input class="grow" aria-label="Descripción del criterio ${i+1}" value="${esc(cr.description)}" onchange="updateCriterion(${i},'description',this.value)"><input aria-label="Peso del criterio ${i+1}" type="number" min="0" style="width:85px" step="any" value="${cr.weight}" onchange="updateCriterion(${i},'weight',this.value)"><span>%</span><button class="btn small" onclick="duplicateCriterion(${i})">Duplicar criterio</button><button class="btn small danger" onclick="deleteCriterion(${i})">Eliminar criterio</button></div><div class="tiny muted">${criterionUsage(c,cr.code).activities?'Criterio utilizado: '+criterionUsage(c,cr.code).activities+' evidencias asociadas':'Criterio todavía no utilizado'}</div></div>`).join('')}
+ ${weightSummary(c)}<div class="toolbar"><button class="btn" onclick="setEqualWeights()">Ponderación igual</button><button class="btn" onclick="document.getElementById('criteriaConfig').scrollIntoView()">Ponderación personalizada</button><button class="btn" onclick="openWeightsImport()">Importar ponderaciones</button><button class="btn" onclick="openExplanationsImport()">Importar explicaciones para el alumnado</button><button class="btn primary" onclick="nav('Estructura')">Empezar a trabajar</button></div>
+ ${c.criteria.length?studentTextSummary(c):''}<div id="criteriaConfig" class="card">${c.criteria.map((cr,i)=>`<div class="criterion-config" style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row"><input aria-label="Código del criterio ${i+1}" value="${esc(visibleCriterionCode(cr.code))}" placeholder="Código opcional" onchange="updateCriterion(${i},'code',this.value)"><input class="grow" aria-label="Descripción del criterio ${i+1}" value="${esc(cr.description)}" onchange="updateCriterion(${i},'description',this.value)"><input aria-label="Peso del criterio ${i+1}" type="number" min="0" style="width:85px" step="any" value="${cr.weight}" onchange="updateCriterion(${i},'weight',this.value)"><span>%</span><button class="btn small" onclick="duplicateCriterion(${i})">Duplicar criterio</button><button class="btn small danger" onclick="deleteCriterion(${i})">Eliminar criterio</button></div><div class="tiny muted">${criterionUsage(c,cr.code).activities?'Criterio utilizado: '+criterionUsage(c,cr.code).activities+' evidencias asociadas':'Criterio todavía no utilizado'}</div>${studentTextPanel(c,cr,i)}</div>`).join('')}
  <form class="toolbar" onsubmit="event.preventDefault();addCriterion()"><input id="criterionCode" aria-label="Código del criterio" placeholder="Código opcional"><input id="criterionDescription" aria-label="Descripción del criterio" required placeholder="Nombre o descripción" class="grow"><input id="criterionWeight" aria-label="Peso del criterio" type="number" min="0" step="any" required placeholder="Peso %"><button class="btn primary">Añadir criterio</button></form></div>`);
  refreshEvaluationMaster(c);
 }
@@ -3603,6 +4080,72 @@ function weightsFilePick(){
  const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
  input.onchange=()=>{const file=input.files[0];if(!file)return;if(file.size>4000000){document.getElementById('weightsError').textContent='El archivo supera 4 MB. Las ponderaciones no se han aplicado.';return}const reader=new FileReader();reader.onerror=()=>{document.getElementById('weightsError').textContent='No se ha podido leer el archivo. Las ponderaciones no se han aplicado.'};reader.onload=()=>{try{document.getElementById('weightsJson').value=new TextDecoder('utf-8',{fatal:true}).decode(reader.result);previewWeightsImport()}catch(e){document.getElementById('weightsError').textContent='No se ha podido leer el JSON UTF-8: '+e.message}};reader.readAsArrayBuffer(file)};input.click();
 }
+// Explicaciones para el alumnado (cuaderno-explicaciones v1): solo cambia studentText/improvementTips
+// de criterios existentes; los ausentes y los campos omitidos se conservan.
+let EXPLANATIONS_DRAFT=null;
+function explanationsInstructions(c=course()){
+ const list=c.criteria.map(cr=>({code:cr.code,description:cr.description}));
+ return `Actúa como docente de «${c.name}»${c.level?' ('+c.level+')':''}. Para cada criterio de evaluación oficial de la lista, redacta una explicación para el alumnado y consejos para mejorar.
+Si adjunto la programación didáctica, úsala para concretar contenidos y ejemplos; si no, no inventes contenidos que el criterio no exija.
+Criterios de la materia (copia el valor de "code" exactamente):
+${JSON.stringify(list)}
+Devuelve exclusivamente JSON válido cuaderno-explicaciones versión 1, sin Markdown, sin comentarios y sin explicaciones, con esta estructura exacta:
+{"format":"cuaderno-explicaciones","version":1,"criteria":[{"code":"<código>","studentText":"<explicación>","improvementTips":"<consejos>"}]}
+Reglas obligatorias:
+- La raíz solo tiene "format", "version" (el número 1) y "criteria". Cada entrada tiene solo "code", "studentText" y, opcionalmente, "improvementTips".
+- "code": exactamente uno de los códigos de la lista; no lo conviertas, no lo abrevies y no lo repitas.
+- "studentText": cadena no vacía de 2 a 4 frases (máximo ${STUDENT_TEXT_MAX} caracteres), en segunda persona ("tienes que…", "debes saber…"), con vocabulario sencillo para su edad. Di qué tiene que saber hacer para demostrar el criterio, de forma concreta y observable, con un ejemplo cuando ayude. No cambies el significado del criterio oficial ni añadas exigencias que no estén en él o en la programación.
+- "improvementTips": cadena opcional (máximo ${STUDENT_TEXT_MAX} caracteres) con 2 a 4 acciones concretas para mejorar, una por línea separadas por \\n, empezando por un verbo ("Repasa…", "Practica…").
+- No incluyas notas, nombres de alumnado ni datos personales.
+Ejemplo válido:
+{"format":"cuaderno-explicaciones","version":1,"criteria":[{"code":"CE2.1","studentText":"Tienes que saber explicar qué es un fallo de mercado y reconocer los principales (poder de mercado, externalidades, bienes públicos e información asimétrica) con un ejemplo real de cada uno. Además, para cada fallo debes proponer una medida que lo corrija y defender por qué funcionaría y qué inconvenientes tendría.","improvementTips":"Haz una tabla con cada fallo de mercado, su definición y un ejemplo de la actualidad.\\nPara cada ejemplo, escribe una medida del Estado y una ventaja y un inconveniente.\\nPractica explicando un fallo en voz alta en menos de un minuto."}]}`}
+function prepareExplanationsImport(text,c){
+ if(typeof text!=='string'||text.length>4000000)throw new Error('El JSON supera el tamaño permitido.');
+ const data=parseImportJson(text),object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ if(!object(data)||data.format!=='cuaderno-explicaciones')throw new Error('Se necesita un JSON cuaderno-explicaciones, no una programación ni una copia de curso.');
+ if(data.version!==1)throw new Error('La versión de explicaciones debe ser 1.');
+ if(Object.keys(data).some(k=>!['format','version','criteria'].includes(k)))throw new Error('El JSON de explicaciones solo admite format, version y criteria.');
+ if(!Array.isArray(data.criteria)||!data.criteria.length||data.criteria.length>10000)throw new Error('criteria debe ser una lista no vacía de explicaciones (máximo 10000).');
+ const seen=new Set(),existing=new Map(c.criteria.map(cr=>[cr.code,cr]));
+ const rows=data.criteria.map(item=>{
+  if(!object(item)||Object.keys(item).some(k=>!['code','studentText','improvementTips'].includes(k)))throw new Error('Cada explicación solo admite code, studentText e improvementTips.');
+  if(typeof item.code!=='string'||!item.code.trim()||item.code!==item.code.trim())throw new Error('Cada explicación necesita un código no vacío, sin espacios en los extremos.');
+  if(seen.has(item.code))throw new Error('Código duplicado: '+item.code);seen.add(item.code);
+  const studentText=studentTextValue(item.studentText,'La explicación de '+item.code);if(!studentText)throw new Error('La explicación de '+item.code+' no puede estar vacía.');
+  const improvementTips=item.improvementTips===undefined?undefined:studentTextValue(item.improvementTips,'Cómo mejorar de '+item.code);
+  const cr=existing.get(item.code);
+  return {code:item.code,studentText,improvementTips,matched:!!cr,description:cr?.description||'',replaces:!!cr&&(!!cr.studentText&&cr.studentText!==studentText||improvementTips!==undefined&&!!cr.improvementTips&&cr.improvementTips!==improvementTips)};
+ });
+ return {rows,matched:rows.filter(r=>r.matched).length,unknown:rows.filter(r=>!r.matched).map(r=>r.code),absent:c.criteria.filter(cr=>!seen.has(cr.code)).length,replaced:rows.filter(r=>r.replaces).length};
+}
+function openExplanationsImport(text=''){
+ EXPLANATIONS_DRAFT=null;
+ openModal(`${modalTitle('Importar explicaciones para el alumnado','explanations')}<p>Añade a cada criterio una explicación en lenguaje sencillo y consejos para mejorar. Aparecerán en el informe del alumnado junto al texto oficial. Solo se actualizan los criterios existentes; no cambian notas, pesos ni actividades. Podrás retocarlas después en «Explicación para el alumnado» de cada criterio.</p><textarea id="explanationsJson" aria-label="JSON de explicaciones" rows="8">${esc(text)}</textarea><div class="toolbar"><button class="btn primary" onclick="previewExplanationsImport()">Previsualizar explicaciones</button><button class="btn" onclick="explanationsFilePick()">Seleccionar JSON de explicaciones</button><button class="btn" onclick="closeModal()">Cancelar</button></div><div id="explanationsCopyStatus" role="status"></div><div id="explanationsError" role="alert"></div>`);
+}
+function previewExplanationsImport(){
+ try{
+  const text=document.getElementById('explanationsJson').value,c=course(),summary=prepareExplanationsImport(text,c);
+  EXPLANATIONS_DRAFT={text,courseId:c.id,before:dataFingerprint(APP)};
+  const lines=s=>s?esc(s).replace(/\n/g,'<br>'):'<span class="muted">Se conserva el actual</span>';
+  openModal(`<h2>Vista previa de explicaciones</h2><p>Se han encontrado ${summary.rows.length} explicaciones. ${summary.matched} coinciden con criterios de la materia. ${summary.absent} criterios no aparecen y conservarán su explicación actual.</p>${summary.replaced?`<div id="explanationsReplace" class="notice warn">${summary.replaced} criterios ya tenían un texto distinto que se sustituirá. Puedes deshacerlo después con Deshacer.</div>`:''}${summary.unknown.length?`<div class="notice dangerbox" role="alert">Criterios no encontrados: ${summary.unknown.map(esc).join(', ')}. No existen en esta materia. Las explicaciones no se han aplicado. Revisa los códigos antes de continuar.</div>`:''}<div class="table-wrap"><table id="explanationsPreview"><thead><tr><th>Criterio</th><th>Texto oficial</th><th>Explicación para el alumnado</th><th>Cómo mejorar</th></tr></thead><tbody>${summary.rows.map(row=>`<tr><td>${esc(row.code)}</td><td class="tiny">${row.matched?esc(row.description):'No encontrado'}</td><td>${lines(row.studentText)}</td><td class="tiny">${lines(row.improvementTips)}</td></tr>`).join('')}</tbody></table></div><div class="toolbar"><button class="btn primary" ${summary.unknown.length?'disabled':''} onclick="applyExplanationsImport()">Aplicar explicaciones</button><button class="btn" onclick="openExplanationsImport(EXPLANATIONS_DRAFT.text)">Volver al JSON</button><button class="btn" onclick="EXPLANATIONS_DRAFT=null;closeModal()">Cancelar</button></div>`);
+  return {ok:true,summary};
+ }catch(e){EXPLANATIONS_DRAFT=null;const message='Las explicaciones no se han aplicado: '+e.message;document.getElementById('explanationsError').textContent=message;return {ok:false,error:message}}
+}
+async function applyExplanationsImport(){
+ try{
+  const draft=EXPLANATIONS_DRAFT;
+  if(!draft||course()?.id!==draft.courseId||draft.before!==dataFingerprint(APP))throw new Error('Los datos cambiaron desde la vista previa. Vuelve a validar el JSON.');
+  if(pendingSaves||EDIT_PENDING)throw new Error('Completa el guardado pendiente antes de aplicar las explicaciones.');
+  const summary=prepareExplanationsImport(draft.text,course());
+  if(summary.unknown.length)throw new Error('Criterios no encontrados: '+summary.unknown.join(', '));
+  const result=await changeEvaluation(c=>{const byCode=new Map(summary.rows.map(r=>[r.code,r]));c.criteria.forEach(cr=>{const row=byCode.get(cr.code);if(!row)return;setStudentText(cr,'studentText',row.studentText);if(row.improvementTips!==undefined)setStudentText(cr,'improvementTips',row.improvementTips)})},'importar explicaciones para el alumnado');
+  if(result.ok){EXPLANATIONS_DRAFT=null;closeModal()}return result;
+ }catch(e){const message='Las explicaciones no se han aplicado: '+e.message;alert(message);return {ok:false,error:message}}
+}
+function explanationsFilePick(){
+ const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
+ input.onchange=()=>{const file=input.files[0];if(!file)return;if(file.size>4000000){document.getElementById('explanationsError').textContent='El archivo supera 4 MB. Las explicaciones no se han aplicado.';return}const reader=new FileReader();reader.onerror=()=>{document.getElementById('explanationsError').textContent='No se ha podido leer el archivo. Las explicaciones no se han aplicado.'};reader.onload=()=>{try{document.getElementById('explanationsJson').value=new TextDecoder('utf-8',{fatal:true}).decode(reader.result);previewExplanationsImport()}catch(e){document.getElementById('explanationsError').textContent='No se ha podido leer el JSON UTF-8: '+e.message}};reader.readAsArrayBuffer(file)};input.click();
+}
 // Every JSON entry point shows the same «Formato para IA» button: it copies a self-contained
 // prompt (structure, rules and a valid example) so an external AI returns JSON that passes validation.
 const AI_FORMAT_LABEL='Copiar formato JSON para IA';
@@ -3627,6 +4170,7 @@ const AI_FORMATS={
  criteria:{text:()=>criteriaInstructions(),status:'criteriaCopyStatus',attach:'la programación o el currículo'},
  calendar:{text:()=>schoolCalendarInstructions(calendarYear()),status:'schoolCalendarCopyStatus',attach:'el calendario oficial del centro (PDF o imagen)'},
  weights:{copy:()=>copyWeightsInstructions()},
+ explanations:{text:()=>explanationsInstructions(),status:'explanationsCopyStatus',attach:'la programación didáctica (opcional, ayuda a concretar los ejemplos)'},
  programming:{copy:()=>copyProgrammingInstructions()},
  rubric:{copy:()=>copyRubricInstructions()}
 };
@@ -3647,8 +4191,20 @@ function newCriterion(data,c){
  const cr=deep(data);if(cr.code===undefined||cr.code==='')cr.code=uid('_auto_criterion');
  if(typeof cr.code!=='string'||!cr.code.trim()||cr.code.includes('|')||c.criteria.some(x=>x.code===cr.code))throw new Error('Código duplicado o no válido: '+cr.code);
  if(typeof cr.description!=='string'||!cr.description.trim())throw new Error('Cada criterio necesita nombre o descripción.');
- if(!['number','string'].includes(typeof cr.weight)||String(cr.weight).trim()===''||!Number.isFinite(Number(cr.weight))||Number(cr.weight)<0)throw new Error('Cada criterio necesita una ponderación no negativa.');return cr;
+ if(!['number','string'].includes(typeof cr.weight)||String(cr.weight).trim()===''||!Number.isFinite(Number(cr.weight))||Number(cr.weight)<0)throw new Error('Cada criterio necesita una ponderación no negativa.');
+ for(const k of Object.keys(STUDENT_TEXT_FIELDS))if(cr[k]!==undefined)setStudentText(cr,k,cr[k]);return cr;
 }
+// Textos opcionales del criterio para el informe del alumnado. Ausentes = sin texto (nunca se guarda "").
+const STUDENT_TEXT_FIELDS={studentText:'Explicación para el alumnado',improvementTips:'Cómo mejorar'},STUDENT_TEXT_MAX=2000;
+function studentTextValue(value,label){if(typeof value!=='string')throw new Error(label+' debe ser texto.');const text=value.replace(/\r\n?/g,'\n').trim();if(text.length>STUDENT_TEXT_MAX)throw new Error(label+' admite como máximo '+STUDENT_TEXT_MAX+' caracteres.');return text}
+function setStudentText(cr,k,value){const text=studentTextValue(value,STUDENT_TEXT_FIELDS[k]);if(text)cr[k]=text;else delete cr[k]}
+const STUDENT_TEXT_OPEN=new Set();
+function toggleStudentTextPanel(code,open){if(open)STUDENT_TEXT_OPEN.add(code);else STUDENT_TEXT_OPEN.delete(code)}
+function studentTextSummary(c){const done=c.criteria.filter(cr=>cr.studentText).length;return `<div id="studentTextSummary" class="notice ${done<c.criteria.length?'warn':''}">Explicaciones para el alumnado: ${done} de ${c.criteria.length} criterios. ${done<c.criteria.length?'Los criterios sin explicación mostrarán solo el texto oficial en el informe del alumnado.':'Todos los criterios tienen explicación.'}</div>`}
+function studentTextPanel(c,cr,i){const n=i+1;return `<details class="criterion-student" ${STUDENT_TEXT_OPEN.has(cr.code)?'open':''} ontoggle="toggleStudentTextPanel(${jsArg(cr.code)},this.open)"><summary>Explicación para el alumnado · <span class="${cr.studentText?'':'muted'}">${cr.studentText?'añadida':'pendiente'}</span></summary>
+ <p class="tiny muted">Aparece en el informe del alumnado debajo del texto oficial. Escríbela en segunda persona, con lenguaje sencillo y diciendo qué tiene que saber hacer.</p>
+ <label class="student-text-field">Explicación para el alumnado<textarea aria-label="Explicación para el alumnado del criterio ${n}" rows="3" maxlength="${STUDENT_TEXT_MAX}" onchange="updateCriterion(${i},'studentText',this.value)">${esc(cr.studentText||'')}</textarea></label>
+ <label class="student-text-field">Cómo mejorar (una idea por línea)<textarea aria-label="Cómo mejorar del criterio ${n}" rows="3" maxlength="${STUDENT_TEXT_MAX}" onchange="updateCriterion(${i},'improvementTips',this.value)">${esc(cr.improvementTips||'')}</textarea></label></details>`}
 function addCriterion(){const code=document.getElementById('criterionCode').value.trim(),description=document.getElementById('criterionDescription').value.trim(),weight=document.getElementById('criterionWeight').value;return changeEvaluation(c=>c.criteria.push(newCriterion({code,description,weight:Number(weight.trim()===''?NaN:weight)},c)))}
 function updateCriterion(i,k,value){return changeEvaluation(c=>{
  const cr=c.criteria[i];if(!cr)throw new Error('Criterio inexistente.');
@@ -3657,6 +4213,7 @@ function updateCriterion(i,k,value){return changeEvaluation(c=>{
   newCriterion({...cr,code},{criteria:c.criteria.filter((_,n)=>n!==i)});
   if(old!==code){allActivities(c).forEach(({ac})=>{ac.criteria=ac.criteria.map(x=>x===old?code:x);(ac.rubric?.rows||[]).forEach(row=>{if(row.criterion===old)row.criterion=code})});c.grades=Object.fromEntries(Object.entries(c.grades).map(([key,v])=>{const parts=key.split('|');if(parts[2]===old)parts[2]=code;return [parts.join('|'),v]}));if(c.evaluationSelection)c.evaluationSelection.excludedCriteria=c.evaluationSelection.excludedCriteria.map(x=>x===old?code:x);cr.code=code}
  }else if(k==='description'||k==='weight'){const proposed={...cr,[k]:k==='weight'?value:value.trim()};newCriterion(proposed,{criteria:[]});cr[k]=proposed[k]}
+ else if(Object.hasOwn(STUDENT_TEXT_FIELDS,k))setStudentText(cr,k,value);
  else throw new Error('Campo no editable.');
 })}
 function duplicateCriterion(i){return changeEvaluation(c=>{const source=c.criteria[i];if(!source)throw new Error('Criterio inexistente.');c.criteria.push({...deep(source),code:uid('_auto_criterion'),description:source.description+' (copia)'})})}
@@ -4456,12 +5013,16 @@ const PAGES = {
       `${T('Configurar evaluación')}: introduce los criterios a mano o con ${T('Importar criterios JSON')} (con ayuda de una IA).`,
       `Pesos: ${T('Ponderación igual')} reparte por igual; ${T('Ponderación personalizada')} te deja escribir cada %; ${T('Importar ponderaciones')} los trae de tu propuesta didáctica con una IA. Deben sumar 100 %.`,
       `${T('Configurar evaluaciones (1.ª, 2.ª, 3.ª)')}: cuántas evaluaciones hay, qué criterios entran en cada una, si la nota es solo de lo trabajado en esa evaluación o continua, y cómo se calcula la final. ${T('Proponer según el calendario')} lo sugiere por fechas.`,
-      `${T('Banco de rúbricas')}: plantillas de rúbrica reutilizables.`],
-    note: ['La nota es la media ponderada de los criterios <strong>calificados</strong>; los no trabajados no cuentan como cero. La «cobertura» indica qué parte del peso total ya tiene nota.', 'Eliminar un criterio que ya tiene evidencias afecta a las notas: revisa antes.'] },
+      `${T('Banco de rúbricas')}: plantillas de rúbrica reutilizables.`,
+      `Explicación para el alumnado: en «Configuración de criterios», abre «Explicación para el alumnado» de cada criterio y escribe, en lenguaje sencillo, qué tiene que saber hacer y cómo mejorar. O hazlo de una vez con ${T('Importar explicaciones para el alumnado')} y una IA.`,
+      `${T('Informe PDF para el alumnado')}: elige alumno/a y evaluación. Con un alumno se abre su informe en otra pestaña: pulsa Imprimir (Ctrl+P) y elige «Guardar como PDF». Con «Todo el alumnado» se descarga un ZIP con un archivo por alumno, listo para abrir e imprimir. El enlace «PDF» junto a cada nombre abre el informe de ese alumno.`,
+      `${T('Exportar notas a Excel (.xlsx)')}: marca o desmarca qué incluir (descripción de los criterios, hoja Criterios, hoja Evidencias y observaciones). Para enviarlo sin tus anotaciones, desmarca Evidencias u Observaciones.`],
+    note: ['La nota es la media ponderada de los criterios <strong>calificados</strong>; los no trabajados no cuentan como cero. La «cobertura» indica qué parte del peso total ya tiene nota.', 'El informe del alumnado explica cada criterio, de dónde sale la nota, su evolución y cómo mejorar. Cuenta todas las evidencias del curso de cada criterio para que el alumno sepa cuántas le quedan; la nota es la de la evaluación elegida. Las observaciones solo salen si las marcas.', 'Eliminar un criterio que ya tiene evidencias afecta a las notas: revisa antes.'] },
   Observaciones: { title: 'Evaluación individualizada', what: 'La ficha de cada alumno: resultados por criterio, evidencias, observaciones y faltas.', steps: [
       `Busca al alumno o recórrelos con ${T('Alumno anterior')} / ${T('Alumno siguiente')}.`,
       'Elige el periodo del historial (curso completo o una evaluación).',
-      `Añade observaciones con ${T('Añadir observación')}.`],
+      `Añade observaciones con ${T('Añadir observación')}.`,
+      `${T('Informe PDF por criterios')}: abre el informe de ese alumno para imprimirlo o guardarlo en PDF.`],
     note: ['El periodo solo filtra el historial; no cambia la nota de evaluación.', 'Las anotaciones de «Apuntes de sesión» aparecen aquí automáticamente.', `${T('Configurar periodos')} define los tramos (por ejemplo, cada evaluación).`] },
   'Seguimiento de la programación': { title: 'Seguimiento de la programación', what: 'Te dice si estás siguiendo tu programación y por qué no, a partir de lo que anotas en el Calendario. Pensado para las actas de departamento. Solo consulta.', steps: [
       'Elige el periodo (por ejemplo, desde la última reunión de departamento) con los botones o con las fechas «Desde» y «Hasta».',
@@ -4631,12 +5192,21 @@ const IMPORTS = {
     <p>No se tocan criterios, actividades ni notas. Puedes seguir editando los pesos a mano.</p>` },
   rubric: { title: 'Cómo funciona: importar una rúbrica', html: () => `
     <ol class="hc-steps">
-      <li><b>Elige el origen.</b> Una rúbrica en Excel (.xlsx, hoja «Rúbrica») o CSV → ${T('Seleccionar archivo de rúbrica')}. O un documento cualquiera → con ayuda de una IA (paso 2).</li>
+      <li><b>Elige el origen.</b> Si ya la tienes en forma de tabla (Excel, Word o Google Docs), <b>cópiala y pégala</b>: primera columna, los indicadores; cada nivel, una columna con su puntuación en la cabecera, por ejemplo «Excelente (10)». También sirve un archivo CSV o Excel → ${T('Seleccionar archivo de rúbrica')}. Para cualquier otro documento, usa una IA (paso 2).</li>
       <li><b>Con IA.</b> ${T('Formato para IA')} → pega las instrucciones en la IA, adjunta el documento de la rúbrica y pega aquí la respuesta.</li>
       <li><b>Pulsa ${P('Previsualizar rúbrica')}</b>: verás indicadores y niveles. <strong>Aún no se guarda.</strong></li>
       <li><b>Confirma.</b> La rúbrica queda en tu Banco de rúbricas (o en la actividad desde la que la abriste).</li>
     </ol>
     <p>Los criterios que traiga la rúbrica son solo de referencia: <strong>nunca se asignan solos</strong>. Revisa la correspondencia al usarla en una actividad.</p>` },
+  explanations: { title: 'Cómo funciona: explicaciones para el alumnado', html: () => `
+    <ol class="hc-steps">
+      <li><b>Pulsa ${T('Formato para IA')}</b>. Las instrucciones copiadas ya incluyen tus criterios (código y texto oficial); no llevan datos del alumnado.</li>
+      <li><b>En la IA</b>: pega las instrucciones y, si quieres ejemplos más concretos, adjunta tu programación didáctica.</li>
+      <li><b>Pega la respuesta</b> abajo (o selecciona el archivo JSON) y pulsa ${P('Previsualizar explicaciones')}. <strong>Aún no se aplica nada.</strong></li>
+      <li><b>Revisa la vista previa</b>: el texto oficial al lado de la explicación y de los consejos. Avisa si sustituye una explicación que ya tenías.</li>
+      <li><b>Pulsa ${P('Aplicar explicaciones')}.</b> Solo cambian las explicaciones de los criterios cuyo código coincide.</li>
+    </ol>
+    <p>No se tocan notas, pesos ni actividades. Puedes retocar cada texto en «Explicación para el alumnado» y ${T('Deshacer')} si hace falta. Aparecerán en el informe del alumnado, debajo del criterio oficial.</p>` },
   calendar: { title: 'Cómo funciona: calendario del centro', html: () => `
     <ol class="hc-steps">
       <li><b>Pulsa ${T('Formato para IA')}</b> para copiar las instrucciones.</li>
@@ -4663,6 +5233,7 @@ function detectImport(box){
   if(box.querySelector('#programmingJson')) return targetCourse() ? 'programmingPart' : 'programmingCreate';
   if(box.querySelector('#criteriaJson')) return 'criteria';
   if(box.querySelector('#weightsJson')) return 'weights';
+  if(box.querySelector('#explanationsJson')) return 'explanations';
   if(box.querySelector('#rubricJson')) return 'rubric';
   if(box.querySelector('#schoolCalendarJson')) return 'calendar';
   if(box.querySelector('#studentsPaste')) return 'studentsPaste';
@@ -4713,7 +5284,7 @@ function extractJson(text){
   const candidate = t.slice(start, end + 1);
   try { JSON.parse(candidate); return candidate; } catch { return null; }
 }
-const CLEAN = [['createProgrammingCourse', 'programmingJson'], ['submitCriteriaJson', 'criteriaJson'], ['previewWeightsImport', 'weightsJson'], ['previewRubricJson', 'rubricJson'], ['saveSchoolCalendar', 'schoolCalendarJson']];
+const CLEAN = [['createProgrammingCourse', 'programmingJson'], ['submitCriteriaJson', 'criteriaJson'], ['previewWeightsImport', 'weightsJson'], ['previewExplanationsImport', 'explanationsJson'], ['previewRubricJson', 'rubricJson'], ['saveSchoolCalendar', 'schoolCalendarJson']];
 function wrapCleaners(){
   for(const [fn, id] of CLEAN){
     const orig = window[fn];

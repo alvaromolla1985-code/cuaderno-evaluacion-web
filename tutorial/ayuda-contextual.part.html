@@ -78,12 +78,16 @@ const PAGES = {
       `${T('Configurar evaluación')}: introduce los criterios a mano o con ${T('Importar criterios JSON')} (con ayuda de una IA).`,
       `Pesos: ${T('Ponderación igual')} reparte por igual; ${T('Ponderación personalizada')} te deja escribir cada %; ${T('Importar ponderaciones')} los trae de tu propuesta didáctica con una IA. Deben sumar 100 %.`,
       `${T('Configurar evaluaciones (1.ª, 2.ª, 3.ª)')}: cuántas evaluaciones hay, qué criterios entran en cada una, si la nota es solo de lo trabajado en esa evaluación o continua, y cómo se calcula la final. ${T('Proponer según el calendario')} lo sugiere por fechas.`,
-      `${T('Banco de rúbricas')}: plantillas de rúbrica reutilizables.`],
-    note: ['La nota es la media ponderada de los criterios <strong>calificados</strong>; los no trabajados no cuentan como cero. La «cobertura» indica qué parte del peso total ya tiene nota.', 'Eliminar un criterio que ya tiene evidencias afecta a las notas: revisa antes.'] },
+      `${T('Banco de rúbricas')}: plantillas de rúbrica reutilizables.`,
+      `Explicación para el alumnado: en «Configuración de criterios», abre «Explicación para el alumnado» de cada criterio y escribe, en lenguaje sencillo, qué tiene que saber hacer y cómo mejorar. O hazlo de una vez con ${T('Importar explicaciones para el alumnado')} y una IA.`,
+      `${T('Informe PDF para el alumnado')}: elige alumno/a y evaluación. Con un alumno se abre su informe en otra pestaña: pulsa Imprimir (Ctrl+P) y elige «Guardar como PDF». Con «Todo el alumnado» se descarga un ZIP con un archivo por alumno, listo para abrir e imprimir. El enlace «PDF» junto a cada nombre abre el informe de ese alumno.`,
+      `${T('Exportar notas a Excel (.xlsx)')}: marca o desmarca qué incluir (descripción de los criterios, hoja Criterios, hoja Evidencias y observaciones). Para enviarlo sin tus anotaciones, desmarca Evidencias u Observaciones.`],
+    note: ['La nota es la media ponderada de los criterios <strong>calificados</strong>; los no trabajados no cuentan como cero. La «cobertura» indica qué parte del peso total ya tiene nota.', 'El informe del alumnado explica cada criterio, de dónde sale la nota, su evolución y cómo mejorar. Cuenta todas las evidencias del curso de cada criterio para que el alumno sepa cuántas le quedan; la nota es la de la evaluación elegida. Las observaciones solo salen si las marcas.', 'Eliminar un criterio que ya tiene evidencias afecta a las notas: revisa antes.'] },
   Observaciones: { title: 'Evaluación individualizada', what: 'La ficha de cada alumno: resultados por criterio, evidencias, observaciones y faltas.', steps: [
       `Busca al alumno o recórrelos con ${T('Alumno anterior')} / ${T('Alumno siguiente')}.`,
       'Elige el periodo del historial (curso completo o una evaluación).',
-      `Añade observaciones con ${T('Añadir observación')}.`],
+      `Añade observaciones con ${T('Añadir observación')}.`,
+      `${T('Informe PDF por criterios')}: abre el informe de ese alumno para imprimirlo o guardarlo en PDF.`],
     note: ['El periodo solo filtra el historial; no cambia la nota de evaluación.', 'Las anotaciones de «Apuntes de sesión» aparecen aquí automáticamente.', `${T('Configurar periodos')} define los tramos (por ejemplo, cada evaluación).`] },
   'Seguimiento de la programación': { title: 'Seguimiento de la programación', what: 'Te dice si estás siguiendo tu programación y por qué no, a partir de lo que anotas en el Calendario. Pensado para las actas de departamento. Solo consulta.', steps: [
       'Elige el periodo (por ejemplo, desde la última reunión de departamento) con los botones o con las fechas «Desde» y «Hasta».',
@@ -253,12 +257,21 @@ const IMPORTS = {
     <p>No se tocan criterios, actividades ni notas. Puedes seguir editando los pesos a mano.</p>` },
   rubric: { title: 'Cómo funciona: importar una rúbrica', html: () => `
     <ol class="hc-steps">
-      <li><b>Elige el origen.</b> Una rúbrica en Excel (.xlsx, hoja «Rúbrica») o CSV → ${T('Seleccionar archivo de rúbrica')}. O un documento cualquiera → con ayuda de una IA (paso 2).</li>
+      <li><b>Elige el origen.</b> Si ya la tienes en forma de tabla (Excel, Word o Google Docs), <b>cópiala y pégala</b>: primera columna, los indicadores; cada nivel, una columna con su puntuación en la cabecera, por ejemplo «Excelente (10)». También sirve un archivo CSV o Excel → ${T('Seleccionar archivo de rúbrica')}. Para cualquier otro documento, usa una IA (paso 2).</li>
       <li><b>Con IA.</b> ${T('Formato para IA')} → pega las instrucciones en la IA, adjunta el documento de la rúbrica y pega aquí la respuesta.</li>
       <li><b>Pulsa ${P('Previsualizar rúbrica')}</b>: verás indicadores y niveles. <strong>Aún no se guarda.</strong></li>
       <li><b>Confirma.</b> La rúbrica queda en tu Banco de rúbricas (o en la actividad desde la que la abriste).</li>
     </ol>
     <p>Los criterios que traiga la rúbrica son solo de referencia: <strong>nunca se asignan solos</strong>. Revisa la correspondencia al usarla en una actividad.</p>` },
+  explanations: { title: 'Cómo funciona: explicaciones para el alumnado', html: () => `
+    <ol class="hc-steps">
+      <li><b>Pulsa ${T('Formato para IA')}</b>. Las instrucciones copiadas ya incluyen tus criterios (código y texto oficial); no llevan datos del alumnado.</li>
+      <li><b>En la IA</b>: pega las instrucciones y, si quieres ejemplos más concretos, adjunta tu programación didáctica.</li>
+      <li><b>Pega la respuesta</b> abajo (o selecciona el archivo JSON) y pulsa ${P('Previsualizar explicaciones')}. <strong>Aún no se aplica nada.</strong></li>
+      <li><b>Revisa la vista previa</b>: el texto oficial al lado de la explicación y de los consejos. Avisa si sustituye una explicación que ya tenías.</li>
+      <li><b>Pulsa ${P('Aplicar explicaciones')}.</b> Solo cambian las explicaciones de los criterios cuyo código coincide.</li>
+    </ol>
+    <p>No se tocan notas, pesos ni actividades. Puedes retocar cada texto en «Explicación para el alumnado» y ${T('Deshacer')} si hace falta. Aparecerán en el informe del alumnado, debajo del criterio oficial.</p>` },
   calendar: { title: 'Cómo funciona: calendario del centro', html: () => `
     <ol class="hc-steps">
       <li><b>Pulsa ${T('Formato para IA')}</b> para copiar las instrucciones.</li>
@@ -285,6 +298,7 @@ function detectImport(box){
   if(box.querySelector('#programmingJson')) return targetCourse() ? 'programmingPart' : 'programmingCreate';
   if(box.querySelector('#criteriaJson')) return 'criteria';
   if(box.querySelector('#weightsJson')) return 'weights';
+  if(box.querySelector('#explanationsJson')) return 'explanations';
   if(box.querySelector('#rubricJson')) return 'rubric';
   if(box.querySelector('#schoolCalendarJson')) return 'calendar';
   if(box.querySelector('#studentsPaste')) return 'studentsPaste';
@@ -335,7 +349,7 @@ function extractJson(text){
   const candidate = t.slice(start, end + 1);
   try { JSON.parse(candidate); return candidate; } catch { return null; }
 }
-const CLEAN = [['createProgrammingCourse', 'programmingJson'], ['submitCriteriaJson', 'criteriaJson'], ['previewWeightsImport', 'weightsJson'], ['previewRubricJson', 'rubricJson'], ['saveSchoolCalendar', 'schoolCalendarJson']];
+const CLEAN = [['createProgrammingCourse', 'programmingJson'], ['submitCriteriaJson', 'criteriaJson'], ['previewWeightsImport', 'weightsJson'], ['previewExplanationsImport', 'explanationsJson'], ['previewRubricJson', 'rubricJson'], ['saveSchoolCalendar', 'schoolCalendarJson']];
 function wrapCleaners(){
   for(const [fn, id] of CLEAN){
     const orig = window[fn];
