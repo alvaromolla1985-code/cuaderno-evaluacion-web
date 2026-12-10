@@ -12,7 +12,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuaderno de evaluación</title>
-<!-- Versión web generada desde la versión de escritorio 1.9.2 -->
+<!-- Versión web generada desde la versión de escritorio 1.10.5 -->
 <style>
 :root{--accent:#2563eb;--bg:#f4f6f8;--card:#fff;--text:#172033;--muted:#657084;--line:#dfe4ea;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--shadow:0 8px 24px rgba(15,23,42,.08)}
 *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
@@ -452,14 +452,35 @@ button.cal-day{cursor:pointer;color:#1f3557}button.cal-day:focus-visible{outline
  function origin(x){if(x!==null&&(typeof x!=='string'||!x.trim()||x.length>500))throw Error('Criterio de origen no válido. Usa null si no aparece.');return x}
  function validateLevels(list){if(!Array.isArray(list)||list.length<1||list.length>40)throw Error('Cada fila necesita de 1 a 40 niveles.');const values=new Set();return list.map(level=>{keys(level,['value','label','description']);if(typeof level.value!=='number'||!Number.isFinite(level.value)||level.value<0||level.value>10)throw Error('La puntuación de nivel debe ser numérica, finita y entre 0 y 10.');if(values.has(level.value))throw Error('Puntuación duplicada dentro de la fila.');values.add(level.value);text(level.label??'','Nombre de nivel',500);text(level.description,'Descriptor',20000);return {value:level.value,label:level.label??'',description:level.description}})}
  function levels(row){return row.levels!==undefined?validateLevels(row.levels):descriptors.map((k,i)=>({value:legacyValues[i],label:'',description:row[k]??''}))}
- function row(x,field,version){keys(x,['label','weight',field,...(version===1?descriptors:['levels'])]);text(x.label,'Fila',1000,true);if(x.weight!==null&&x.weight!==undefined&&(typeof x.weight!=='number'||!Number.isFinite(x.weight)||x.weight<0))throw Error('El peso debe ser un número finito no negativo.');origin(x[field]??null);if(version===1)descriptors.forEach(k=>text(x[k],k,20000));return {label:x.label,weight:x.weight??null,[field]:x[field]??null,levels:version===1?levels(x):validateLevels(x.levels)}}
+ // Indicadores opcionales de una fila («qué se pedía»): [{id, texto}]. Los niveles describen el desempeño para el alumno.
+ const INDICATOR_ID=/^[A-Za-z0-9_.-]{1,40}$/;
+ function validateIndicators(list){if(list===undefined)return undefined;if(!Array.isArray(list)||list.length>40)throw Error('Los indicadores de una fila deben ser una lista de hasta 40.');const ids=new Set();return list.map(i=>{keys(i,['id','texto']);if(typeof i.id!=='string'||!INDICATOR_ID.test(i.id)||ids.has(i.id))throw Error('Cada indicador necesita un id único dentro de la fila (letras, números, punto, guion o guion bajo; máximo 40).');ids.add(i.id);text(i.texto,'Texto del indicador',1000,true);return {id:i.id,texto:i.texto}})}
+ // Rúbricas que llevan los indicadores escritos en el nivel más alto («Indicadores: I1 …; I2 …. Cumple 4 de 4»):
+ // se extraen para el informe y para Claude, sin tocar lo guardado. texts: descriptor sin la lista.
+ function indicatorsFromText(levelList){
+  const top=[...(levelList||[])].sort((a,b)=>b.value-a.value)[0],d=String(top?.description||'');
+  const m=/Indicadores\s*:\s*/i.exec(d);if(!m)return null;
+  const body=d.slice(m.index+m[0].length),parts=body.split(/;\s*(?=I\d{1,2}\b)/);
+  if(!/^I\d{1,2}\b/.test(parts[0]||''))return null;
+  const last=parts[parts.length-1],end=/\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])/.exec(last);
+  let rest='';if(end){rest=last.slice(end.index+1).trim();parts[parts.length-1]=last.slice(0,end.index)}
+  const seen=new Set(),list=[];
+  for(const p of parts){const x=/^I(\d{1,2})\b[\s.:)\-–—]*(.+)$/s.exec(p.trim());if(!x)return null;const id='i'+Number(x[1]);if(seen.has(id))return null;seen.add(id);
+   const t=x[2].trim().replace(/\.$/,'');if(!t)return null;list.push({id,texto:(t[0].toUpperCase()+t.slice(1)).slice(0,1000)})}
+  if(list.length<2||list.length>40)return null;
+  return {indicadores:list,description:(d.slice(0,m.index)+rest).trim()};
+ }
+ const withIndicators=(out,x)=>{const ind=validateIndicators(x.indicadores);if(ind&&ind.length)out.indicadores=ind;return out};
+ function row(x,field,version){keys(x,['label','weight',field,...(version===1?descriptors:['levels']),'indicadores']);text(x.label,'Fila',1000,true);if(x.weight!==null&&x.weight!==undefined&&(typeof x.weight!=='number'||!Number.isFinite(x.weight)||x.weight<0))throw Error('El peso debe ser un número finito no negativo.');origin(x[field]??null);if(version===1)descriptors.forEach(k=>text(x[k],k,20000));return withIndicators({label:x.label,weight:x.weight??null,[field]:x[field]??null,levels:version===1?levels(x):validateLevels(x.levels)},x)}
  function structure(x,field,version){text(x.name,'Nombre',200,true);text(x.description??'','Descripción',5000);if(!Array.isArray(x.rows)||!x.rows.length||x.rows.length>1000)throw Error('La rúbrica necesita de 1 a 1000 filas.');return {name:x.name,description:x.description??'',rows:x.rows.map(r=>row(r,field,version??(r.levels!==undefined?2:1)))}}
  function validate(data){keys(data,['format','version','name','description','rows']);if(data.format!=='cuaderno-rubrica'||![1,2].includes(data.version))throw Error('Se necesita cuaderno-rubrica versión 1 o 2.');return {format:'cuaderno-rubrica',version:2,...structure(data,'criterion',data.version)}}
  function template(data){const d=validate(data);return {name:d.name,description:d.description,rows:d.rows.map(r=>{const {criterion,...rest}=r;return {...rest,originCriterion:criterion}})}}
- function external(t){return validate({format:'cuaderno-rubrica',version:2,name:t.name,description:t.description??'',rows:t.rows.map(r=>({label:r.label,weight:r.weight,criterion:r.originCriterion??null,levels:levels(r)}))})}
- function fromActivity(ac){return template({format:'cuaderno-rubrica',version:2,name:ac.rubric?.name||ac.name,description:ac.rubric?.description||'',rows:(ac.rubric?.rows||[]).map(r=>({label:r.label,weight:Number(r.weight??1),criterion:r.criterion||null,levels:levels(r)}))})}
+ function external(t){return validate({format:'cuaderno-rubrica',version:2,name:t.name,description:t.description??'',rows:t.rows.map(r=>withIndicators({label:r.label,weight:r.weight,criterion:r.originCriterion??null,levels:levels(r)},r))})}
+ function fromActivity(ac){return template({format:'cuaderno-rubrica',version:2,name:ac.rubric?.name||ac.name,description:ac.rubric?.description||'',rows:(ac.rubric?.rows||[]).map(r=>withIndicators({label:r.label,weight:Number(r.weight??1),criterion:r.criterion||null,levels:levels(r)},r))})}
  function validateBank(bank){if(bank===undefined)return [];if(!Array.isArray(bank)||bank.length>1000)throw Error('El banco de rúbricas debe ser una lista de hasta 1000 plantillas.');const ids=new Set();bank.forEach(entry=>{keys(entry,['id','name','description','rows']);text(entry.id,'ID del banco',200,true);if(ids.has(entry.id))throw Error('ID de banco duplicado.');ids.add(entry.id);structure(entry,'originCriterion')});return bank}
- function apply(t,assignments,allowed,uid){const normalized=structure(t,'originCriterion');if(normalized.rows.some(r=>r.weight===null))throw Error('Completa todos los pesos antes de aplicar la rúbrica.');if(!Array.isArray(assignments)||assignments.length!==normalized.rows.length||assignments.some(code=>typeof code!=='string'||code!==''&&!allowed.includes(code)))throw Error('Asigna únicamente criterios permitidos por esta actividad en el curso actual.');return {name:normalized.name,description:normalized.description,rows:normalized.rows.map((r,i)=>({id:uid('rub'),label:r.label,weight:r.weight,criterion:assignments[i],levels:clone(r.levels)}))}}
+ // keepIds (opcional): identificadores de la rúbrica actual que se conservan, por nombre de fila y, si no, por posición.
+ function apply(t,assignments,allowed,uid,keepIds){const normalized=structure(t,'originCriterion');if(normalized.rows.some(r=>r.weight===null))throw Error('Completa todos los pesos antes de aplicar la rúbrica.');if(!Array.isArray(assignments)||assignments.length!==normalized.rows.length||assignments.some(code=>typeof code!=='string'||code!==''&&!allowed.includes(code)))throw Error('Asigna únicamente criterios permitidos por esta actividad en el curso actual.');const ids=reuseIds(normalized.rows,keepIds);return {name:normalized.name,description:normalized.description,rows:normalized.rows.map((r,i)=>withIndicators({id:ids[i]||uid('rub'),label:r.label,weight:r.weight,criterion:assignments[i],levels:clone(r.levels)},r))}}
+ function reuseIds(rows,old){if(!Array.isArray(old)||!old.length)return [];const free=old.filter(o=>o&&typeof o.id==='string'&&o.id),taken=new Set(),out=rows.map(r=>{const m=free.find(o=>!taken.has(o.id)&&o.label===r.label);if(m){taken.add(m.id);return m.id}return null});return out.map((id,i)=>{if(id)return id;const m=free[i]&&!taken.has(free[i].id)?free[i]:free.find(o=>!taken.has(o.id)&&!rows.some(r=>r.label===o.label));if(m){taken.add(m.id);return m.id}return null})}
  function table(data){const d=validate(data);return [headers.slice(),...d.rows.flatMap((r,i)=>r.levels.map(l=>[d.name,d.description,i+1,r.label,r.weight??'',r.criterion??'',l.value,l.label,l.description]))]}
  function cellWeight(x){if(x===null||x===undefined||typeof x==='string'&&!x.trim())return null;if(!['number','string'].includes(typeof x))throw Error('Peso no válido.');return Number(x)}
  function fromTable(cells){if(!Array.isArray(cells)||cells.length<2||cells.length>40001)throw Error('Tabla de rúbrica no válida.');const legacy=JSON.stringify(cells[0])===JSON.stringify(legacyHeaders);if(!legacy&&JSON.stringify(cells[0])!==JSON.stringify(headers))throw Error('Columnas incorrectas. Usa el modelo CSV/Excel de la aplicación.');const name=cells[1][0],description=cells[1][1]??'',rows=[];let current=null;
@@ -497,7 +518,446 @@ Ejemplo: {"format":"cuaderno-rubrica","version":2,"name":"Exposición oral","des
  function fromCells(cells,fallbackName=''){const first=JSON.stringify((cells?.[0]||[]).map(cellText));if(first===JSON.stringify(headers)||first===JSON.stringify(legacyHeaders))return {data:fromTable(cells),notes:[]};return fromGrid(cells,fallbackName)}
  function detectDelimiter(text){const counts={'\t':0,';':0,',':0};let quoted=false;String(text??'').replace(/^﻿/,'').split(/\r\n|\r|\n/).filter(l=>l.trim()).slice(0,5).forEach(line=>{for(const ch of line){if(ch==='"')quoted=!quoted;else if(!quoted&&ch in counts)counts[ch]++}});const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];return best[1]?best[0]:','}
  function decodeText(bytes){try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{return new TextDecoder('windows-1252').decode(bytes)}}
- return {descriptors,headers,legacyHeaders,validate,template,external,fromActivity,validateBank,apply,table,fromTable,csv,instructions,clone,equalWeights,levels,validateLevels,fromGrid,fromCells,detectDelimiter,decodeText,headerScore};
+ return {indicatorsFromText,validateIndicators,descriptors,headers,legacyHeaders,validate,template,external,fromActivity,validateBank,apply,table,fromTable,csv,instructions,clone,equalWeights,levels,validateLevels,fromGrid,fromCells,detectDelimiter,decodeText,headerScore};
+});
+</script>
+<script>/* correction-model.js */
+/* Corrección con Claude: modelo compartido por la app (renderer y proceso principal) y por el
+   servidor MCP. Define los formatos de la carpeta de intercambio, los códigos seudónimos (E1, E2…)
+   y las validaciones. No accede al disco ni a la red. Los nombres del alumnado nunca forman parte
+   de lo que se exporta: solo se usan, en local, para comprobar que no aparecen. */
+(function(root,factory){
+  const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;else root.CorrectionModel=api;
+})(typeof globalThis==='object'?globalThis:this,function(root){
+  'use strict';
+  const Rubric=typeof module==='object'&&module.exports?require('./rubric-contract.js'):root.RubricContract;
+  const FOLDER='correccion-claude';
+  const MAX_SIDE=1568;
+  const STATES=['pendiente','propuesta','validado'];
+  const CODE=/^E[1-9]\d{0,3}$/;
+  const SAFE_ID=/^[A-Za-z0-9_-]{1,100}$/;
+  const PAGE=/^p([1-9]\d{0,2})\.jpg$/;
+  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  const fail=message=>{throw new Error(message)};
+  const check=(condition,message)=>{if(!condition)fail(message)};
+  const onlyKeys=(x,allowed,label)=>check(object(x)&&Object.keys(x).every(k=>allowed.includes(k)),label+': propiedades no permitidas.');
+  const text=(x,max)=>typeof x==='string'&&x.length<=max;
+
+  // FNV-1a (dos pasadas) para nombres de carpeta y huellas: determinista y sin dependencias.
+  function hash(value){
+    const s=String(value);let a=0x811c9dc5,b=0x01000193^0x5bd1e995;
+    for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0}
+    return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0');
+  }
+  // Carpeta de una actividad: su ID si ya es seguro; si no, una huella sin datos legibles.
+  function folderId(activityId){
+    check(typeof activityId==='string'&&activityId.length>0,'Actividad sin identificador.');
+    return SAFE_ID.test(activityId)?activityId:'A'+hash(activityId);
+  }
+  const codeNumber=code=>Number(String(code).slice(1));
+  const byCode=(a,b)=>codeNumber(a)-codeNumber(b);
+
+  // ---- Campos opcionales en los datos de la app ----
+  // course.correctionCodes = { next: n, students: { idAlumno: 'E1' } }. Los códigos no se reutilizan.
+  function validateCodes(c){
+    const m=c.correctionCodes;if(m===undefined)return;
+    onlyKeys(m,['next','students'],'Códigos de corrección');
+    check(Number.isInteger(m.next)&&m.next>=1&&m.next<=9999,'Códigos de corrección: contador no válido.');
+    check(object(m.students),'Códigos de corrección: tabla no válida.');
+    const ids=new Set((c.students||[]).map(s=>s.id)),seen=new Set();
+    for(const [id,code] of Object.entries(m.students)){
+      check(ids.has(id),'Códigos de corrección: alumno inexistente.');
+      check(typeof code==='string'&&CODE.test(code)&&codeNumber(code)<m.next,'Códigos de corrección: código no válido.');
+      check(!seen.has(code),'Códigos de corrección: código repetido.');seen.add(code);
+    }
+  }
+  // activity.claudeCorrection = { masks:[{x,y,w,h,pages}], pagesPerExam?, instructions? }
+  function validateMask(m){
+    onlyKeys(m,['x','y','w','h','pages'],'Zona de enmascarado');
+    for(const k of ['x','y','w','h'])check(typeof m[k]==='number'&&Number.isFinite(m[k])&&m[k]>=0&&m[k]<=1,'Zona de enmascarado: medidas entre 0 y 1.');
+    check(m.w>0&&m.h>0&&m.x+m.w<=1.000001&&m.y+m.h<=1.000001,'Zona de enmascarado fuera de la página.');
+    check(m.pages==='first'||m.pages==='all','Zona de enmascarado: páginas no válidas.');
+  }
+  function validateActivityConfig(ac){
+    const x=ac.claudeCorrection;if(x===undefined)return;
+    onlyKeys(x,['masks','pagesPerExam','instructions'],'Corrección con Claude');
+    // Las zonas son opcionales: con el OCR, la zona se detecta en cada examen.
+    check(x.masks===undefined||Array.isArray(x.masks)&&x.masks.length>=1&&x.masks.length<=10,'Corrección con Claude: de 1 a 10 zonas de enmascarado.');
+    (x.masks||[]).forEach(validateMask);
+    check(x.pagesPerExam===undefined||Number.isInteger(x.pagesPerExam)&&x.pagesPerExam>=1&&x.pagesPerExam<=60,'Corrección con Claude: páginas por examen no válidas.');
+    check(x.instructions===undefined||text(x.instructions,5000),'Corrección con Claude: instrucciones demasiado largas.');
+  }
+  function validateCourse(c){
+    validateCodes(c);validateExamReports(c);
+    (c.sdas||[]).forEach(sd=>(sd.sessions||[]).forEach(se=>(se.activities||[]).forEach(ac=>{if(object(ac))validateActivityConfig(ac)})));
+  }
+  // Tras borrar alumnado: se retira su código, pero el contador no retrocede.
+  function cleanup(c){
+    // Informes de examen de alumnado o actividades que ya no existen.
+    if(object(c.examReports)){
+      const ids=new Set((c.students||[]).map(s=>s.id)),acts=new Set();
+      (c.sdas||[]).forEach(sd=>(sd.sessions||[]).forEach(se=>(se.activities||[]).forEach(ac=>acts.add(ac.id))));
+      for(const key of Object.keys(c.examReports)){const [stu,aid]=key.split('|');if(!ids.has(stu)||!acts.has(aid))delete c.examReports[key]}
+      if(!Object.keys(c.examReports).length)delete c.examReports;
+    }
+    const m=c.correctionCodes;if(!object(m)||!object(m.students))return;
+    const ids=new Set(c.students.map(s=>s.id));
+    for(const id of Object.keys(m.students))if(!ids.has(id))delete m.students[id];
+  }
+  // Asigna códigos estables a los alumnos indicados que aún no tienen. Modifica c.
+  function ensureCodes(c,studentIds){
+    const m=c.correctionCodes||(c.correctionCodes={next:1,students:{}});
+    const known=new Set(c.students.map(s=>s.id));
+    for(const id of studentIds){
+      check(known.has(id),'Alumno inexistente.');
+      if(!m.students[id]){check(m.next<=9999,'Se ha alcanzado el máximo de códigos.');m.students[id]='E'+m.next;m.next++}
+    }
+    return Object.fromEntries(studentIds.map(id=>[id,m.students[id]]));
+  }
+  function studentOfCode(c,code){
+    const entry=Object.entries(c.correctionCodes?.students||{}).find(([,v])=>v===code);
+    return entry?entry[0]:null;
+  }
+
+  // ---- Detección de nombres (seudonimización) ----
+  const STOP=new Set(['de','del','la','las','los','el','y','e','i','da','do','dos','das','van','von','der','den','san','santa','mac','mc','al']);
+  const plain=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  function nameTokens(students){
+    const out=new Set();
+    (students||[]).forEach(s=>plain(s.name||'').split(/[^a-z0-9ñç]+/).forEach(t=>{if(t.length>=3&&!STOP.has(t)&&!/^\d+$/.test(t))out.add(t)}));
+    return [...out];
+  }
+  function findNames(value,tokens){
+    if(!tokens.length)return [];
+    const words=new Set(plain(value).split(/[^a-z0-9ñç]+/).filter(Boolean));
+    return tokens.filter(t=>words.has(t));
+  }
+  // Recorre claves y valores de texto de cualquier estructura JSON.
+  function scanForNames(data,tokens){
+    const found=new Set();
+    const walk=x=>{if(typeof x==='string'){findNames(x,tokens).forEach(t=>found.add(t));return}
+      if(Array.isArray(x)){x.forEach(walk);return}
+      if(object(x))for(const [k,v] of Object.entries(x)){findNames(k,tokens).forEach(t=>found.add(t));walk(v)}};
+    walk(data);return [...found];
+  }
+
+  // ---- Rúbrica ----
+  function rubricItems(ac){
+    return (ac.rubric?.rows||[]).map(r=>({idItem:r.id,texto:r.label,criterio:r.criterion||null,peso:Number(r.weight??1),
+      niveles:Rubric.levels(r).map(l=>({valor:l.value,nombre:l.label||'',descriptor:l.description||''})),
+      ...rowIndicators(r)}));
+  }
+  // Indicadores de una fila: los propios o, si no tiene, los escritos en el texto del nivel más alto («Indicadores: I1 …»).
+  function rowIndicators(r){const own=Array.isArray(r.indicadores)&&r.indicadores.length?r.indicadores:Rubric.indicatorsFromText(Rubric.levels(r))?.indicadores;return own&&own.length?{indicadores:own.map(i=>({id:i.id,texto:i.texto}))}:{}}
+  function rubricFingerprint(items){return hash(JSON.stringify((items||[]).map(i=>[i.idItem,i.niveles.map(n=>n.valor)])))}
+  // Valida la rúbrica que propone Claude: modelo cuaderno-rubrica v2 con criterios de la actividad.
+  function validateRubricProposal(data,criteria){
+    let v;try{v=Rubric.validate(data)}catch(e){fail('La rúbrica no es válida: '+e.message)}
+    const codes=new Set((criteria||[]).map(c=>c.codigo));
+    v.rows.forEach((r,i)=>{
+      check(r.weight!==null,'Fila '+(i+1)+' («'+r.label+'»): indica un peso numérico.');
+      check(r.criterion===null||codes.has(r.criterion),'Fila '+(i+1)+' («'+r.label+'»): el criterio «'+r.criterion+'» no pertenece a esta actividad. Usa uno de: '+[...codes].join(', ')+'.');
+    });
+    return v;
+  }
+
+  // ---- actividad.json ----
+  function buildActivityJson(c,ac,codes,generatedAt){
+    const crit=new Map((c.criteria||[]).map(cr=>[cr.code,cr]));
+    const items=ac.instrument==='rubric'&&ac.rubric?.rows?.length?rubricItems(ac):null;
+    return {formato:'cuaderno-correccion-actividad',version:1,idActividad:folderId(ac.id),
+      materia:String(c.subject||c.name||''),curso:String(c.level||''),actividad:String(ac.name||''),
+      descripcion:String(ac.description||''),
+      criterios:ac.criteria.filter(code=>crit.has(code)).map(code=>({codigo:code,descripcion:crit.get(code).description||''})),
+      rubrica:items?{nombre:String(ac.rubric.name||ac.name||''),descripcion:String(ac.rubric.description||''),items,huella:rubricFingerprint(items)}:null,
+      instrucciones:String(ac.claudeCorrection?.instructions||''),
+      examenes:[...codes].sort(byCode),generado:generatedAt};
+  }
+  function validateActivityJson(a){
+    onlyKeys(a,['formato','version','idActividad','materia','curso','actividad','descripcion','criterios','rubrica','instrucciones','examenes','generado'],'actividad.json');
+    check(a.formato==='cuaderno-correccion-actividad'&&a.version===1,'actividad.json: formato no reconocido.');
+    check(typeof a.idActividad==='string'&&SAFE_ID.test(a.idActividad),'actividad.json: identificador no válido.');
+    for(const k of ['materia','curso','actividad'])check(text(a[k],500),'actividad.json: '+k+' no válido.');
+    check(text(a.descripcion,20000)&&text(a.instrucciones,5000)&&text(a.generado,40),'actividad.json: textos no válidos.');
+    check(Array.isArray(a.criterios)&&a.criterios.length<=200,'actividad.json: criterios no válidos.');
+    a.criterios.forEach(cr=>{onlyKeys(cr,['codigo','descripcion'],'Criterio');check(text(cr.codigo,200)&&text(cr.descripcion,20000),'Criterio no válido.')});
+    check(Array.isArray(a.examenes)&&a.examenes.length<=500&&a.examenes.every(x=>typeof x==='string'&&CODE.test(x))&&new Set(a.examenes).size===a.examenes.length,'actividad.json: códigos de examen no válidos.');
+    if(a.rubrica!==null){
+      onlyKeys(a.rubrica,['nombre','descripcion','items','huella'],'Rúbrica');
+      check(text(a.rubrica.nombre,200)&&text(a.rubrica.descripcion,5000)&&Array.isArray(a.rubrica.items)&&a.rubrica.items.length>=1&&a.rubrica.items.length<=1000,'Rúbrica no válida.');
+      const ids=new Set();
+      a.rubrica.items.forEach(i=>{onlyKeys(i,['idItem','texto','criterio','peso','niveles','indicadores'],'Ítem de rúbrica');
+        try{Rubric.validateIndicators(i.indicadores)}catch(e){fail('Ítem de rúbrica: '+e.message)}
+        check(typeof i.idItem==='string'&&SAFE_ID.test(i.idItem)&&!ids.has(i.idItem),'Ítem de rúbrica sin identificador válido.');ids.add(i.idItem);
+        check(text(i.texto,1000)&&(i.criterio===null||text(i.criterio,200))&&typeof i.peso==='number'&&Number.isFinite(i.peso)&&i.peso>=0,'Ítem de rúbrica no válido.');
+        Rubric.validateLevels((i.niveles||[]).map(n=>{onlyKeys(n,['valor','nombre','descriptor'],'Nivel');return {value:n.valor,label:n.nombre,description:n.descriptor}}));});
+      check(a.rubrica.huella===rubricFingerprint(a.rubrica.items),'Rúbrica: huella no coincide.');
+    }
+    return a;
+  }
+
+  // ---- Propuestas de Claude ----
+  // items: [{idItem, nivel, justificacion}] — todos los ítems, una vez cada uno, con un nivel existente.
+  // nivel null: no se evalúa (por ejemplo, la expresión escrita de una pregunta en blanco).
+  // Informe: texto libre (informe_examen, formato 1) o estructurado por preguntas (informe, formato 2).
+  const SHORT=200,MID=4000,LONG=20000;
+  function str(x,max,label,required=false){check(typeof x==='string'&&x.length<=max&&(!required||x.trim()),label+(required?' es obligatorio':' no es válido')+' (máximo '+max+' caracteres).');return x.trim()}
+  function optStr(x,max,label){return x===undefined||x===null?'':str(x,max,label)}
+  // Informe estructurado: una ficha por pregunta con las filas de la rúbrica que la puntúan.
+  function validateReport(r,rubrica){
+    check(object(r),'informe: debe ser un objeto con preguntas y resumen.');
+    onlyKeys(r,['introduccion','preguntas','resumen'],'informe');
+    const rows=new Set(rubrica.items.map(i=>i.idItem)),used=new Set();
+    check(Array.isArray(r.preguntas)&&r.preguntas.length>=1&&r.preguntas.length<=60,'informe.preguntas: de 1 a 60 preguntas.');
+    const preguntas=r.preguntas.map((q,n)=>{
+      const where='Pregunta '+(n+1);
+      check(object(q),where+': formato no válido.');
+      onlyKeys(q,['etiqueta','titulo','items','respuesta','bien','falta','consejos','errores','modelo'],where);
+      check(Array.isArray(q.items)&&q.items.length>=1&&q.items.length<=100,where+': indica en items las filas de la rúbrica que la puntúan.');
+      q.items.forEach(id=>{check(rows.has(id),where+': el ítem «'+id+'» no existe en la rúbrica.');check(!used.has(id),where+': el ítem «'+id+'» ya está en otra pregunta. Cada fila de la rúbrica va en una sola pregunta.');used.add(id)});
+      check(q.consejos===undefined||Array.isArray(q.consejos)&&q.consejos.length<=20,where+': de 0 a 20 consejos.');
+      check(q.errores===undefined||Array.isArray(q.errores)&&q.errores.length<=60,where+': de 0 a 60 errores.');
+      return {etiqueta:str(q.etiqueta,20,where+': etiqueta (por ejemplo, P1)',true),titulo:str(q.titulo,SHORT,where+': título',true),items:[...q.items],
+        respuesta:optStr(q.respuesta,LONG,where+': respuesta'),bien:optStr(q.bien,MID,where+': bien'),falta:optStr(q.falta,MID,where+': falta'),
+        consejos:(q.consejos||[]).map((k,i)=>{const w=where+', consejo '+(i+1);check(object(k),w+': formato no válido.');onlyKeys(k,['titulo','escrito','falla','mejor','restaNota'],w);
+          check(k.restaNota===undefined||typeof k.restaNota==='boolean',w+': restaNota debe ser verdadero o falso.');
+          return {titulo:str(k.titulo,SHORT,w+': título',true),escrito:optStr(k.escrito,MID,w+': escrito'),falla:optStr(k.falla,MID,w+': falla'),mejor:optStr(k.mejor,MID,w+': mejor'),restaNota:k.restaNota!==false}}),
+        errores:(q.errores||[]).map((e,i)=>{const w=where+', error '+(i+1);check(object(e),w+': formato no válido.');onlyKeys(e,['texto','correccion'],w);return {texto:str(e.texto,1000,w+': texto',true),correccion:str(e.correccion,1000,w+': corrección',true)}}),
+        modelo:optStr(q.modelo,LONG,where+': respuesta modelo')};
+    });
+    check(object(r.resumen),'informe.resumen: indica lo que hace bien y lo que debe mejorar.');
+    onlyKeys(r.resumen,['bien','mejorar'],'informe.resumen');
+    return {introduccion:optStr(r.introduccion,MID,'informe.introduccion'),preguntas,
+      resumen:{bien:optStr(r.resumen.bien,MID,'informe.resumen.bien'),mejorar:optStr(r.resumen.mejorar,MID,'informe.resumen.mejorar')}};
+  }
+  // Texto breve del informe (para las observaciones del cuaderno).
+  function reportSummary(p){
+    if(p.informe){const r=p.informe.resumen,out=[];if(r.bien)out.push('Lo que haces bien: '+r.bien);if(r.mejorar)out.push('Lo que debes mejorar: '+r.mejorar);return out.join('\n')}
+    return p.informe_examen||'';
+  }
+  function validateCorrection(input,rubrica){
+    check(rubrica&&Array.isArray(rubrica.items)&&rubrica.items.length,'Esta actividad no tiene una rúbrica aceptada. Propón la rúbrica con guardar_rubrica y espera a que el docente la confirme en la app.');
+    check(Array.isArray(input.items),'items debe ser una lista.');
+    const rows=new Map(rubrica.items.map(i=>[i.idItem,i])),seen=new Set();
+    const items=input.items.map((x,n)=>{
+      check(object(x),'Ítem '+(n+1)+': formato no válido.');
+      check(rows.has(x.idItem),'El ítem «'+x.idItem+'» no existe en la rúbrica. Ítems válidos: '+[...rows.keys()].join(', ')+'.');
+      check(!seen.has(x.idItem),'El ítem «'+x.idItem+'» está repetido.');seen.add(x.idItem);
+      const row=rows.get(x.idItem),values=row.niveles.map(l=>l.valor);
+      check(x.nivel===null||typeof x.nivel==='number'&&values.includes(x.nivel),'Ítem «'+row.texto+'»: el nivel '+x.nivel+' no existe. Niveles válidos: '+values.join(', ')+' (o null si no se evalúa).');
+      check(typeof x.justificacion==='string'&&x.justificacion.trim()&&x.justificacion.length<=4000,'Ítem «'+row.texto+'»: añade una justificación (máximo 4000 caracteres).');
+      onlyKeys(x,['idItem','nivel','justificacion','nivelContenido','indicadores'],'Ítem «'+row.texto+'»');
+      return {idItem:x.idItem,nivel:x.nivel,justificacion:x.justificacion.trim(),...itemDetail(x,row)};
+    });
+    // Con indicadores en la rúbrica, el estado de cada uno es obligatorio en los ítems que se evalúan.
+    const noInd=items.filter(x=>x.nivel!==null&&rows.get(x.idItem).indicadores?.length).map(x=>{const row=rows.get(x.idItem),got=new Set((x.indicadores||[]).map(k=>k.idIndicador));
+      const lack=row.indicadores.filter(i=>!got.has(i.id));return lack.length?'«'+row.texto+'» ('+x.idItem+'): '+lack.map(i=>i.id+' «'+i.texto+'»').join(', '):''}).filter(Boolean);
+    check(!noInd.length,'Indica en «indicadores» el estado (si, a_medias o no) y un comentario de cada indicador de la rúbrica. Faltan: '+noInd.join('; ')+'.');
+    const missing=[...rows.keys()].filter(id=>!seen.has(id));
+    check(!missing.length,'Faltan ítems de la rúbrica: '+missing.map(id=>'«'+rows.get(id).texto+'» ('+id+')').join(', ')+'.');
+    if(input.informe!==undefined&&input.informe!==null){
+      const informe=validateReport(input.informe,rubrica);
+      const free=[...rows.keys()].filter(id=>!informe.preguntas.some(q=>q.items.includes(id)));
+      check(!free.length,'Estas filas de la rúbrica no están en ninguna pregunta del informe: '+free.map(id=>'«'+rows.get(id).texto+'» ('+id+')').join(', ')+'.');
+      return {items,informe,...comment(input)};
+    }
+    check(typeof input.informe_examen==='string'&&input.informe_examen.trim()&&input.informe_examen.length<=20000,'Añade el informe del examen: mejor estructurado por preguntas (informe) o, si no, como texto (informe_examen, máximo 20000 caracteres).');
+    return {items,informe_examen:input.informe_examen.trim(),...comment(input)};
+  }
+  // Detalle opcional de un ítem: nivel por contenido (si la expresión lo baja) y estado de cada indicador.
+  const INDICATOR_STATES=['si','a_medias','no'];
+  function itemDetail(x,row){
+    const out={},where='Ítem «'+row.texto+'»',values=row.niveles.map(l=>l.valor);
+    if(x.nivelContenido!==undefined&&x.nivelContenido!==null){
+      check(typeof x.nivelContenido==='number'&&values.includes(x.nivelContenido),where+': nivelContenido '+x.nivelContenido+' no existe. Niveles válidos: '+values.join(', ')+'.');
+      check(x.nivel!==null,where+': nivelContenido solo tiene sentido si el ítem tiene nivel.');
+      check(x.nivelContenido>=x.nivel,where+': nivelContenido no puede ser menor que el nivel final (la expresión solo puede bajarlo).');
+      if(x.nivelContenido>x.nivel)out.nivelContenido=x.nivelContenido;
+    }
+    if(x.indicadores!==undefined&&x.indicadores!==null){
+      const known=new Map((row.indicadores||[]).map(i=>[i.id,i]));
+      check(known.size,where+': esta fila de la rúbrica no tiene indicadores; quita «indicadores» o añádelos antes a la rúbrica.');
+      check(Array.isArray(x.indicadores)&&x.indicadores.length<=40,where+': indicadores debe ser una lista.');
+      const seen=new Set();
+      out.indicadores=x.indicadores.map((k,n)=>{
+        const w=where+', indicador '+(n+1);
+        check(object(k),w+': formato no válido.');onlyKeys(k,['idIndicador','estado','comentario'],w);
+        check(known.has(k.idIndicador),w+': el indicador «'+k.idIndicador+'» no existe en esta fila. Indicadores válidos: '+[...known.keys()].join(', ')+'.');
+        check(!seen.has(k.idIndicador),w+': el indicador «'+k.idIndicador+'» está repetido.');seen.add(k.idIndicador);
+        check(INDICATOR_STATES.includes(k.estado),w+': estado debe ser "si", "a_medias" o "no".');
+        return {idIndicador:k.idIndicador,estado:k.estado,comentario:optStr(k.comentario,MID,w+': comentario')};
+      });
+      if(!out.indicadores.length)delete out.indicadores;
+    }
+    return out;
+  }
+  // Detalle guardado en el cuaderno al validar: { idItem: { nivelContenido?, indicadores? } }.
+  function validateDetails(d){
+    if(d===undefined)return;
+    check(object(d),'Informe de examen: apartados no válidos.');
+    for(const [id,v] of Object.entries(d)){
+      check(SAFE_ID.test(id)&&object(v),'Informe de examen: apartado no válido.');
+      onlyKeys(v,['nivelContenido','indicadores'],'Apartado');
+      check(v.nivelContenido===undefined||typeof v.nivelContenido==='number'&&Number.isFinite(v.nivelContenido),'Apartado: nivel por contenido no válido.');
+      check(v.indicadores===undefined||Array.isArray(v.indicadores)&&v.indicadores.length<=40&&v.indicadores.every(k=>object(k)&&typeof k.idIndicador==='string'&&k.idIndicador.length<=40&&INDICATOR_STATES.includes(k.estado)&&typeof k.comentario==='string'&&k.comentario.length<=MID),'Apartado: indicadores no válidos.');
+    }
+  }
+  // Comentario para el cuaderno del docente (evaluación cualitativa). Opcional.
+  function comment(input){
+    const v=input.comentario_evaluacion;if(v===undefined||v===null||v==='')return {};
+    check(typeof v==='string'&&v.trim()&&v.length<=4000,'comentario_evaluacion: texto de máximo 4000 caracteres.');
+    return {comentario_evaluacion:v.trim()};
+  }
+  // course.examReports = { 'idAlumno|idActividad': { codigo, huella, validado, informe | informe_examen } }
+  function validateExamReports(c){
+    const m=c.examReports;if(m===undefined)return;
+    check(object(m),'Informes de examen: formato no válido.');
+    for(const [key,r] of Object.entries(m)){
+      const [stu,aid,...rest]=key.split('|');
+      check(stu&&aid&&!rest.length,'Informes de examen: clave no válida.');
+      onlyKeys(r,['codigo','huella','validado','informe','informe_examen','comentario','apartados'],'Informe de examen');
+      validateDetails(r.apartados);
+      check(r.comentario===undefined||typeof r.comentario==='string'&&r.comentario.length<=4000,'Informe de examen: comentario no válido.');
+      check(typeof r.codigo==='string'&&CODE.test(r.codigo)&&text(r.huella,40)&&text(r.validado,40),'Informe de examen: datos no válidos.');
+      check((r.informe===undefined)!==(r.informe_examen===undefined),'Informe de examen: falta el informe.');
+      if(r.informe_examen!==undefined)check(text(r.informe_examen,20000),'Informe de examen: texto no válido.');
+      else{check(object(r.informe)&&Array.isArray(r.informe.preguntas),'Informe de examen: estructura no válida.');
+        const ids=new Set();r.informe.preguntas.forEach(q=>(q.items||[]).forEach(id=>ids.add(id)));
+        validateReport(r.informe,{items:[...ids].map(idItem=>({idItem}))})}
+    }
+  }
+  function validateState(s){
+    onlyKeys(s,['estado','paginas','actualizado','peticion'],'estado.json');
+    check(STATES.includes(s.estado),'estado.json: estado no válido.');
+    // Petición del docente para que Claude rehaga la corrección (opcional).
+    check(s.peticion===undefined||object(s.peticion)&&text(s.peticion.texto,4000)&&s.peticion.texto.trim()&&text(s.peticion.fecha,40),'estado.json: petición no válida.');
+    check(Number.isInteger(s.paginas)&&s.paginas>=1&&s.paginas<=60&&text(s.actualizado,40),'estado.json: datos no válidos.');
+    return s;
+  }
+
+  // ---- Detección automática (OCR local) ----
+  // Las líneas llegan del OCR: {text, bbox:{x0,y0,x1,y1}, baseline:{x0,y0,x1,y1}, words:[{text,bbox,confidence}]}.
+  // Pie «Página 1 de 3»: separa los exámenes de un PDF con todo el grupo.
+  function footerPage(text){
+    const m=/p[a-z]?gina\s*(\d{1,2})\s*d[eo]\s*(\d{1,2})/.exec(plain(text).replace(/[|]/g,' '));
+    if(!m)return null;const page=Number(m[1]),total=Number(m[2]);
+    return page>=1&&total>=1&&page<=total&&total<=60?{page,total}:null;
+  }
+  const LABEL=/^(nombre|alumn[oa]|apellidos)/;
+  // Busca la etiqueta impresa del nombre (la más alta de la página si hay varias).
+  function findNameLabel(lines){
+    let best=null;
+    for(const line of lines||[])for(const word of line.words||[]){
+      const w=plain(word.text).replace(/[^a-z]/g,'');
+      if(w.length>=5&&LABEL.test(w)&&(!best||word.bbox.y0<best.label.bbox.y0))best={line,label:word};
+    }
+    return best;
+  }
+  // Zona a tapar: desde la etiqueta hasta el borde derecho, con margen vertical para la letra que
+  // sobresale y la inclinación del escaneo. Devuelve fracciones de la página.
+  function maskFromLabel(found,width,height){
+    const {line,label}=found,b=label.bbox,h=Math.max(8,b.y1-b.y0);
+    const base=line.baseline&&line.baseline.x1!==line.baseline.x0?line.baseline:null;
+    const slope=base?(base.y1-base.y0)/(base.x1-base.x0):0;
+    const x0=Math.max(0,b.x0-h),tilt=Math.abs(slope)*(width-x0);
+    const top=Math.min(b.y0,line.bbox?.y0??b.y0)-2.0*h-(slope<0?tilt:0);
+    const bottom=Math.max(b.y1,line.bbox?.y1??b.y1)+1.7*h+(slope>0?tilt:0);
+    const y0=Math.max(0,top),y1=Math.min(height,bottom);
+    return {x:x0/width,y:y0/height,w:(width-x0)/width,h:(y1-y0)/height,pages:'first'};
+  }
+  // Zona de la plantilla: si en un examen no se lee «Nombre» pero tiene la misma plantilla que los demás,
+  // se tapa la zona mediana de los que sí se leyeron, con margen extra (la letra y el escaneo varían).
+  function templateMask(masks){
+    const list=(masks||[]).filter(m=>m&&[m.x,m.y,m.w,m.h].every(Number.isFinite));if(!list.length)return null;
+    const med=k=>{const v=list.map(m=>m[k]).sort((a,b)=>a-b),n=v.length;return n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2};
+    const pad=0.015,x=Math.max(0,Math.min(...list.map(m=>m.x))-pad),y=Math.max(0,med('y')-pad),y1=Math.min(1,med('y')+med('h')+pad);
+    return {x:+x.toFixed(4),y:+y.toFixed(4),w:+(1-x).toFixed(4),h:+(y1-y).toFixed(4),pages:'first'};
+  }
+  // Por defecto, si no se encuentra la etiqueta: franja superior.
+  const FALLBACK_MASK={x:0,y:0,w:1,h:0.2,pages:'first'};
+  // Texto manuscrito de la línea del nombre (lo que sigue a la etiqueta, hasta Grupo/Fecha/Curso).
+  function nameText(found){
+    const words=found.line.words||[],start=words.indexOf(found.label);let out=[];
+    for(const w of words.slice(start+1)){const p=plain(w.text).replace(/[^a-z0-9ñç]/g,'');if(/^(grupo|fecha|curso|clase)/.test(p))break;if(p==='y'||/^apellido/.test(p)||!p)continue;out.push(w.text)}
+    return out.join(' ');
+  }
+  function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,j)=>j);
+    for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
+  const similarity=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length);
+  const tokens=s=>plain(s).split(/[^a-z0-9ñç]+/).filter(t=>t.length>=2);
+  // Propone el alumno comparando lo leído con la lista de clase. Seguro solo si destaca claramente.
+  function matchStudent(text,students){
+    const read=tokens(text),joined=read.join('');
+    if(!read.length)return {studentId:null,score:0,sure:false};
+    const scored=(students||[]).map(s=>{const parts=tokens(s.name).filter(t=>!STOP.has(t));if(!parts.length)return {id:s.id,score:0};
+      // Cada parte del nombre se compara con la palabra leída más parecida (o con un trozo del texto si el OCR las juntó).
+      const each=parts.map(p=>Math.max(...read.map(r=>similarity(p,r)),joined.includes(p)?1:0));
+      return {id:s.id,score:each.reduce((a,b)=>a+b,0)/parts.length}}).sort((a,b)=>b.score-a.score);
+    const best=scored[0],second=scored[1]?.score??0;
+    return {studentId:best&&best.score>=0.45?best.id:null,score:best?.score??0,sure:!!best&&best.score>=0.6&&best.score-second>=0.15};
+  }
+  // Palabras impresas de la cabecera (las que el OCR lee con seguridad); sirven para reconocer la plantilla
+  // de la primera página aunque el pie no se lea.
+  function headerWords(lines){
+    const out=new Set();
+    for(const line of lines||[])for(const w of line.words||[]){const t=plain(w.text).replace(/[^a-z0-9ñç]/g,'');if(t.length>=4&&w.confidence>=70)out.add(t)}
+    return [...out];
+  }
+  // Parte de las palabras de la primera página (ref) que aparecen en otra página.
+  function headerSimilarity(ref,words){
+    if(!ref||!ref.length||!words)return 0;const set=new Set(words);
+    return ref.filter(w=>set.has(w)).length/ref.length;
+  }
+  const SAME_TEMPLATE=0.4;
+  // Separa las páginas en exámenes. pages: [{source, footer:{page,total}|null, header:{mask,words}|null}].
+  // 1) Pie «Página 1 de N». 2) Cabecera: empieza un examen en cada página que se parece a la primera
+  // (misma plantilla) o tiene la etiqueta del nombre; vale aunque el escáner haya partido el grupo en
+  // varios archivos y un examen quede entre dos. 3) Varios archivos sin cabecera reconocible: uno por
+  // archivo. 4) Bloques de perExam. Sin pie, un examen con distinto número de páginas que la mayoría
+  // queda incompleto (para revisar).
+  function splitExams(pages,{perExam=2,files=1}={}){
+    let out=[],mode;
+    const starts=(isStart,total)=>{const r=[];pages.forEach((p,i)=>{if(!r.length||isStart(p,i))r.push({pages:[],total:total(p)});r.at(-1).pages.push(i)});return r};
+    const ref=pages[0]?.header?.words;
+    const byHeader=()=>ref&&ref.length>=3?starts((p,i)=>i>0&&!!p.header&&(!!p.header.mask||headerSimilarity(ref,p.header.words)>=SAME_TEMPLATE),()=>null):[];
+    if(pages.some(p=>p.footer?.page===1)){mode='footer';out=starts(p=>p.footer?.page===1,p=>p.footer?.total??null)}
+    else if((out=byHeader()).length>=2)mode='header';
+    else if(files>1){mode='files';out=starts((p,i)=>p.source!==pages[i-1].source,()=>null)}
+    else{mode='blocks';out=starts((p,i)=>i%perExam===0,()=>null)}
+    if(mode==='header'){
+      const counts={};out.forEach(e=>counts[e.pages.length]=(counts[e.pages.length]||0)+1);
+      const usual=Number(Object.entries(counts).sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0][0]);
+      if(counts[usual]>1)out.forEach(e=>e.total=usual);
+    }
+    return out.map(e=>({...e,mode,complete:e.total===null||e.pages.length===e.total}));
+  }
+
+  // ---- JPEG ----
+  // Lee el tamaño de un JPEG (marcadores SOF) sin decodificarlo.
+  function jpegSize(bytes){
+    const b=bytes;if(!b||b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null;
+    let i=2;
+    while(i+9<b.length){
+      if(b[i]!==0xFF){i++;continue}
+      const marker=b[i+1];
+      if(marker===0xD8||marker===0x01||(marker>=0xD0&&marker<=0xD7)){i+=2;continue}
+      const len=(b[i+2]<<8)|b[i+3];
+      if(marker>=0xC0&&marker<=0xCF&&![0xC4,0xC8,0xCC].includes(marker))return {height:(b[i+5]<<8)|b[i+6],width:(b[i+7]<<8)|b[i+8]};
+      if(len<2)return null;i+=2+len;
+    }
+    return null;
+  }
+  function validateJpeg(bytes){
+    const size=jpegSize(bytes);
+    check(size&&size.width>0&&size.height>0,'La página no es un JPEG válido.');
+    check(Math.max(size.width,size.height)<=MAX_SIDE,'La página supera '+MAX_SIDE+' px en su lado largo.');
+    return size;
+  }
+  // Escala para que el lado largo no supere MAX_SIDE (nunca amplía).
+  function fitScale(width,height){return Math.min(1,MAX_SIDE/Math.max(width,height))}
+
+  return {FOLDER,MAX_SIDE,STATES,CODE,SAFE_ID,PAGE,hash,folderId,codeNumber,byCode,validateCodes,validateActivityConfig,validateCourse,cleanup,ensureCodes,studentOfCode,
+    nameTokens,findNames,scanForNames,plain,rubricItems,rowIndicators,rubricFingerprint,INDICATOR_STATES,validateDetails,validateRubricProposal,buildActivityJson,validateActivityJson,validateCorrection,validateReport,reportSummary,validateExamReports,validateState,jpegSize,validateJpeg,fitScale,footerPage,findNameLabel,maskFromLabel,templateMask,FALLBACK_MASK,nameText,matchStudent,splitExams,headerWords,headerSimilarity};
 });
 </script>
 <script>/* rubric-ui.js */
@@ -567,7 +1027,27 @@ function ckCustomApply(){const d=CK_CUSTOM;if(!d)return Promise.resolve({ok:fals
 function ckAdd(aid){const ac=findActivity(course(),aid)?.ac;if(!ac)return Promise.resolve({ok:false});ac.rubric=ac.rubric||{rows:[]};if(!ac.rubric.name)ac.rubric.name=ac.name;const base=ac.rubric.rows[0]?RubricContract.levels(ac.rubric.rows[0]):CHECKLIST_PRESETS.sino.levels;ac.rubric.rows.push({id:uid('rub'),label:'Ítem '+(ac.rubric.rows.length+1),criterion:ac.criteria[0]||'',weight:1,levels:RubricContract.clone(base)});const result=save();render();openChecklistEditor(aid);return result}
 function checklistBulkBar(ac,stu,aid){if(!isChecklist(ac))return '';const s=checklistScaleOf(ac);if(!s||!s.uniform)return '';return `<div class="toolbar"><span class="tiny muted">Marcar todos los ítems:</span>${s.levels.map(l=>`<button class="btn small" onclick="setAllRubLevels(${jsArg(stu)},${jsArg(aid)},${l.value})">${esc(l.label||checklistLevelValue(l.value))}</button>`).join('')}</div>`}
 function setAllRubLevels(stu,aid,val){const c=course(),ac=findActivity(c,aid)?.ac,rows=ac?.rubric?.rows||[];if(!ac||!isChecklist(ac)||!rows.length||!c.students.some(s=>s.id===stu)||!rows.every(r=>RubricContract.levels(r).some(l=>l.value===val))){alert('Nivel no válido para todos los ítems.');return Promise.resolve({ok:false})}const k=rubKey(stu,aid);rows.forEach(r=>{if(r.criterion&&ac.criteria.includes(r.criterion))delete c.grades[gradeKey(stu,aid,r.criterion)]});c.rubricScores[k]=c.rubricScores[k]||{};rows.forEach(r=>{c.rubricScores[k][r.id]=val});const result=save();openRubricEval(stu,aid);return result}
-function rubricActions(aid){if(isChecklist(findActivity(course(),aid)?.ac))return checklistActions(aid);return `<button class="btn small" onclick="openRubricEditor(${jsArg(aid)})">Editar rúbrica</button><button class="btn small" onclick="openRubricImport(${jsArg(aid)})">Importar rúbrica</button><button class="btn small" onclick="openRubricBank(${jsArg(aid)})">Reutilizar rúbrica</button><button class="btn small" onclick="openRubricExportActivity(${jsArg(aid)})">Exportar rúbrica</button><button class="btn small" onclick="openSaveRubricBank(${jsArg(aid)})">Guardar en banco</button>`}
+// Acciones de la rúbrica: un único botón «Rúbrica» que despliega las opciones (cada una explica qué hace)
+// y, aparte, «Corrección con Claude» en violeta. Los estilos van aquí para que valgan también en la web.
+const RB_MENU_CSS=`.rb-actions{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:flex-start;position:relative}
+.rb-menu{position:relative;display:inline-block}
+.rb-menu-btn{background:#0f766e;border:1px solid #0f766e;color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;cursor:pointer}.rb-menu-btn:hover{background:#115e59}
+.rb-menu-list{position:absolute;z-index:60;top:calc(100% + 6px);left:0;min-width:320px;background:#fff;border:1px solid #dfe4ea;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:6px;display:none}
+.rb-menu.open .rb-menu-list{display:block}
+.rb-item{display:grid;grid-template-columns:30px 1fr;gap:2px 8px;width:100%;text-align:left;background:#fff;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;color:#172033}
+.rb-item:hover,.rb-item:focus{background:#f0fdfa;outline:none}.rb-item .ic{grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font-size:15px}
+.rb-item b{font-size:13px}.rb-item small{color:#657084;font-size:11.5px}
+.rb-item.edit .ic{background:#ccfbf1;color:#0f766e}.rb-item.in .ic{background:#dbeafe;color:#1d4ed8}.rb-item.bank .ic{background:#fef3c7;color:#b45309}.rb-item.out .ic{background:#e0e7ff;color:#4338ca}.rb-item.save .ic{background:#fce7f3;color:#be185d}
+.rb-claude{background:#7c3aed;border:1px solid #7c3aed;color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;cursor:pointer}.rb-claude:hover{background:#6d28d9}`;
+if(typeof document!=='undefined'&&document.head&&!document.getElementById('rbMenuCss'))document.head.insertAdjacentHTML('beforeend','<style id="rbMenuCss">'+RB_MENU_CSS+'</style>');
+function toggleRubricMenu(button){const menu=button.closest('.rb-menu'),open=!menu.classList.contains('open');document.querySelectorAll('.rb-menu.open').forEach(m=>{m.classList.remove('open');m.querySelector('.rb-menu-btn')?.setAttribute('aria-expanded','false')});if(open){menu.classList.add('open');button.setAttribute('aria-expanded','true')}}
+function closeRubricMenus(){document.querySelectorAll('.rb-menu.open').forEach(m=>{m.classList.remove('open');m.querySelector('.rb-menu-btn')?.setAttribute('aria-expanded','false')})}
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function'){document.addEventListener('click',e=>{if(!e.target.closest?.('.rb-menu'))closeRubricMenus()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRubricMenus()})}
+function rubricActions(aid){if(isChecklist(findActivity(course(),aid)?.ac))return checklistActions(aid);
+ const item=(cls,icon,label,help,fn)=>`<button type="button" class="rb-item ${cls}" role="menuitem" aria-label="${label}" onclick="closeRubricMenus();${fn}(${jsArg(aid)})"><span class="ic" aria-hidden="true">${icon}</span><b>${label}</b><small>${help}</small></button>`;
+ return `<div class="rb-actions"><div class="rb-menu"><button type="button" class="rb-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Opciones de rúbrica" onclick="toggleRubricMenu(this)">▦ Rúbrica ▾</button>
+ <div class="rb-menu-list" role="menu">${item('edit','✎','Editar rúbrica','Indicadores, niveles, pesos y criterios','openRubricEditor')}${item('in','⇩','Importar rúbrica','Desde un archivo JSON, CSV o Excel','openRubricImport')}${item('bank','↺','Reutilizar rúbrica','Elegir una del banco de rúbricas','openRubricBank')}${item('out','⇧','Exportar rúbrica','Descargarla para compartirla o editarla fuera','openRubricExportActivity')}${item('save','★','Guardar en banco','Guardarla para usarla en otras actividades','openSaveRubricBank')}</div></div>
+ ${typeof correctionButton==='function'?correctionButton(aid):''}</div>`}
 async function changeRubricBank(change,label){try{const candidate=deep(APP);candidate.rubricBank=deep(getRubricBank());change(candidate.rubricBank);RubricContract.validateBank(candidate.rubricBank);return await importJson(JSON.stringify(candidate),'all',{label})}catch(e){alert('No se ha podido actualizar el banco: '+e.message);return {ok:false,error:e.message}}}
 async function saveRubricTemplate(template,name){try{const neutral=RubricContract.template(RubricContract.external({...template,name})),entry={id:uid('bank'),...neutral};const result=await changeRubricBank(bank=>bank.push(entry),'guardar rúbrica en banco');return {...result,id:result.ok?entry.id:null}}catch(e){alert(e.message);return {ok:false,error:e.message}}}
 function openSaveRubricBank(aid){try{const template=RubricContract.fromActivity(findActivity(course(),aid).ac);openModal(`<h2>Guardar en banco</h2><p>Se guardará una plantilla independiente, sin notas ni criterios activos.</p><input id="rubricBankSaveName" aria-label="Nombre para el banco" value="${esc(template.name)}"><button class="btn primary" onclick="submitActivityRubricBank(${jsArg(aid)})">Guardar plantilla</button><button class="btn" onclick="closeModal()">Cancelar</button>`)}catch(e){alert(e.message)}}
@@ -593,7 +1073,7 @@ async function copyRubricInstructions(){const text=RubricContract.instructions()
 function openRubricMapping(template,aid=null,notes=[]){const neutral=RubricContract.template(RubricContract.external(template));const c=aid?course():null,ac=aid?findActivity(c,aid)?.ac:null;if(aid&&(!ac||!indicatorInstrument(ac)))throw Error('Selecciona una actividad con instrumento Rúbrica o Lista de cotejo.');RB_DRAFT={template:neutral,aid,courseId:c?.id||null,before:dataFingerprint(APP),assignments:neutral.rows.map(()=>''),saved:false,notes:Array.isArray(notes)?notes:[]};renderRubricMapping();return {ok:true,preview:true}}
 function renderRubricMapping(){const d=RB_DRAFT,c=d.aid?course():null,ac=d.aid?findActivity(c,d.aid)?.ac:null;if(d.aid&&(!ac||c.id!==d.courseId)){alert('El curso o actividad cambió. Vuelve a importar.');return}const allowed=ac?rubricAllowedCriteria(c,ac):[];openModal(`<h2>Previsualizar y mapear rúbrica</h2>${(d.notes||[]).map(n=>`<div class="notice warn">${esc(n)}</div>`).join('')}${rubricPedagogicalPreview(d.template)}${rubricWeightsPanel()}<p>Ningún criterio se ha asignado automáticamente. Solo se ofrecen criterios del curso actual ya asociados a esta actividad. Sin criterio asociado es válido.</p>${d.aid?`<div class="table-wrap"><table id="rubricMapping"><thead><tr><th>Fila</th><th>Criterio de origen</th><th>Criterio en este curso</th></tr></thead><tbody>${d.template.rows.map((r,i)=>`<tr><td>${esc(r.label)}</td><td>${esc(r.originCriterion??'Sin referencia')}</td><td><select id="rubricMap-${i}" aria-label="Asignar criterio fila ${i+1}" onchange="RB_DRAFT.assignments[${i}]=this.value"><option value="">Sin criterio asociado</option>${allowed.map(cr=>`<option value="${esc(cr.code)}" ${d.assignments[i]===cr.code?'selected':''}>${esc(criterionLabel(c,cr.code))} · ${esc(cr.description)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:''}<div class="toolbar">${d.aid?'<button id="applyRubricButton" class="btn primary" onclick="applyRubricDraft()">Aplicar rúbrica</button>':''}<button class="btn" onclick="saveRubricDraftToBank()" ${d.saved?'disabled':''}>Guardar en banco</button><button class="btn" onclick="RB_DRAFT=null;closeModal()">Cancelar</button></div><div id="rubricDraftStatus" role="status"></div>`);refreshDraftWeightControls()}
 function rubricActivityHasScores(c,aid){return Object.entries(c.grades).some(([key,value])=>key.split('|')[1]===aid&&value!==''&&value!==null&&value!==undefined)||Object.entries(c.rubricScores).some(([key,values])=>key.split('|')[1]===aid&&Object.keys(values).length>0)}
-async function applyRubricDraft(confirmed=false){try{const d=RB_DRAFT,c=course(),ac=d?.aid?findActivity(c,d.aid)?.ac:null;if(!d||!ac||c.id!==d.courseId||APP.selectedCourseId!==d.courseId||d.before!==dataFingerprint(APP)||!indicatorInstrument(ac))throw Error('Los datos, curso o actividad cambiaron. Vuelve a previsualizar.');if(rubricActivityHasScores(c,d.aid))throw Error('Esta actividad ya está evaluada. Se bloquea la sustitución para conservar todas las notas y puntuaciones.');d.assignments=d.assignments.map((value,i)=>document.getElementById('rubricMap-'+i)?.value??value);const rubric=RubricContract.apply(d.template,d.assignments,rubricAllowedCriteria(c,ac).map(cr=>cr.code),uid);if(ac.rubric?.rows?.length&&!confirmed){askConfirm('Sustituir rúbrica','Esta actividad ya tiene una rúbrica. ¿Quieres sustituirla? Se reemplazarán sus filas. No hay puntuaciones ni notas que puedan perderse.',()=>applyRubricDraft(true),()=>renderRubricMapping());return {ok:false,confirmation:true}}const result=await changeCourse(target=>{findActivity(target,d.aid).ac.rubric=rubric},'aplicar rúbrica');if(result.ok){RB_DRAFT=null;closeModal()}return result}catch(e){alert('Las rúbricas no se han cambiado: '+e.message);return {ok:false,error:e.message}}}
+async function applyRubricDraft(confirmed=false){try{const d=RB_DRAFT,c=course(),ac=d?.aid?findActivity(c,d.aid)?.ac:null;if(!d||!ac||c.id!==d.courseId||APP.selectedCourseId!==d.courseId||d.before!==dataFingerprint(APP)||!indicatorInstrument(ac))throw Error('Los datos, curso o actividad cambiaron. Vuelve a previsualizar.');if(rubricActivityHasScores(c,d.aid))throw Error('Esta actividad ya está evaluada. Se bloquea la sustitución para conservar todas las notas y puntuaciones.');d.assignments=d.assignments.map((value,i)=>document.getElementById('rubricMap-'+i)?.value??value);const rubric=RubricContract.apply(d.template,d.assignments,rubricAllowedCriteria(c,ac).map(cr=>cr.code),uid,ac.rubric?.rows);if(ac.rubric?.rows?.length&&!confirmed){askConfirm('Sustituir rúbrica','Esta actividad ya tiene una rúbrica. ¿Quieres sustituirla? Se reemplazarán sus filas. No hay puntuaciones ni notas que puedan perderse.',()=>applyRubricDraft(true),()=>renderRubricMapping());return {ok:false,confirmation:true}}const result=await changeCourse(target=>{findActivity(target,d.aid).ac.rubric=rubric},'aplicar rúbrica');if(result.ok){RB_DRAFT=null;closeModal();if(d.fromClaude&&typeof correctionRubricApplied==='function')await correctionRubricApplied(d.aid)}return result}catch(e){alert('Las rúbricas no se han cambiado: '+e.message);return {ok:false,error:e.message}}}
 async function saveRubricDraftToBank(){const d=RB_DRAFT;if(!d||d.before!==dataFingerprint(APP)){alert('Los datos cambiaron. Vuelve a importar.');return {ok:false}}const result=await saveRubricTemplate(d.template,d.template.name);if(result.ok){d.before=dataFingerprint(APP);d.saved=true;document.getElementById('rubricDraftStatus').textContent='Plantilla guardada en el banco. Puedes aplicarla a la actividad sin volver a importar.'}return result}
 function openRubricExportActivity(aid){try{openRubricExport(RubricContract.fromActivity(findActivity(course(),aid).ac))}catch(e){alert(e.message)}}
 function openRubricExportBank(id){const t=getRubricBank().find(x=>x.id===id);if(t)openRubricExport(t)}
@@ -2771,6 +3251,7 @@ function validateData(data) {
     CalendarModel.validateCourse(c.calendar);
     CalendarModel.validateEvaluations(c.evaluations, c);
     ResourceModel.validate(c.resources);
+    CorrectionModel.validateCourse(c);
     ['grades', 'rubricScores', 'comments', 'defaults', 'ui'].forEach(k => {
       requireValue(c[k] === undefined || object(c[k]), `${c.id}.${k}`);
     });
@@ -2793,7 +3274,7 @@ function validateData(data) {
           requireValue(object(ac) && typeof ac.id === 'string' && Array.isArray(ac.criteria), 'actividad inválida');
           if (ac.rubric != null) {
             requireValue(object(ac.rubric) && Array.isArray(ac.rubric.rows) && ac.rubric.rows.every(object), 'rúbrica inválida');
-            ac.rubric.rows.forEach(row => { if (row.levels !== undefined) validateLevels(row.levels); });
+            ac.rubric.rows.forEach(row => { if (row.levels !== undefined) validateLevels(row.levels); if (row.indicadores !== undefined) validateIndicators(row.indicadores); });
           }
         });
       });
@@ -2988,7 +3469,7 @@ function normalizeApp(a){
       missing(ac,'criteria',[]);missing(ac,'factor',c.defaults.sdaFactor);missing(ac,'instrument','direct');missing(ac,'rubric',null);missing(ac,'recoveryOf',null);
     })})});
     validateStructure(c);validateEvaluationSelection(c);
-    IndividualModel.validate(c);ResourceModel.validate(c.resources);
+    IndividualModel.validate(c);ResourceModel.validate(c.resources);CorrectionModel.validateCourse(c);
   }); return a;
 }
 function validateCourseArchive(c){if(c.archived!==undefined&&typeof c.archived!=='boolean')throw new Error('archived debe ser un booleano opcional.');}
@@ -3019,6 +3500,7 @@ function preflightImport(a){
     validateCourseArchive(c);
     IndividualModel.validate(c);
     try{ResourceModel.validate(c.resources)}catch(e){check(false,p+'.resources',e.message)}
+    try{CorrectionModel.validateCourse(c)}catch(e){check(false,p+'.correccion',e.message)}
     try{validateStructure(c)}catch(e){check(false,p+'.structure',e.message)}
     const students=new Set(),criteria=new Set(),blocks=new Set(),sessions=new Set(),activities=new Map();
     list(c.students,p+'.students').forEach(st=>{check(object(st),p+'.students','alumno no válido');unique(students,st.id,p+'.students.id')});
@@ -3039,7 +3521,7 @@ function preflightImport(a){
             list(ac.rubric.rows,p+'.rubric.rows').forEach(row=>{
               check(object(row),p+'.rubric.rows','indicador no válido');unique(rows,row.id,p+'.rubric.rows.id');
               check(row.criterion===''||(criteria.has(row.criterion)&&assigned.has(row.criterion)),p+'.rubric.rows.criterion','criterio inexistente o no asignado: '+row.criterion);
-              if(row.weight!==undefined)number(row.weight,p+'.rubric.rows.weight');if(row.levels!==undefined)RubricContract.validateLevels(row.levels);
+              if(row.weight!==undefined)number(row.weight,p+'.rubric.rows.weight');if(row.levels!==undefined)RubricContract.validateLevels(row.levels);if(row.indicadores!==undefined)RubricContract.validateIndicators(row.indicadores);
             });
           }
         });
@@ -4025,7 +4507,7 @@ function visibleCriterionCode(code){return code.startsWith('_auto_criterion_')?'
 function criterionLabel(c,code){return visibleCriterionCode(code)||c.criteria.find(cr=>cr.code===code)?.description||'Criterio sin código'}
 function weightSummary(c){const total=c.criteria.reduce((sum,cr)=>sum+Number(cr.weight),0),valid=Math.abs(total-100)<1e-8;return `<div id="weightSummary" class="notice ${valid?'':'warn'}">Total: ${fmt(total)} %${valid?' · Ponderaciones completas.':' · El total no es 100 %. Revisa las ponderaciones; se guardan sin normalizarlas.'}</div>`}
 async function changeCourse(change,operation){
- try{if(IMPORTING)throw new Error('Hay un guardado transaccional en curso.');const opened=[...(document.querySelectorAll?.('details.session')||[])].map(el=>el.open),candidate=deep(APP),c=candidate.courses.find(x=>x.id===APP.selectedCourseId);if(!c)throw new Error('Selecciona un curso.');change(c);IndividualModel.cleanup(c);const result=await importJson(JSON.stringify(candidate),'all',{label:operation});if(result.ok)[...(document.querySelectorAll?.('details.session')||[])].forEach((el,i)=>el.open=opened[i]||false);return result}
+ try{if(IMPORTING)throw new Error('Hay un guardado transaccional en curso.');const opened=[...(document.querySelectorAll?.('details.session')||[])].map(el=>el.open),candidate=deep(APP),c=candidate.courses.find(x=>x.id===APP.selectedCourseId);if(!c)throw new Error('Selecciona un curso.');change(c);IndividualModel.cleanup(c);CorrectionModel.cleanup(c);const result=await importJson(JSON.stringify(candidate),'all',{label:operation});if(result.ok)[...(document.querySelectorAll?.('details.session')||[])].forEach((el,i)=>el.open=opened[i]||false);return result}
  catch(e){alert('No se ha podido '+operation+': '+e.message);return {ok:false,error:e.message}}
 }
 function changeEvaluation(change,label='configurar la evaluación'){return changeCourse(change,label)}
@@ -4489,6 +4971,8 @@ async function copyProgrammingInstructions(){let text=ProgrammingContract.instru
 function duplicateCourse(source,name){
  const c=deep(source);
  delete c.archived;
+ // Los códigos de corrección pertenecen a la materia original y a su carpeta de intercambio.
+ delete c.correctionCodes;delete c.examReports;
  // IDs are scoped by entity: a legacy course may reuse an ID in another scope.
  const studentIds=new Map(),blockIds=new Map(),sessionIds=new Map(),activityIds=new Map(),rowIds=new Map();
  for(const [nodes,map] of [[c.students,studentIds],[c.sdas,blockIds],[c.sdas.flatMap(sd=>sd.sessions),sessionIds],[allActivities(c).map(x=>x.ac),activityIds]]){
