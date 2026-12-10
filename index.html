@@ -12,7 +12,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuaderno de evaluación</title>
-<!-- Versión web generada desde la versión de escritorio 1.10.6 -->
+<!-- Versión web generada desde la versión de escritorio 1.10.7 -->
 <style>
 :root{--accent:#2563eb;--bg:#f4f6f8;--card:#fff;--text:#172033;--muted:#657084;--line:#dfe4ea;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--shadow:0 8px 24px rgba(15,23,42,.08)}
 *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
@@ -46,6 +46,47 @@ table{border-collapse:separate;border-spacing:0;width:100%} th,td{padding:8px;bo
 .home{padding:24px}.home-head{max-width:1300px;margin:0 auto 18px}.home-grid{max-width:1300px;margin:0 auto}
 .empty{padding:30px;text-align:center;color:var(--muted)}.right{margin-left:auto}.nowrap{white-space:nowrap}.sticky-first td:first-child,.sticky-first th:first-child{position:sticky;left:0;background:#fff;z-index:3}.sticky-first th:first-child{background:#f8fafc;z-index:6}
 @media(max-width:820px){.side{width:56px;padding:8px 5px}.side button{font-size:0;text-align:center}.side button::first-letter{font-size:16px}.main{padding:12px}.brand{display:none}.rub-levels{display:flex;overflow-x:auto;padding:4px}.rub-choice{min-width:160px;flex:0 0 160px}.rub-levels>div:first-child{font-weight:700}.course-grid{grid-template-columns:1fr}}
+/* Cuaderno v2: columnas compactas, chips por criterio, media de la actividad y del grupo. */
+.table-wrap.book-wrap.book-wrap-v2{width:fit-content;max-width:100%;max-height:calc(100vh - 270px);min-height:240px;scrollbar-gutter:stable}
+.book-wrap-v2 .book-table{width:max-content;min-width:0}
+.book-wrap-v2 .book-table thead th{width:150px;min-width:150px;max-width:150px;padding:9px 10px;vertical-align:top;background:#f1f6fd;border-left:1px solid #e3eaf4}
+.book-wrap-v2 .book-table th:first-child{width:210px;min-width:210px;max-width:210px;border-left:0}
+.book-wrap-v2 .book-table .book-col-wide{width:236px;min-width:236px;max-width:236px}.book-wrap-v2 .book-table .book-col-wide .book-chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+.book-wrap-v2 .book-table thead th:first-child{vertical-align:bottom;font-size:12px;color:#475569}
+.book-wrap-v2 .book-table tbody th{padding:10px 12px;vertical-align:middle}
+.book-student{display:block;font-size:13px;font-weight:700;color:#172a47;line-height:1.3}
+.book-wrap-v2 .book-table td{padding:4px;vertical-align:top;border-left:1px solid #eef2f7}
+.book-wrap-v2 .book-table tbody tr:hover th,.book-wrap-v2 .book-table tbody tr:hover td{background:#eef5ff}
+.book-head-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+.book-session{display:inline-block;padding:1px 7px;border-radius:999px;background:#dbe8fb;color:#1d4f91;font-size:11px;font-weight:800}
+.book-head-meta{font-size:11px;color:#6b7a90;font-weight:600}
+.book-wrap-v2 .book-activity{max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3;min-height:2.6em;padding:0;overflow-wrap:anywhere}
+.book-head-avg{margin-top:5px;font-size:11px;font-weight:600;color:#5b6b82}.book-head-avg b{font-size:13px;margin-left:3px}.book-head-avg.good b{color:var(--ok)}.book-head-avg.low b{color:var(--bad)}.book-head-avg.empty b{color:#94a3b8}
+.book-wrap-v2 .book-cell{padding:5px;border-radius:9px;display:flex;flex-direction:column;gap:5px}
+.book-avg{display:flex;justify-content:space-between;align-items:baseline;padding:3px 8px;border-radius:7px;font-size:11px;font-weight:700;color:#475569;background:#f1f5f9}
+.book-avg b{font-size:15px}.book-avg.good{background:#e7f6ee}.book-avg.good b{color:var(--ok)}.book-avg.low{background:#fdecec}.book-avg.low b{color:var(--bad)}.book-avg.empty b{color:#94a3b8}
+.book-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.book-chips .book-chip:only-child{grid-column:1/-1}
+.book-wrap-v2 .book-grade-line.book-chip{display:flex;justify-content:space-between;align-items:baseline;gap:3px;margin:0;padding:2px 5px;border-radius:6px;border:1px solid transparent;font-size:11px;white-space:nowrap;background:#f8fafc}
+.book-chip.good{background:#f1faf5;border-color:#d4efdf}.book-chip.low{background:#fff4f4;border-color:#f6d5d5}.book-chip.empty{background:#f8fafc;border-color:#edf1f6}
+.book-chip-code{color:#5b6b82;font-weight:600;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.book-wrap-v2 .book-grade-line.book-chip strong{font-size:13px}
+.book-wrap-v2 .book-cell-link:hover{background:#e6f0ff;border-color:#a9c6ef}
+.book-wrap-v2 .book-cell-link:hover .book-chip{border-color:#c5d8f3}
+@media(max-width:680px){.book-wrap-v2 .book-table th:first-child{width:140px;min-width:140px;max-width:140px}}
+/* Cabecera superior: materia con su color, detalle y pantalla actual. */
+.topbar .brand{font-size:13px;font-weight:700;color:#64748b;padding-right:12px;border-right:1px solid var(--line)}
+.top-course{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.top-course-tile{display:grid;place-items:center;flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:var(--tone-soft);color:var(--tone)}
+.top-course-tile .ui-icon{width:18px;height:18px}
+.top-course-text{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.top-course-text b{font-size:15px;font-weight:800;color:#152544;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-course-text small{font-size:11.5px;color:#64748b;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-course-page{flex:0 0 auto;padding:3px 10px;border-radius:999px;background:var(--tone-soft);color:var(--tone);font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:980px){.top-course-page{display:none}}
+/* Criterios: ancho natural, nombre legible, cabecera fija y barra horizontal siempre visible. */
+.table-wrap.criteria-wrap{max-height:calc(100vh - 290px);min-height:220px;overflow:auto;scrollbar-gutter:stable}.criteria-table{width:max-content;min-width:100%}.criteria-table thead th{position:sticky;top:0;z-index:5;background:#f3f7fc;vertical-align:bottom;padding:9px 8px;white-space:nowrap}.criteria-table thead th:first-child{z-index:7;background:#f3f7fc;vertical-align:bottom}.criteria-table th:first-child,.criteria-table td:first-child{min-width:230px;max-width:280px;white-space:normal}.criteria-table td{padding:10px 8px;vertical-align:middle;white-space:nowrap}.criteria-table td.score{min-width:64px;text-align:left}.criteria-table .crit-weights{white-space:nowrap}.criteria-table tbody tr:nth-child(even) td{background:#fafcff}.criteria-table tbody tr:hover td{background:#eef5ff}.criteria-table th:last-child,.criteria-table td:last-child{position:sticky;right:0;z-index:3;background:#fff;box-shadow:-1px 0 0 var(--line);min-width:120px}.criteria-table thead th:last-child{z-index:7;background:#f3f7fc;white-space:normal}.criteria-table tbody tr:nth-child(even) td:first-child,.criteria-table tbody tr:nth-child(even) td:last-child{background:#fafcff}.criteria-table tbody tr:hover td:first-child,.criteria-table tbody tr:hover td:last-child{background:#eef5ff}
+@media print{.table-wrap.criteria-wrap{max-height:none;overflow:visible}.criteria-table th,.criteria-table td{position:static!important}}
 @media print{.topbar,.side,.no-print{display:none!important}.main{padding:0}.card{box-shadow:none}.shell{display:block}body{background:#fff}}
 
 /* Phase 1: home and course dashboard only; shared navigation retains its handlers. */
@@ -1608,6 +1649,20 @@ async function copyRubricJson(){try{await navigator.clipboard.writeText(JSON.str
     return {days,slots,limit,lost:[...lost].map(([date,x])=>({date,reason:x.reason,kind:x.kind})),doubles:[...doubles],sessions:placed,conflicts,capacity,needed,margin:capacity-needed,lastDate,
       late:!!lastDate&&lastDate>limit||placed.some(s=>s.unplaced),pending,current,free:slots.filter(d=>d<=limit).length-placed.filter(s=>s.dates.length).reduce((n,s)=>n+s.dates.filter(d=>d<=limit).length,0)};
   }
+  /* Sesiones impartidas hasta hoy (solo lectura). Estado por sesión:
+     done = hecha o parcial en el Calendario; unconfirmed = sin confirmar pero su clase ya pasó (hasta hoy);
+     dropped = suprimida (no cuenta); pending = aún no ha llegado.
+     Sin calendario del grupo: cuenta la fecha escrita en Estructura (hasta hoy). */
+  function taught(c,school,today){
+    if(!hasSessions(c))return null;
+    const result=new Map(),p=school&&c.calendar?plan(c,school,today):null;
+    if(p){
+      for(const s of p.sessions)result.set(s.sessionId,s.status==='dropped'?'dropped':s.status==='done'||s.status==='partial'?'done':today&&s.dates.length&&s.dates[0]<=today?'unconfirmed':'pending');
+      return {calendar:true,sessions:result};
+    }
+    for(const {se} of sessions(c)){const d=storedDate(se.date);result.set(se.id,d&&today&&d<=today?'done':'pending')}
+    return {calendar:false,sessions:result};
+  }
   function prune(c){
     // Drop references to sessions that no longer exist (deleted in Estructura).
     if(!c.calendar)return;const ids=new Set(sessions(c).map(x=>x.se.id));
@@ -1732,7 +1787,7 @@ ${JSON.stringify(data,null,1)}`;
     validateSchool(school);school.nonTeaching.sort((a,b)=>a.date.localeCompare(b.date));return school;
   }
   function exportSchool(s){return {format:'cuaderno-calendario-escolar',version:1,...(s.name?{name:s.name}:{}),start:s.start,end:s.end,nonTeaching:s.nonTeaching}}
-  return {NO_SESSION_KINDS,FOLLOW_KINDS,followUp,followUpText,followUpForAi,TERM_MODES,FINAL_MODES,validateEvaluations,proposeBlocks,KINDS,STATUSES,STATUS_LABELS,WEEKDAYS,normalizeYear,yearOfDate,validateSchools,iso,addDays,weekday,validateSchool,validateCourse,blank,hasSessions,sessions,teachingDays,plan,storedDate,fixedDate,prune,parseSchool,exportSchool};
+  return {NO_SESSION_KINDS,FOLLOW_KINDS,followUp,followUpText,followUpForAi,TERM_MODES,FINAL_MODES,validateEvaluations,proposeBlocks,KINDS,STATUSES,STATUS_LABELS,WEEKDAYS,normalizeYear,yearOfDate,validateSchools,iso,addDays,weekday,validateSchool,validateCourse,blank,hasSessions,sessions,teachingDays,plan,taught,storedDate,fixedDate,prune,parseSchool,exportSchool};
 });
 </script>
 <script>/* resource-model.js */
@@ -4039,8 +4094,27 @@ function progressCounts(items,predicate){
  const total=unique.length,evaluated=unique.filter(predicate).length;
  return {total,evaluated,pending:total-evaluated,percentage:total?evaluated/total*100:null};
 }
-function sessionProgress(c,sd){return hasRealSessions(c)?progressCounts(sd.sessions,se=>se.activities.some(ac=>evidenceEvaluated(c,ac))):null}
+// Avance real del curso: sesiones impartidas según el Calendario (o la fecha de Estructura) y, siempre, las que ya tienen algo evaluado.
+function teachingState(c){
+ if(!hasRealSessions(c)||typeof CalendarModel==='undefined')return null;
+ const school=typeof calendarSchool==='function'?calendarSchool(c):null,today=typeof calendarToday==='function'?calendarToday():new Date().toISOString().slice(0,10);
+ return CalendarModel.taught(c,school,today);
+}
+function sessionGraded(c,se){return se.activities.some(ac=>evidenceEvaluated(c,ac))}
+function sessionTaught(c,se,state){const s=state?.sessions.get(se.id);return s==='done'||s==='unconfirmed'||sessionGraded(c,se)}
+function sessionProgress(c,sd,state=teachingState(c)){
+ if(!hasRealSessions(c))return null;
+ const list=sd.sessions.filter(se=>state?.sessions.get(se.id)!=='dropped'||sessionGraded(c,se));
+ return {...progressCounts(list,se=>sessionTaught(c,se,state)),unconfirmed:list.filter(se=>state?.sessions.get(se.id)==='unconfirmed'&&!sessionGraded(c,se)).length};
+}
 function criterionProgress(c,code){return progressCounts(allActivities(c).map(x=>x.ac).filter(ac=>ac.evaluable&&ac.criteria.includes(code)),ac=>evidenceEvaluated(c,ac))}
+// Evidencias de un criterio en la estructura actual: impartidas (su sesión ya se ha dado) y evaluadas.
+function criterionTeaching(c,code,state=teachingState(c)){
+ if(!state)return null;
+ const items=allActivities(c).filter(x=>x.ac.evaluable&&x.ac.criteria.includes(code)&&(state.sessions.get(x.se.id)!=='dropped'||evidenceEvaluated(c,x.ac)));
+ const session=new Map(items.map(x=>[x.ac.id,x.se])),list=items.map(x=>x.ac);
+ return {...progressCounts(list,ac=>evidenceEvaluated(c,ac)||sessionTaught(c,session.get(ac.id),state)),graded:progressCounts(list,ac=>evidenceEvaluated(c,ac)).evaluated};
+}
 function progressBar(p,label){return p.total?`<div class="progress-track" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.evaluated}" aria-valuetext="${p.evaluated} de ${p.total}"><span style="width:${p.percentage}%"></span></div>`:''}
 function uiIcon(name){
  const paths={json:'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1 M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1',flag:'M5 21V4 M5 4h11l-2 4 2 4H5',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14 M20 20l-4-4',clip:'M9 3h6v3H9z M7 5H5v16h14V5h-2 M8 11h8 M8 15h5',ucheck:'M14 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M16 11l2 2 4-4',prog:'M4 5h16 M4 10h10 M4 15h16 M4 20h10',chevron:'m6 9 6 6 6-6',book:'M3 4h6l3 2 3-2h6v16h-6l-3 2-3-2H3z M12 6v16',home:'m3 10 9-7 9 7 M5 9v12h5v-7h4v7h5V9',check:'m4 12 5 5L20 6',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',target:'M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9 M16 3h5v5',people:'M16 21v-3a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v3 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M17 4a4 4 0 0 1 0 8 M22 21v-3a4 4 0 0 0-3-4',pen:'m4 16 12-12 4 4L8 20H4z M13 7l4 4',list:'M9 5h12 M9 12h12 M9 19h12 M3 5h1 M3 12h1 M3 19h1',repeat:'M3 11a9 9 0 1 1 2 7 M3 4v7h7',file:'M14 2H4v20h16V8z M14 2v6h6 M8 13h8 M8 17h8',bars:'M4 21V13h3v8z M11 21V8h3v13z M18 21V3h3v18z',calendar:'M3 5h18v16H3z M7 2v6 M17 2v6 M3 10h18',arrow:'M4 12h16 m-6-6 6 6-6 6',briefcase:'M3 7h18v14H3z M8 7V3h8v4 M3 12h18',plus:'M12 5v14 M5 12h14'};
@@ -4109,10 +4183,14 @@ function switchCourse(id){if(id==='__home__')return goHome();const c=course();if
 function pageSlug(page){return String(page||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')}
 function fitGradebook(){const wrap=document.querySelector?.('.gradebook-wrap');if(!wrap||typeof wrap.getBoundingClientRect!=='function')return;const top=wrap.getBoundingClientRect().top+(window.scrollY||0);wrap.style.maxHeight=Math.max(220,Math.floor(window.innerHeight-top-16))+'px'}
 window.addEventListener('resize',fitGradebook);
+function topCourse(c){
+ const index=Math.max(0,APP.courses.indexOf(c)),name=String(c.name||''),meta=[c.subject,c.group||c.level,c.year,c.school].filter(x=>x&&!name.includes(x)).slice(0,3).join(' · ');
+ return `<div class="top-title top-course tone-${dashboardTone(index)}" title="${esc(name)}"><span class="top-course-tile" aria-hidden="true">${uiIcon(['bars','briefcase','book','target','grid','calendar'][index%6])}</span><span class="top-course-text"><b>${esc(name)}</b>${meta?`<small>${esc(meta)}</small>`:''}</span><span class="top-course-page">${esc(c.ui.page||'')}</span></div>`;
+}
 function shell(inner){
  refreshUndo();
  const c=course();setAccent(c);
- document.getElementById('app').innerHTML=`<div class="topbar"><button class="btn small" onclick="goHome()">← Materias</button><div class="brand">Evaluación</div><div class="top-title">${esc(c.name)}</div><button class="btn small no-print" onclick="openProgrammingPart()">Añadir parte de programación</button>${typeof claudeTopButton==='function'?claudeTopButton():''}<button class="btn small no-print" onclick="exportAll()">Copia JSON</button></div>
+ document.getElementById('app').innerHTML=`<div class="topbar"><button class="btn small" onclick="goHome()">← Materias</button><div class="brand">Evaluación</div>${topCourse(c)}<button class="btn small no-print" onclick="openProgrammingPart()">Añadir parte de programación</button>${typeof claudeTopButton==='function'?claudeTopButton():''}<button class="btn small no-print" onclick="exportAll()">Copia JSON</button></div>
  <div class="shell page-${pageSlug(c.ui.page)}"><aside class="side">${sideNav(c)}</aside>
  <main class="main"><div class="wrap">${c.archived===true?'<div class="notice">Materia archivada. Puedes consultarla y editarla; seguirá archivada hasta que la restaures desde Materias archivadas.</div>':''}${dailyBreadcrumb(c)}${programmingProgress(c)}${inner}</div></main></div>`;
 }
@@ -4137,14 +4215,14 @@ function sessionContext(sdid,sid,opened){if(!opened||course()?.ui.page!=='Estruc
 function metric(label,val,sub=''){return `<div class="card metric"><strong>${val}</strong><span>${esc(label)}</span>${sub?`<div class="tiny muted">${esc(sub)}</div>`:''}</div>`}
 function renderInicio(c){
  const avg=courseAverage(c),sess=c.sdas.reduce((n,sd)=>n+sd.sessions.length,0),acts=allActivities(c).filter(x=>x.ac.evaluable).length;
- const criteria=c.criteria.map(cr=>{const vals=c.students.map(st=>criterionScore(c,st.id,cr.code)).filter(Number.isFinite);return {cr,avg:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null,progress:criterionProgress(c,cr.code)}});
+ const teaching=teachingState(c),criteria=c.criteria.map(cr=>{const vals=c.students.map(st=>criterionScore(c,st.id,cr.code)).filter(Number.isFinite);return {cr,avg:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null,progress:criterionTeaching(c,cr.code,teaching)||criterionProgress(c,cr.code)}});
  const stats=[['Alumnado',c.students.length,'people','blue',''],['Criterios',c.criteria.length,'target','violet',''],['Sesiones',hasRealSessions(c)?sess:'—','calendar','green',hasRealSessions(c)?'':'Sin nivel de sesiones'],['Evidencias evaluables',acts,'file','rose',''],['Media provisional',fmt(avg),'bars','amber','Solo criterios con evidencias']];
  shell(`<section class="dashboard"><header class="dashboard-heading"><div class="dashboard-emblem tone-blue">${uiIcon('bars')}</div><div><h1>${esc(c.name)}</h1><p class="muted">${[c.subject,c.level,c.school,c.year].filter(Boolean).map(esc).join(' · ')}</p></div></header>${c.criteria.length?'':evaluationEmpty()}${c.students.length?'':studentsEmpty()}
  <div class="grid dashboard-metrics">${stats.map(([label,value,icon,tone,sub])=>`<div class="dashboard-stat tone-${tone}">${uiIcon(icon)}<div><strong>${value}</strong><span>${label}</span>${sub?`<small>${sub}</small>`:''}</div></div>`).join('')}</div>
- <div class="dashboard-columns"><section class="card dashboard-panel"><div class="panel-heading">${uiIcon('list')}<div><h2>${esc(levelName(c,0))}</h2><p class="muted">Estructura didáctica de la materia</p></div></div>
- ${c.sdas.length?c.sdas.map((sd,index)=>{const p=sessionProgress(c,sd);return `<div class="dashboard-row tone-${dashboardTone(index)}"><span class="dashboard-number">${index+1}</span><div class="dashboard-row-content"><b>${esc(sdaLabel(c,sd))}</b>${p?progressBar(p,'Sesiones evaluadas de '+sd.title):''}<p class="progress-caption">${p?`<strong>${p.evaluated} de ${p.total}</strong> sesiones evaluadas · ${p.pending} pendientes`:'Sin nivel de sesiones'}</p></div>${p?`<span class="dashboard-count">${p.total} sesiones</span>`:''}</div>`}).join(''):'<div class="empty">Todavía no hay elementos en la estructura del curso.</div>'}</section>
- <section class="card dashboard-panel"><div class="panel-heading">${uiIcon('target')}<div><h2>Seguimiento por criterios</h2><p class="muted">Evidencias evaluadas y pendientes por criterio</p></div></div>
- ${criteria.length?criteria.map(({cr,avg,progress:p},index)=>`<div class="dashboard-row criterion-progress tone-${dashboardTone(index)}"><span class="dashboard-number criterion-code">${esc(visibleCriterionCode(cr.code)||'—')}</span><div class="dashboard-row-content"><b class="criterion-description">${esc(cr.description)}</b>${progressBar(p,'Evidencias evaluadas de '+criterionLabel(c,cr.code))}<p class="progress-caption">${p.total?`<strong>${p.evaluated}</strong> evidencias evaluadas · ${p.pending} pendientes`:'Sin evidencias vinculadas'}</p></div><div class="criterion-average"><strong class="score ${cls(avg)}">${fmt(avg)}</strong><small>de 10</small></div></div>`).join(''):'<div class="empty">Todavía no has configurado criterios.</div>'}</section></div></section>`);
+ <div class="dashboard-columns"><section class="card dashboard-panel"><div class="panel-heading">${uiIcon('list')}<div><h2>${esc(levelName(c,0))}</h2><p class="muted">${!teaching?'Estructura didáctica de la materia':teaching.calendar?'Sesiones impartidas según el Calendario':'Sesiones impartidas según las fechas de Estructura y lo evaluado. Configura el Calendario para seguir el ritmo del curso.'}</p></div></div>
+ ${c.sdas.length?c.sdas.map((sd,index)=>{const p=sessionProgress(c,sd,teaching);return `<div class="dashboard-row tone-${dashboardTone(index)}"><span class="dashboard-number">${index+1}</span><div class="dashboard-row-content"><b>${esc(sdaLabel(c,sd))}</b>${p?progressBar(p,'Sesiones impartidas de '+sd.title):''}<p class="progress-caption">${p?`<strong>${p.evaluated} de ${p.total}</strong> sesiones impartidas · ${p.pending} pendientes${p.unconfirmed?` · ${p.unconfirmed} por confirmar en el Calendario`:''}`:'Sin nivel de sesiones'}</p></div>${p?`<span class="dashboard-count">${p.total} sesiones</span>`:''}</div>`}).join(''):'<div class="empty">Todavía no hay elementos en la estructura del curso.</div>'}</section>
+ <section class="card dashboard-panel"><div class="panel-heading">${uiIcon('target')}<div><h2>Seguimiento por criterios</h2><p class="muted">${teaching?'Evidencias de la estructura impartidas y evaluadas por criterio':'Evidencias evaluadas y pendientes por criterio'}</p></div></div>
+ ${criteria.length?criteria.map(({cr,avg,progress:p},index)=>`<div class="dashboard-row criterion-progress tone-${dashboardTone(index)}"><span class="dashboard-number criterion-code">${esc(visibleCriterionCode(cr.code)||'—')}</span><div class="dashboard-row-content"><b class="criterion-description">${esc(cr.description)}</b>${progressBar(p,(teaching?'Evidencias impartidas de ':'Evidencias evaluadas de ')+criterionLabel(c,cr.code))}<p class="progress-caption">${!p.total?'Sin evidencias vinculadas':teaching?`<strong>${p.evaluated} de ${p.total}</strong> evidencias impartidas · ${p.graded} evaluadas`:`<strong>${p.evaluated}</strong> evidencias evaluadas · ${p.pending} pendientes`}</p></div><div class="criterion-average"><strong class="score ${cls(avg)}">${fmt(avg)}</strong><small>de 10</small></div></div>`).join(''):'<div class="empty">Todavía no has configurado criterios.</div>'}</section></div></section>`);
 }
 function selectorOptions(items,value,labelFn){return items.map(x=>`<option value="${x.id}" ${x.id===value?'selected':''}>${esc(labelFn(x))}</option>`).join('')}
 function ensureEvalSelection(c){
@@ -4303,15 +4381,24 @@ function renderEvaluar(c){
  shell(`<div class="eval-page-heading"><div class="eval-title-row"><h1>Evaluar</h1><div class="eval-mode" aria-label="Modo de evaluación"><button class="btn small" data-eval-nav onmousedown="event.preventDefault()" aria-pressed="${studentView.mode==='group'}" onclick="setEvaluationMode('group')">Actividad · todo el grupo</button><button class="btn small" data-eval-nav onmousedown="event.preventDefault()" aria-pressed="${studentView.mode==='student'}" onclick="setEvaluationMode('student')">Completar alumno</button></div></div>${cuadernoReturnButton(c)}${evaluationSelectionNotice(c)}</div>${header}${studentView.mode==='student'?studentEvaluationControls(c,sd,se,ac):''}${studentView.mode==='student'&&!visibleStudents.length?'<div class="notice warn">Este bloque no tiene actividades evaluables compatibles. Puedes revisar su configuración en Estructura.</div>':''}${indicatorInstrument(ac)?'<div class="toolbar">'+rubricActions(ac.id)+'</div>':''}<div class="eval-help" aria-label="Ayuda de calificación"><span>Vacío: pendiente</span><span>0: calificación válida</span>${studentView.mode==='group'?'<span>Enter / Mayús+Enter: alumno siguiente / anterior</span>':'<span>Usa los controles para cambiar de alumno o actividad</span>'}<span>Tab: siguiente campo</span></div><div id="gradeFeedback" role="alert" class="notice dangerbox" hidden></div>${table}`);
  refreshEvaluationMaster(c);fitGradebook();
 }
+function bookWidth(ac){return ac.criteria.length>=3?'book-col-wide':'book-col'}
+function bookActivityHeader(c,se,ac){
+ const vals=c.students.map(st=>activityAverage(c,st.id,ac)).filter(Number.isFinite),mean=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+ const n=ac.criteria.length;
+ return `<div class="book-head-top">${hasRealSessions(c)?`<span class="book-session">${esc('S'+se.num)}</span>`:''}<span class="book-head-meta">${n} ${n===1?'criterio':'criterios'}</span></div><button class="book-activity" title="${esc(ac.name)}" aria-label="${esc(ac.name)}" onclick="evaluateActivity(${jsArg(ac.id)})">${esc(ac.name)}</button><div class="book-head-avg ${mean===null?'empty':mean>=5?'good':'low'}" title="Media del grupo en esta actividad (${vals.length} de ${c.students.length} con nota)">Grupo <b>${mean===null?'—':fmt(mean,2)}</b></div>`;
+}
 function renderCuaderno(c){
  if(!c.students.length){shell('<h1>Cuaderno</h1>'+studentsEmpty());return}
  const sd=c.sdas.find(s=>s.id===c.ui.bookSda)||c.sdas[0];c.ui.bookSda=sd?.id;
  const acts=sd?sd.sessions.flatMap(se=>se.activities.filter(ac=>ac.evaluable).map(ac=>({se,ac}))):[],progress=sd?sessionProgress(c,sd):null;
- const rows=c.students.map(st=>`<tr><th scope="row">${st.order}. ${esc(st.name)}</th>${acts.map(({ac})=>{
-  const lines=ac.criteria.map(cr=>{const v=getGrade(c,st.id,ac,cr);return `<span class="book-grade-line" data-book-criterion="${esc(cr)}"><span>${esc(criterionLabel(c,cr))}</span><strong class="score ${cls(v)}">${fmt(v,2)}</strong></span>`}).join('')||'<span class="score none">—</span>';
-  return `<td>${evaluationActivityIssue(c,ac)?`<div class="book-cell">${lines}</div>`:`<button class="book-cell book-cell-link" data-book-activity="${esc(ac.id)}" data-book-student="${esc(st.id)}" data-eval-nav onmousedown="event.preventDefault()" aria-label="Evaluar ${esc(st.name)} · ${esc(ac.name)}" onclick="if(event.detail<2)openStudentEvaluation(${jsArg(ac.id)},${jsArg(st.id)},event.target.closest('[data-book-criterion]')?.dataset.bookCriterion)">${lines}</button>`}</td>`;
+ const tone=v=>!Number.isFinite(v)?'empty':v>=5?'good':'low';
+ const rows=c.students.map(st=>`<tr><th scope="row"><span class="book-student">${st.order}. ${esc(st.name)}</span></th>${acts.map(({ac})=>{
+  const avg=ac.criteria.length>1?activityAverage(c,st.id,ac):undefined;
+  const chips=ac.criteria.map(cr=>{const v=getGrade(c,st.id,ac,cr);return `<span class="book-grade-line book-chip ${tone(v)}" data-book-criterion="${esc(cr)}" title="${esc(criterionLabel(c,cr))}: ${fmt(v,2)}"><span class="book-chip-code">${esc(criterionLabel(c,cr))}</span><strong class="score ${cls(v)}">${fmt(v,2)}</strong></span>`}).join('');
+  const lines=chips?`${avg!==undefined?`<span class="book-avg ${tone(avg)}" title="Media simple de los criterios de esta actividad"><span>Media</span><b>${Number.isFinite(avg)?fmt(avg,2):'—'}</b></span>`:''}<span class="book-chips">${chips}</span>`:'<span class="score none">—</span>';
+  return `<td class="${bookWidth(ac)}">${evaluationActivityIssue(c,ac)?`<div class="book-cell">${lines}</div>`:`<button class="book-cell book-cell-link" data-book-activity="${esc(ac.id)}" data-book-student="${esc(st.id)}" data-eval-nav onmousedown="event.preventDefault()" aria-label="Evaluar ${esc(st.name)} · ${esc(ac.name)}" onclick="if(event.detail<2)openStudentEvaluation(${jsArg(ac.id)},${jsArg(st.id)},event.target.closest('[data-book-criterion]')?.dataset.bookCriterion)">${lines}</button>`}</td>`;
  }).join('')}</tr>`).join('');
- shell(`<h1>Cuaderno</h1><p class="muted">Consulta las calificaciones por actividad. Selecciona una celda para evaluar a ese alumno.</p><div class="book-toolbar"><label>${esc(levelName(c,0))}<select aria-label="${esc(levelName(c,0))}" onchange="course().ui.bookSda=this.value;render()">${selectorOptions(c.sdas,sd?.id,x=>sdaLabel(c,x))}</select></label><div class="book-indicators"><span><strong>${c.students.length}</strong> alumnos</span><span><strong>${acts.length}</strong> actividades evaluables</span><span>${progress?`<strong>${progress.evaluated} / ${progress.total}</strong> sesiones con calificaciones`:'Sin nivel de sesiones'}</span></div></div><div class="table-wrap book-wrap" tabindex="0" aria-label="Calificaciones del bloque"><table class="book-table"><thead><tr><th scope="col">Alumno/a</th>${acts.map(({se,ac})=>`<th scope="col">${hasRealSessions(c)?`<span class="tiny muted">${esc('S'+se.num)}</span>`:''}<button class="book-activity" title="${esc(ac.name)}" aria-label="${esc(ac.name)}" onclick="evaluateActivity(${jsArg(ac.id)})">${esc(ac.name.length>22?ac.name.slice(0,21)+'…':ac.name)}</button></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${acts.length?'':'<div class="empty">No hay actividades evaluables en este bloque.</div>'}</div>`);
+ shell(`<h1>Cuaderno</h1><p class="muted">Consulta las calificaciones por actividad. Selecciona una celda para evaluar a ese alumno.</p><div class="book-toolbar"><label>${esc(levelName(c,0))}<select aria-label="${esc(levelName(c,0))}" onchange="course().ui.bookSda=this.value;render()">${selectorOptions(c.sdas,sd?.id,x=>sdaLabel(c,x))}</select></label><div class="book-indicators"><span><strong>${c.students.length}</strong> alumnos</span><span><strong>${acts.length}</strong> actividades evaluables</span><span>${progress?`<strong>${progress.evaluated} / ${progress.total}</strong> sesiones con calificaciones`:'Sin nivel de sesiones'}</span></div></div><div class="table-wrap book-wrap book-wrap-v2" tabindex="0" aria-label="Calificaciones del bloque"><table class="book-table"><thead><tr><th scope="col">Alumno/a</th>${acts.map(({se,ac})=>`<th scope="col" class="${bookWidth(ac)}">${bookActivityHeader(c,se,ac)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${acts.length?'':'<div class="empty">No hay actividades evaluables en este bloque.</div>'}</div>`);
 }
 function criterionTrace(c,stu,crit){
  const entries=allActivities(c).filter(x=>x.ac.evaluable&&x.ac.criteria.includes(crit));
@@ -4599,7 +4686,7 @@ function renderRevision(c){
 }
 function renderCriterios(c){
  const rows=c.students.map(st=>`<tr><td><b>${st.order}. ${esc(st.name)}</b><div class="tiny muted">${coverage(c,st.id).toFixed(0)}% cobertura <button class="link-btn no-print" title="Informe PDF de ${esc(st.name)}" aria-label="Informe PDF de ${esc(st.name)}" onclick="openStudentReport(${jsArg(st.id)})">PDF</button></div></td>${c.criteria.map(cr=>{const v=criterionScore(c,st.id,cr.code);return`<td class="score ${cls(v)}">${Number.isFinite(v)?`<button class="trace-score-btn" title="Ver trazabilidad del criterio ${esc(criterionLabel(c,cr.code))}" onclick="openCriterionTrace('${st.id}',${jsArg(cr.code)})">${fmt(v,2)}</button>`:'—'}</td>`}).join('')}<td data-evaluation-score data-evaluation-student="${esc(st.id)}" class="score ${cls(globalScore(c,st.id))}">${fmt(globalScore(c,st.id),2)}</td></tr>`).join('');
- shell(`<div class="section-head criteria-heading"><h1>Criterios</h1>${c.criteria.length&&c.students.length?'<button class="btn" onclick="openGradesExport()">Exportar notas a Excel (.xlsx)</button><button class="btn primary" onclick="openStudentReport()">Informe PDF para el alumnado</button>':''}</div>${evaluationSwitcher(c)}${evaluationSelectionNotice(c)}${c.criteria.length?(c.students.length?`<div class="table-wrap sticky-first"><table><thead><tr><th>Alumno/a</th>${c.criteria.map(cr=>`<th title="${esc(cr.description)}">${evaluationCriterionHeader(c,cr.code)}</th>`).join('')}<th>Nota evaluación<br>${evaluationMaster()}</th></tr></thead><tbody>${rows}</tbody></table></div>`:studentsEmpty()):evaluationEmpty()}
+ shell(`<div class="section-head criteria-heading"><h1>Criterios</h1>${c.criteria.length&&c.students.length?'<button class="btn" onclick="openGradesExport()">Exportar notas a Excel (.xlsx)</button><button class="btn primary" onclick="openStudentReport()">Informe PDF para el alumnado</button>':''}</div>${evaluationSwitcher(c)}${evaluationSelectionNotice(c)}${c.criteria.length?(c.students.length?`<div class="table-wrap sticky-first criteria-wrap"><table class="criteria-table"><thead><tr><th>Alumno/a</th>${c.criteria.map(cr=>`<th title="${esc(cr.description)}">${evaluationCriterionHeader(c,cr.code)}</th>`).join('')}<th>Nota evaluación<br>${evaluationMaster()}</th></tr></thead><tbody>${rows}</tbody></table></div>`:studentsEmpty()):evaluationEmpty()}
  <p class="notice">La nota global es la media ponderada de los criterios calificados. Los criterios todavía no trabajados no cuentan como cero. La cobertura indica el peso de los criterios calificados sobre el total.</p>
  <div class="section-head"><h2>Configuración de criterios</h2><button class="btn" onclick="openEvaluationSetup()">Configurar evaluación</button><button class="btn" onclick="openRubricBank()">Banco de rúbricas</button></div>
  ${weightSummary(c)}<div class="toolbar"><button class="btn" onclick="setEqualWeights()">Ponderación igual</button><button class="btn" onclick="document.getElementById('criteriaConfig').scrollIntoView()">Ponderación personalizada</button><button class="btn" onclick="openWeightsImport()">Importar ponderaciones</button><button class="btn" onclick="openExplanationsImport()">Importar explicaciones para el alumnado</button><button class="btn primary" onclick="nav('Estructura')">Empezar a trabajar</button></div>
