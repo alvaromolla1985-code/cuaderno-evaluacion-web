@@ -12,7 +12,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuaderno de evaluación</title>
-<!-- Versión web generada desde la versión de escritorio 1.10.5 -->
+<!-- Versión web generada desde la versión de escritorio 1.10.6 -->
 <style>
 :root{--accent:#2563eb;--bg:#f4f6f8;--card:#fff;--text:#172033;--muted:#657084;--line:#dfe4ea;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--shadow:0 8px 24px rgba(15,23,42,.08)}
 *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
@@ -208,6 +208,53 @@ button.cal-day{cursor:pointer;color:#1f3557}button.cal-day:focus-visible{outline
 /* Evaluaciones. */
 .eval-switch-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.eval-switch{display:inline-flex;gap:2px;padding:2px;border:1px solid #d6e0ee;border-radius:9px;background:#fff}.eval-switch .btn{border-color:transparent;border-radius:7px}.eval-switch .btn[aria-pressed="true"]{background:#e8f1ff;color:#174b90;border-color:#78a9ec}
 .eval-config .row{align-items:flex-end;gap:12px}.eval-config label{display:grid;gap:4px}.eval-config-table td,.eval-config-table th{text-align:center}.eval-config-table td:first-child,.eval-config-table th:first-child{text-align:left}
+
+/* ---- Mejora visual (1.10.6): botones con color, icono y tamaño cómodo, como «✦ Corrección con Claude» y «▦ Rúbrica».
+   El color y el icono dependen de lo que hace el botón (su acción): descargar, importar, añadir, guardar, editar,
+   borrar, copiar, informes… Las pestañas y los conmutadores conservan su forma, pero más visibles. */
+.btn{--bt:#1d4ed8;--bt-soft:#eff6ff;--bt-line:#bfdbfe;--bt-ic:none}
+.btn:not(.primary):not(.rub-choice):not(.cuaderno-return):not(.rb-claude):not(:is(.course-tabs,.eval-mode,.eval-switch,.home-tools) .btn){background:var(--bt-soft);border:1px solid var(--bt-line);color:var(--bt);font-weight:700;border-radius:9px;box-shadow:0 1px 0 rgba(15,23,42,.05)}
+.btn:not(.primary):not(.rub-choice):not(.cuaderno-return):not(.rb-claude):not(:is(.course-tabs,.eval-mode,.eval-switch,.home-tools) .btn):hover:not(:disabled){background:var(--bt);border-color:var(--bt);color:#fff}
+.btn:not(.rub-choice){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 14px}
+.btn[hidden]{display:none!important}
+.btn.small:not(.rub-choice){min-height:32px;padding:6px 11px;font-size:12.5px}
+.btn.primary{font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.15)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+/* Icono decorativo: «/ ""» lo deja fuera del nombre accesible del botón. */
+.btn:not(.rub-choice)::before{content:var(--bt-ic) / "";font-weight:800;line-height:1}
+.btn:has(svg,.ui-icon,img)::before{content:none}
+/* Familias de acciones */
+.btn:is([onclick^="open"],[onclick^="evaluate"],[onclick^="review"],[onclick^="sessionView"],[onclick^="nav("],[onclick^="setCourse"]){--bt-ic:"▸"}
+.btn:is([onclick^="export"],[onclick^="download"],[onclick^="openGradesExport"],[onclick^="openRubricExport"],[onclick^="exportAll"]){--bt:#15803d;--bt-soft:#f0fdf4;--bt-line:#bbf7d0;--bt-ic:"⇩"}
+.btn:is([onclick*="Import"],[onclick*="FilePick"],[onclick*="Pick("],[onclick^="resourcePick"],[onclick^="openStudentsPaste"],[onclick^="openStudentsCopy"],[onclick^="openCriteriaCopy"],[onclick^="prepareStudents"],[onclick^="preview"]){--bt:#4338ca;--bt-soft:#eef2ff;--bt-line:#c7d2fe;--bt-ic:"⇪"}
+.btn:is([onclick^="add"],[onclick^="create"],[onclick^="insert"],[onclick^="duplicate"],[onclick^="rubAdd"],[onclick^="ckAdd"],[onclick^="openCreate"],[onclick^="openManualCourse"],[onclick^="openDuplicate"],[onclick^="openProgrammingPart"],[onclick^="resourceAdd"]){--bt:#0f766e;--bt-soft:#f0fdfa;--bt-line:#99f6e4;--bt-ic:"+"}
+.btn:is([onclick^="save"],[onclick^="apply"],[onclick^="confirm"],[onclick^="submit"],[onclick^="commit"],[onclick^="use"],[onclick^="calendarConfirm"],[onclick^="runConfirm"],[onclick^="setAllClosing"]){--bt:#15803d;--bt-soft:#f0fdf4;--bt-line:#bbf7d0;--bt-ic:"✓"}
+.btn:is([onclick^="edit"],[onclick*="Editor"],[onclick^="openWork"],[onclick^="openStudentsSetup"],[onclick^="openNoteLabels"],[onclick^="changeActivityRubricLevels"],[onclick^="openCourseDetails"],[onclick^="openSessionNotes"],[onclick^="openIndividualNote"]){--bt:#b45309;--bt-soft:#fffbeb;--bt-line:#fde68a;--bt-ic:"✎"}
+.btn:is([onclick*="Config"],[onclick*="Setup"],[onclick*="Periods"],[onclick^="openSchoolCalendar"],[onclick^="setEqualWeights"],[onclick^="distribute"],[onclick^="propose"]){--bt:#475569;--bt-soft:#f8fafc;--bt-line:#cbd5e1;--bt-ic:"⚙"}
+.btn:is([onclick^="copy"]){--bt:#6d28d9;--bt-soft:#f5f3ff;--bt-line:#ddd6fe;--bt-ic:"⧉"}
+.btn:is([onclick^="generate"],[onclick*="Report"]){--bt:#7e22ce;--bt-soft:#faf5ff;--bt-line:#e9d5ff;--bt-ic:"▤"}
+.btn:is([onclick^="openRubricEval"],[onclick^="openRubricBank"],[onclick^="setAllRubLevels"]){--bt:#0f766e;--bt-soft:#ecfdf5;--bt-line:#a7f3d0;--bt-ic:"▦"}
+.btn:is([onclick^="createRecovery"]){--bt:#c2410c;--bt-soft:#fff7ed;--bt-line:#fed7aa;--bt-ic:"↻"}
+.btn:is([onclick^="undo"]){--bt:#334155;--bt-soft:#f1f5f9;--bt-line:#cbd5e1;--bt-ic:"↶"}
+.btn:is([onclick^="delete"],[onclick^="remove"],[onclick^="reset"],[onclick^="discard"],[onclick^="rubDelete"],[onclick*="Remove"],[onclick^="changeCourseLifecycle"]),.btn.danger{--bt:#b91c1c;--bt-soft:#fef2f2;--bt-line:#fecaca;--bt-ic:"✕"}
+.btn:is([onclick^="closeModal"],[onclick^="close"],[onclick^="cancel"],[onclick*="Cancel"],[onclick^="CL=null"]){--bt:#334155;--bt-soft:#f1f5f9;--bt-line:#cbd5e1;--bt-ic:"✕"}
+.btn:is([onclick^="setRubLevel"]){--bt:#64748b;--bt-soft:#f8fafc;--bt-line:#cbd5e1;--bt-ic:"⊘"}
+.btn[popovertarget]{--bt-ic:"ⓘ"}
+.btn[onclick^="openStudentsSetup"]{--bt-ic:"+"}
+.btn.rb-claude::before{content:none}
+.rub-choice .tiny,.rub-choice>div{font-weight:500}
+/* Botones que ya llevan su propia flecha o símbolo en el texto */
+.btn:is([onclick^="addSda"],[onclick^="addSession"],[onclick^="addActivity"],[onclick^="insertSessionAfter"],[onclick^="rubAdd"],[onclick^="ckAdd"],[onclick^="ckCustomAdd"],[onclick^="addCorrectionDraftItem"],[onclick^="undo"],[onclick^="goHome"],[onclick^="move"],[onclick*="Move("],[onclick^="rubricMove"],[onclick^="individualMove"],[onclick^="resourceMove"]){--bt-ic:none}
+/* Pestañas y conmutadores (evaluaciones, «Completar alumno»…): más grandes y la opción activa, rellena. */
+:is(.eval-mode,.eval-switch) .btn{font-weight:700;min-height:34px;padding:6px 14px;color:#1e3a8a;background:#f8fafc;border:1px solid #dbe3ef}
+:is(.eval-mode,.eval-switch) .btn:hover{background:#e0ecff}
+:is(.eval-mode,.eval-switch) .btn[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+/* Niveles de la rúbrica con el color de su banda (como el informe): verde, amarillo, naranja y rojo. */
+.rub-choice{--lv:#64748b;--lv-soft:#f8fafc;background:var(--lv-soft);border:1px solid color-mix(in srgb,var(--lv) 35%,#fff);border-top:6px solid var(--lv);border-radius:10px;text-align:left}
+.rub-choice>b:first-child{color:var(--lv);font-size:18px}
+.rub-choice:hover{background:color-mix(in srgb,var(--lv) 14%,#fff)}
+.rub-choice.selected{background:var(--lv);border-color:var(--lv);color:#fff;outline:3px solid color-mix(in srgb,var(--lv) 45%,#fff);outline-offset:1px}
+.rub-choice.selected>b:first-child,.rub-choice.selected .tiny{color:#fff}
 
 /* Capa web: barra de copias y diálogos propios. */
 .web-bar{position:relative;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 16px;font-size:13px;border-bottom:1px solid var(--line)}
@@ -587,8 +634,15 @@ Ejemplo: {"format":"cuaderno-rubrica","version":2,"name":"Exposición oral","des
     check(x.pagesPerExam===undefined||Number.isInteger(x.pagesPerExam)&&x.pagesPerExam>=1&&x.pagesPerExam<=60,'Corrección con Claude: páginas por examen no válidas.');
     check(x.instructions===undefined||text(x.instructions,5000),'Corrección con Claude: instrucciones demasiado largas.');
   }
+  // course.claudeLink = { nombres: boolean }: grupo conectado con Claude (catálogo). Con nombres, Claude ve
+  // también el nombre de cada código; sin ellos, solo los códigos.
+  function validateLink(c){
+    const l=c.claudeLink;if(l===undefined)return;
+    onlyKeys(l,['nombres'],'Conexión con Claude');
+    check(typeof l.nombres==='boolean','Conexión con Claude: «nombres» debe ser verdadero o falso.');
+  }
   function validateCourse(c){
-    validateCodes(c);validateExamReports(c);
+    validateCodes(c);validateExamReports(c);validateLink(c);
     (c.sdas||[]).forEach(sd=>(sd.sessions||[]).forEach(se=>(se.activities||[]).forEach(ac=>{if(object(ac))validateActivityConfig(ac)})));
   }
   // Tras borrar alumnado: se retira su código, pero el contador no retrocede.
@@ -694,6 +748,57 @@ Ejemplo: {"format":"cuaderno-rubrica","version":2,"name":"Exposición oral","des
       check(a.rubrica.huella===rubricFingerprint(a.rubrica.items),'Rúbrica: huella no coincide.');
     }
     return a;
+  }
+
+  // ---- Catálogo: actividades de los grupos conectados, para trabajar sin exámenes escaneados ----
+  // Lo escribe la app en la carpeta de intercambio (catalogo.json) cada vez que guarda. Solo entran los
+  // grupos con claudeLink; los nombres, solo si el grupo los comparte. Una actividad cuyo texto contiene un
+  // nombre del grupo (en grupos sin nombres) o cuyo identificador se repite no se incluye.
+  const INSTRUMENTS={rubric:'rubrica',checklist:'lista_de_cotejo'};
+  function catalogPlace(c,sd,se){
+    const named=(c.sdas||[]).filter(x=>/sda/i.test(String(x.id||''))),n=named.indexOf(sd),title=String(sd.title||'');
+    const bloque=n>=0&&!c.structure?'SDA '+(n+1)+': '+title:title;
+    const sesion=se.num!==undefined&&se.num!==''?'Sesión '+se.num+(se.title?': '+se.title:''):String(se.title||'');
+    return {bloque,sesion};
+  }
+  function buildCatalog(courses,generatedAt){
+    const grupos=[],omitted=[],uncoded={},seen=new Map();
+    for(const c of courses||[]){
+      if(!object(c)||!object(c.claudeLink)||c.archived===true)continue;
+      const nombres=c.claudeLink.nombres===true,codes=c.correctionCodes?.students||{};
+      const students=(c.students||[]).filter(st=>codes[st.id]);
+      uncoded[c.id]=(c.students||[]).length-students.length;
+      const alumnado=students.map(st=>({codigo:codes[st.id],...(nombres?{nombre:String(st.name||'').slice(0,200)}:{})})).sort((a,b)=>byCode(a.codigo,b.codigo));
+      const all=alumnado.map(x=>x.codigo),tokens=nombres?[]:nameTokens(c.students),actividades=[];
+      for(const sd of c.sdas||[])for(const se of sd.sessions||[])for(const ac of se.activities||[]){
+        try{
+          const data=validateActivityJson(buildActivityJson(c,ac,all,generatedAt));
+          if(tokens.length&&scanForNames(data,tokens).length){omitted.push({courseId:c.id,activityId:ac.id,reason:'nombres'});continue}
+          const entry={idActividad:data.idActividad,...catalogPlace(c,sd,se),instrumento:INSTRUMENTS[ac.instrument]||'otro',actividad:data};
+          if(seen.has(entry.idActividad)){seen.get(entry.idActividad).dup=true;omitted.push({courseId:c.id,activityId:ac.id,reason:'repetida'});continue}
+          seen.set(entry.idActividad,{entry,list:actividades,courseId:c.id,activityId:ac.id});actividades.push(entry);
+        }catch{omitted.push({courseId:c.id,activityId:ac.id,reason:'no válida'})}
+      }
+      grupos.push({idGrupo:folderId(String(c.id)),grupo:String(c.name||'').slice(0,500),materia:String(c.subject||c.name||'').slice(0,500),curso:String(c.level||'').slice(0,500),nombres,alumnado,actividades});
+    }
+    // Un identificador repetido (cursos copiados) sería ambiguo para Claude: no se incluye ninguna de las copias.
+    for(const x of seen.values())if(x.dup){x.list.splice(x.list.indexOf(x.entry),1);omitted.push({courseId:x.courseId,activityId:x.activityId,reason:'repetida'})}
+    return {catalog:{formato:'cuaderno-correccion-catalogo',version:1,generado:String(generatedAt),grupos},omitted,uncoded};
+  }
+  function validateCatalog(x){
+    onlyKeys(x,['formato','version','generado','grupos'],'catalogo.json');
+    check(x.formato==='cuaderno-correccion-catalogo'&&x.version===1&&Array.isArray(x.grupos)&&x.grupos.length<=500,'catalogo.json: formato no reconocido.');
+    const ids=new Set();
+    x.grupos.forEach(g=>{
+      onlyKeys(g,['idGrupo','grupo','materia','curso','nombres','alumnado','actividades'],'Grupo del catálogo');
+      check(SAFE_ID.test(g.idGrupo)&&text(g.grupo,500)&&text(g.materia,500)&&text(g.curso,500)&&typeof g.nombres==='boolean','Grupo del catálogo no válido.');
+      check(Array.isArray(g.alumnado)&&g.alumnado.length<=1000&&Array.isArray(g.actividades)&&g.actividades.length<=5000,'Grupo del catálogo no válido.');
+      g.alumnado.forEach(a=>{onlyKeys(a,['codigo','nombre'],'Alumno del catálogo');check(CODE.test(a.codigo)&&(a.nombre===undefined||g.nombres&&text(a.nombre,200)),'Alumno del catálogo no válido.')});
+      g.actividades.forEach(a=>{onlyKeys(a,['idActividad','bloque','sesion','instrumento','actividad'],'Actividad del catálogo');
+        check(SAFE_ID.test(a.idActividad)&&!ids.has(a.idActividad)&&text(a.bloque,600)&&text(a.sesion,600)&&['rubrica','lista_de_cotejo','otro'].includes(a.instrumento),'Actividad del catálogo no válida.');ids.add(a.idActividad);
+        validateActivityJson(a.actividad);check(a.actividad.idActividad===a.idActividad,'Actividad del catálogo no válida.')});
+    });
+    return x;
   }
 
   // ---- Propuestas de Claude ----
@@ -831,7 +936,7 @@ Ejemplo: {"format":"cuaderno-rubrica","version":2,"name":"Exposición oral","des
     check(STATES.includes(s.estado),'estado.json: estado no válido.');
     // Petición del docente para que Claude rehaga la corrección (opcional).
     check(s.peticion===undefined||object(s.peticion)&&text(s.peticion.texto,4000)&&s.peticion.texto.trim()&&text(s.peticion.fecha,40),'estado.json: petición no válida.');
-    check(Number.isInteger(s.paginas)&&s.paginas>=1&&s.paginas<=60&&text(s.actualizado,40),'estado.json: datos no válidos.');
+    check(Number.isInteger(s.paginas)&&s.paginas>=0&&s.paginas<=60&&text(s.actualizado,40),'estado.json: datos no válidos.');
     return s;
   }
 
@@ -956,7 +1061,7 @@ Ejemplo: {"format":"cuaderno-rubrica","version":2,"name":"Exposición oral","des
   // Escala para que el lado largo no supere MAX_SIDE (nunca amplía).
   function fitScale(width,height){return Math.min(1,MAX_SIDE/Math.max(width,height))}
 
-  return {FOLDER,MAX_SIDE,STATES,CODE,SAFE_ID,PAGE,hash,folderId,codeNumber,byCode,validateCodes,validateActivityConfig,validateCourse,cleanup,ensureCodes,studentOfCode,
+  return {FOLDER,MAX_SIDE,STATES,CODE,SAFE_ID,PAGE,hash,folderId,codeNumber,byCode,validateCodes,validateActivityConfig,validateCourse,validateLink,buildCatalog,validateCatalog,cleanup,ensureCodes,studentOfCode,
     nameTokens,findNames,scanForNames,plain,rubricItems,rowIndicators,rubricFingerprint,INDICATOR_STATES,validateDetails,validateRubricProposal,buildActivityJson,validateActivityJson,validateCorrection,validateReport,reportSummary,validateExamReports,validateState,jpegSize,validateJpeg,fitScale,footerPage,findNameLabel,maskFromLabel,templateMask,FALLBACK_MASK,nameText,matchStudent,splitExams,headerWords,headerSimilarity};
 });
 </script>
@@ -4007,7 +4112,7 @@ window.addEventListener('resize',fitGradebook);
 function shell(inner){
  refreshUndo();
  const c=course();setAccent(c);
- document.getElementById('app').innerHTML=`<div class="topbar"><button class="btn small" onclick="goHome()">← Materias</button><div class="brand">Evaluación</div><div class="top-title">${esc(c.name)}</div><button class="btn small no-print" onclick="openProgrammingPart()">Añadir parte de programación</button><button class="btn small no-print" onclick="exportAll()">Copia JSON</button></div>
+ document.getElementById('app').innerHTML=`<div class="topbar"><button class="btn small" onclick="goHome()">← Materias</button><div class="brand">Evaluación</div><div class="top-title">${esc(c.name)}</div><button class="btn small no-print" onclick="openProgrammingPart()">Añadir parte de programación</button>${typeof claudeTopButton==='function'?claudeTopButton():''}<button class="btn small no-print" onclick="exportAll()">Copia JSON</button></div>
  <div class="shell page-${pageSlug(c.ui.page)}"><aside class="side">${sideNav(c)}</aside>
  <main class="main"><div class="wrap">${c.archived===true?'<div class="notice">Materia archivada. Puedes consultarla y editarla; seguirá archivada hasta que la restaures desde Materias archivadas.</div>':''}${dailyBreadcrumb(c)}${programmingProgress(c)}${inner}</div></main></div>`;
 }
@@ -4862,9 +4967,12 @@ function editRubricName(aid,name){if(typeof name!=='string'||!name.trim()||name.
 function rubEdit(aid,i,k,v){const c=course(),ac=findActivity(c,aid)?.ac;if(!ac?.rubric?.rows?.[i]||!['label','weight','criterion','d10','d75','d5','d25'].includes(k)){alert('Campo de rúbrica no válido.');return Promise.resolve({ok:false})}if(k==='criterion'&&v!==''&&!rubricAllowedCriteria(c,ac).some(cr=>cr.code===v)){alert('Criterio no permitido en esta actividad y curso.');return Promise.resolve({ok:false})}if(k==='weight'){if(String(v).trim()===''||!Number.isFinite(Number(v))||Number(v)<0){restorePendingStatus();alert('El peso debe ser un número no negativo.');return Promise.resolve({ok:false})}v=Number(v)}EDIT_PENDING=false;return changeCourse(target=>{findActivity(target,aid).ac.rubric.rows[i][k]=v},'editar fila de rúbrica').then(result=>{if(!result.ok)openRubricEditor(aid);return result})}
 function rubAdd(aid){const ac=findActivity(course(),aid).ac;ac.rubric=ac.rubric||{rows:[]};ac.rubric.rows.push({id:uid('rub'),label:'Nuevo indicador',criterion:ac.criteria[0]||'',weight:1,levels:RubricContract.levels({d10:'Desempeño excelente',d75:'Desempeño adecuado',d5:'Desempeño básico',d25:'Desempeño insuficiente'})});const result=save();openRubricEditor(aid);return result}
 function rubDelete(aid,i){const c=course(),ac=findActivity(c,aid)?.ac,row=ac?.rubric?.rows?.[i];if(!ac||!row)return;const count=Object.entries(c.rubricScores).filter(([key,vals])=>key.split('|')[1]===aid&&Object.hasOwn(vals,row.id)).length;askConfirm(isChecklist(ac)?'Borrar ítem de la lista de cotejo':'Borrar indicador de rúbrica',`Se borrará ${isChecklist(ac)?'el ítem':'el indicador'} «${row.label}» y ${count} puntuaciones asociadas en esta evidencia. Las otras rúbricas y recuperaciones se conservarán.`,async()=>{const result=await changeCourse(target=>{findActivity(target,aid).ac.rubric.rows.splice(i,1);Object.entries(target.rubricScores).forEach(([key,vals])=>{if(key.split('|')[1]===aid)delete vals[row.id]})},'borrar el indicador');if(result.ok)openRubricEditor(aid)})}
+// Color de cada nivel según su puntuación, con las mismas bandas que el informe del alumno.
+const LEVEL_TONES=[[9,'#1e7b34','#e3f1e6'],[7,'#5b9e2d','#edf5e2'],[6,'#b88a00','#fbf2d6'],[5,'#e07a12','#fdecd9'],[2.5,'#cf4a1f','#fbe1d7'],[-Infinity,'#a3161b','#f6d8d8']];
+function levelTone(v){const t=LEVEL_TONES.find(x=>Number(v)>=x[0])||LEVEL_TONES[5];return `--lv:${t[1]};--lv-soft:${t[2]}`}
 function openRubricEval(stuid,aid){
  const c=course(),st=c.students.find(s=>s.id===stuid),ac=findActivity(c,aid).ac;const vals=c.rubricScores[rubKey(stuid,aid)]||{};
- const rows=(ac.rubric?.rows||[]).map(r=>{const raw=vals[r.id],selected=raw!==undefined&&raw!==null&&raw!=='';return `<div class="rubric-row" style="margin:12px 0"><div class="row"><b>${esc(r.label)}</b>${r.criterion&&ac.criteria.includes(r.criterion)?`<span class="pill">${esc(criterionLabel(c,r.criterion))}</span>`:'<span class="pill" style="background:#fef3c7;color:#92400e">Sin criterio: no cuenta</span>'}<span class="tiny">${selected?'Puntuación actual: '+fmt(Number(raw)):'Sin seleccionar'}</span><button class="btn small" aria-label="Sin seleccionar · ${esc(r.label)}" onclick="setRubLevel(${jsArg(stuid)},${jsArg(aid)},${jsArg(r.id)},null)">Sin seleccionar</button></div><div class="rub-levels" style="margin-top:6px">${RubricContract.levels(r).map(l=>`<button class="btn rub-choice ${selected&&Number(raw)===l.value?'selected':''}" aria-label="Nivel ${String(l.value).replace('.',',')} · ${esc(r.label)}" onclick="setRubLevel(${jsArg(stuid)},${jsArg(aid)},${jsArg(r.id)},${l.value})">${isChecklist(ac)&&l.label?`<b>${esc(l.label)}</b><div class="tiny">${String(l.value).replace('.',',')}</div>`:`<b>${String(l.value).replace('.',',')}</b>${l.label?`<div>${esc(l.label)}</div>`:''}<div class="tiny">${esc(l.description)}</div>`}</button>`).join('')}</div></div>`}).join('');
+ const rows=(ac.rubric?.rows||[]).map(r=>{const raw=vals[r.id],selected=raw!==undefined&&raw!==null&&raw!=='';return `<div class="rubric-row" style="margin:12px 0"><div class="row"><b>${esc(r.label)}</b>${r.criterion&&ac.criteria.includes(r.criterion)?`<span class="pill">${esc(criterionLabel(c,r.criterion))}</span>`:'<span class="pill" style="background:#fef3c7;color:#92400e">Sin criterio: no cuenta</span>'}<span class="tiny">${selected?'Puntuación actual: '+fmt(Number(raw)):'Sin seleccionar'}</span><button class="btn small" aria-label="Sin seleccionar · ${esc(r.label)}" onclick="setRubLevel(${jsArg(stuid)},${jsArg(aid)},${jsArg(r.id)},null)">Sin seleccionar</button></div><div class="rub-levels" style="margin-top:6px">${RubricContract.levels(r).map(l=>`<button class="btn rub-choice ${selected&&Number(raw)===l.value?'selected':''}" style="${levelTone(l.value)}" aria-label="Nivel ${String(l.value).replace('.',',')} · ${esc(r.label)}" onclick="setRubLevel(${jsArg(stuid)},${jsArg(aid)},${jsArg(r.id)},${l.value})">${isChecklist(ac)&&l.label?`<b>${esc(l.label)}</b><div class="tiny">${String(l.value).replace('.',',')}</div>`:`<b>${String(l.value).replace('.',',')}</b>${l.label?`<div>${esc(l.label)}</div>`:''}<div class="tiny">${esc(l.description)}</div>`}</button>`).join('')}</div></div>`}).join('');
  const inStudentMode=studentEvaluationView(c).mode==='student'&&c.ui.page==='Evaluar';if(inStudentMode)studentEvaluationView(c).studentId=stuid;
  const scores=ac.criteria.map(cr=>`<span class="pill"><b>${esc(criterionLabel(c,cr))}</b>&nbsp;${fmt(getGrade(c,stuid,ac,cr))}</span>`).join(' ');
  const index=c.students.findIndex(s=>s.id===stuid);
