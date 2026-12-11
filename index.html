@@ -12,7 +12,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cuaderno de evaluación</title>
-<!-- Versión web generada desde la versión de escritorio 1.10.7 -->
+<!-- Versión web generada desde la versión de escritorio 1.10.8 -->
 <style>
 :root{--accent:#2563eb;--bg:#f4f6f8;--card:#fff;--text:#172033;--muted:#657084;--line:#dfe4ea;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--shadow:0 8px 24px rgba(15,23,42,.08)}
 *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
@@ -606,7 +606,47 @@ Ejemplo: {"format":"cuaderno-rubrica","version":2,"name":"Exposición oral","des
  function fromCells(cells,fallbackName=''){const first=JSON.stringify((cells?.[0]||[]).map(cellText));if(first===JSON.stringify(headers)||first===JSON.stringify(legacyHeaders))return {data:fromTable(cells),notes:[]};return fromGrid(cells,fallbackName)}
  function detectDelimiter(text){const counts={'\t':0,';':0,',':0};let quoted=false;String(text??'').replace(/^﻿/,'').split(/\r\n|\r|\n/).filter(l=>l.trim()).slice(0,5).forEach(line=>{for(const ch of line){if(ch==='"')quoted=!quoted;else if(!quoted&&ch in counts)counts[ch]++}});const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];return best[1]?best[0]:','}
  function decodeText(bytes){try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{return new TextDecoder('windows-1252').decode(bytes)}}
- return {indicatorsFromText,validateIndicators,descriptors,headers,legacyHeaders,validate,template,external,fromActivity,validateBank,apply,table,fromTable,csv,instructions,clone,equalWeights,levels,validateLevels,fromGrid,fromCells,detectDelimiter,decodeText,headerScore};
+  // Rúbrica imprimible (HTML autónomo, sin scripts): escritorio la convierte en PDF y la web la abre para imprimir.
+ // Solo estructura pedagógica: nombre, descripción, filas, criterio, peso, indicadores y niveles.
+ const PRINT_BANDS=[{min:9,color:'#0f766e',soft:'#ccfbf1'},{min:7,color:'#15803d',soft:'#dcfce7'},{min:6,color:'#a16207',soft:'#fef9c3'},{min:5,color:'#c2410c',soft:'#ffedd5'},{min:0,color:'#b91c1c',soft:'#fee2e2'}];
+ const printBand=v=>PRINT_BANDS.find(b=>v>=b.min);
+ const pesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ const pnum=v=>Number(v).toLocaleString('es-ES',{maximumFractionDigits:2});
+ function printFileName(data,ext='pdf'){const name=String(data?.name||'rúbrica').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/\s+/g,' ').trim().slice(0,80)||'rúbrica';return 'Rúbrica - '+name+'.'+ext}
+ function printHtml(input,opts={}){
+  const data=validate(input),labels=opts.criteria&&typeof opts.criteria==='object'?opts.criteria:{};
+  const rows=data.rows.map(r=>({...r,levels:[...r.levels].sort((a,b)=>b.value-a.value)}));
+  const key=r=>r.levels.map(l=>l.value+'|'+l.label).join(';'),shared=rows.every(r=>key(r)===key(rows[0]));
+  const weights=rows.map(r=>r.weight).filter(w=>Number.isFinite(w)&&w>0),total=weights.reduce((a,b)=>a+b,0),showWeight=weights.length===rows.length&&new Set(weights).size>1;
+  const levelHead=l=>{const b=printBand(l.value);return `<span class="lv" style="background:${b.soft};color:${b.color};border-color:${b.color}">${pnum(l.value)}${l.label?` · ${pesc(l.label)}`:''}</span>`};
+  const rowHead=r=>{const crit=r.criterion?(labels[r.criterion]||r.criterion):'';return `<th scope="row" class="row-head"><b>${pesc(r.label)}</b>${crit||showWeight?`<div class="meta">${crit?`<span>Criterio ${pesc(crit)}</span>`:''}${showWeight?`<span>Peso ${pnum(r.weight/total*100)} %</span>`:''}</div>`:''}${r.indicadores?.length?`<div class="ind"><span>Qué se pide</span><ul>${r.indicadores.map(i=>`<li>${pesc(i.texto)}</li>`).join('')}</ul></div>`:''}</th>`};
+  const cell=(l,withHead)=>{const b=printBand(l.value);return `<td style="border-top:3px solid ${b.color}">${withHead?levelHead(l):''}<div class="desc">${pesc(l.description)||'<span class="empty">—</span>'}</div></td>`};
+  const table=shared?`<table><colgroup><col class="c-row">${rows[0].levels.map(()=>'<col>').join('')}</colgroup><thead><tr><th scope="col" class="corner">Aspecto</th>${rows[0].levels.map(l=>`<th scope="col">${levelHead(l)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${rowHead(r)}${r.levels.map(l=>cell(l,false)).join('')}</tr>`).join('')}</tbody></table>`
+   :`<table class="free"><tbody>${rows.map(r=>`<tr>${rowHead(r)}${r.levels.map(l=>cell(l,true)).join('')}</tr>`).join('')}</tbody></table>`;
+  const sub=[opts.subtitle,opts.date].filter(Boolean).map(pesc).join(' · ');
+  const notice=opts.web?`<div class="web-note">Para guardarla en PDF usa <b>Imprimir</b> (Ctrl+P) y elige «Guardar como PDF». Se imprime en horizontal.</div>`:'';
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pesc(printFileName(data,'').slice(0,-1))}</title><style>
+@page{size:A4 landscape;margin:12mm 11mm 14mm}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#13233d;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+.page{padding:0}header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #1d4ed8;padding-bottom:7px;margin-bottom:10px}
+h1{font-size:17pt;margin:0;color:#0f2a5c}.sub{color:#5b6b82;font-size:9.5pt;margin-top:2px}.tag{font-size:8.5pt;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.intro{margin:0 0 10px;color:#334155;white-space:pre-line}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}
+col.c-row{width:21%}thead th{background:#f1f5fb;padding:7px 6px;text-align:left;vertical-align:bottom;border-bottom:1px solid #cbd5e1}
+th.corner{font-size:9pt;color:#475569}
+td,tbody th{padding:7px 8px;vertical-align:top;border-bottom:1px solid #e2e8f0;border-left:1px solid #e2e8f0}
+tbody th{border-left:0;text-align:left;font-weight:400;background:#fafcff}
+tr{break-inside:avoid;page-break-inside:avoid}thead{display:table-header-group}
+.row-head b{display:block;font-size:10.5pt;color:#0f2a5c}.meta{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px;font-size:8.5pt;color:#5b6b82}.meta span{background:#eef2f8;border-radius:5px;padding:1px 6px}
+.ind{margin-top:6px;font-size:8.8pt;color:#334155}.ind>span{font-weight:700;font-size:8pt;color:#475569;text-transform:uppercase;letter-spacing:.04em}.ind ul{margin:2px 0 0;padding-left:15px}.ind li{margin:1px 0}
+.lv{display:inline-block;border:1px solid;border-radius:999px;padding:2px 9px;font-weight:800;font-size:9pt;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+td .lv{margin-bottom:4px}.desc{white-space:pre-line;line-height:1.35;font-size:9.6pt}.empty{color:#94a3b8}
+table.free td{width:auto}table.free th{width:21%}
+.web-note{margin:0 0 12px;padding:9px 12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:10pt}
+@media print{.web-note{display:none}}@media screen{body{padding:18px;max-width:1200px;margin:0 auto}}
+</style></head><body><div class="page">${notice}<header><div><h1>${pesc(data.name)}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div><span class="tag">Rúbrica de evaluación</span></header>${data.description?`<p class="intro">${pesc(data.description)}</p>`:''}${table}</div></body></html>`;
+ }
+ return {printHtml,printFileName,indicatorsFromText,validateIndicators,descriptors,headers,legacyHeaders,validate,template,external,fromActivity,validateBank,apply,table,fromTable,csv,instructions,clone,equalWeights,levels,validateLevels,fromGrid,fromCells,detectDelimiter,decodeText,headerScore};
 });
 </script>
 <script>/* correction-model.js */
@@ -1221,10 +1261,11 @@ function renderRubricMapping(){const d=RB_DRAFT,c=d.aid?course():null,ac=d.aid?f
 function rubricActivityHasScores(c,aid){return Object.entries(c.grades).some(([key,value])=>key.split('|')[1]===aid&&value!==''&&value!==null&&value!==undefined)||Object.entries(c.rubricScores).some(([key,values])=>key.split('|')[1]===aid&&Object.keys(values).length>0)}
 async function applyRubricDraft(confirmed=false){try{const d=RB_DRAFT,c=course(),ac=d?.aid?findActivity(c,d.aid)?.ac:null;if(!d||!ac||c.id!==d.courseId||APP.selectedCourseId!==d.courseId||d.before!==dataFingerprint(APP)||!indicatorInstrument(ac))throw Error('Los datos, curso o actividad cambiaron. Vuelve a previsualizar.');if(rubricActivityHasScores(c,d.aid))throw Error('Esta actividad ya está evaluada. Se bloquea la sustitución para conservar todas las notas y puntuaciones.');d.assignments=d.assignments.map((value,i)=>document.getElementById('rubricMap-'+i)?.value??value);const rubric=RubricContract.apply(d.template,d.assignments,rubricAllowedCriteria(c,ac).map(cr=>cr.code),uid,ac.rubric?.rows);if(ac.rubric?.rows?.length&&!confirmed){askConfirm('Sustituir rúbrica','Esta actividad ya tiene una rúbrica. ¿Quieres sustituirla? Se reemplazarán sus filas. No hay puntuaciones ni notas que puedan perderse.',()=>applyRubricDraft(true),()=>renderRubricMapping());return {ok:false,confirmation:true}}const result=await changeCourse(target=>{findActivity(target,d.aid).ac.rubric=rubric},'aplicar rúbrica');if(result.ok){RB_DRAFT=null;closeModal();if(d.fromClaude&&typeof correctionRubricApplied==='function')await correctionRubricApplied(d.aid)}return result}catch(e){alert('Las rúbricas no se han cambiado: '+e.message);return {ok:false,error:e.message}}}
 async function saveRubricDraftToBank(){const d=RB_DRAFT;if(!d||d.before!==dataFingerprint(APP)){alert('Los datos cambiaron. Vuelve a importar.');return {ok:false}}const result=await saveRubricTemplate(d.template,d.template.name);if(result.ok){d.before=dataFingerprint(APP);d.saved=true;document.getElementById('rubricDraftStatus').textContent='Plantilla guardada en el banco. Puedes aplicarla a la actividad sin volver a importar.'}return result}
-function openRubricExportActivity(aid){try{openRubricExport(RubricContract.fromActivity(findActivity(course(),aid).ac))}catch(e){alert(e.message)}}
+function openRubricExportActivity(aid){try{const c=course(),ac=findActivity(c,aid).ac;openRubricExport(RubricContract.fromActivity(ac),{subtitle:[c.name,ac.name].filter(Boolean).join(' · '),criteria:Object.fromEntries((ac.criteria||[]).map(code=>[code,criterionLabel(c,code)]))})}catch(e){alert(e.message)}}
 function openRubricExportBank(id){const t=getRubricBank().find(x=>x.id===id);if(t)openRubricExport(t)}
-function openRubricExport(template){RB_EXPORT=RubricContract.external(template);openModal(`<h2>Exportar rúbrica</h2><p>${esc(RB_EXPORT.name)}. Solo estructura pedagógica, sin alumnado, notas ni puntuaciones.</p><div class="toolbar"><button class="btn primary" onclick="exportRubricFormat('xlsx')">Excel (.xlsx)</button><button class="btn" onclick="exportRubricFormat('csv')">CSV</button><button class="btn" onclick="exportRubricFormat('json')">JSON</button><button class="btn" onclick="copyRubricJson()">Copiar JSON</button><button class="btn" onclick="closeModal()">Cerrar</button></div><div id="rubricExportStatus" role="status"></div>`)}
-async function exportRubricFormat(format){try{if(!RB_EXPORT)throw Error('Selecciona una rúbrica.');const data=RubricContract.validate(RB_EXPORT);if(format==='json')download('rubrica.json',JSON.stringify(data,null,2));else if(format==='csv')download('rubrica.csv',RubricContract.csv(data),'text/csv;charset=utf-8');else if(format==='xlsx'){const result=await window.desktopAPI.exportarRubricaExcel(data);if(!result?.ok)throw Error(result?.error||'No se confirmó Excel.');download('rubrica.xlsx',new Uint8Array(result.bytes),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}else throw Error('Formato desconocido.');return {ok:true}}catch(e){document.getElementById('rubricExportStatus').textContent='No se pudo exportar: '+e.message;return {ok:false,error:e.message}}}
+let RB_EXPORT_META={};
+function openRubricExport(template,meta={}){RB_EXPORT=RubricContract.external(template);RB_EXPORT_META=meta||{};openModal(`<h2>Exportar rúbrica</h2><p>${esc(RB_EXPORT.name)}. Solo estructura pedagógica, sin alumnado, notas ni puntuaciones.</p><div class="toolbar"><button class="btn primary" onclick="exportRubricFormat('pdf')">PDF</button><button class="btn" onclick="exportRubricFormat('xlsx')">Excel (.xlsx)</button><button class="btn" onclick="exportRubricFormat('csv')">CSV</button><button class="btn" onclick="exportRubricFormat('json')">JSON</button><button class="btn" onclick="copyRubricJson()">Copiar JSON</button><button class="btn" onclick="closeModal()">Cerrar</button></div><div id="rubricExportStatus" role="status"></div>`)}
+async function exportRubricFormat(format){try{if(!RB_EXPORT)throw Error('Selecciona una rúbrica.');const data=RubricContract.validate(RB_EXPORT);if(format==='json')download('rubrica.json',JSON.stringify(data,null,2));else if(format==='csv')download('rubrica.csv',RubricContract.csv(data),'text/csv;charset=utf-8');else if(format==='pdf'){const status=document.getElementById('rubricExportStatus');if(status)status.textContent='Generando PDF…';const result=await window.desktopAPI.exportarRubricaPdf(data,{subtitle:RB_EXPORT_META.subtitle||'',criteria:RB_EXPORT_META.criteria||{},date:new Date().toLocaleDateString('es-ES')});if(!result?.ok)throw Error(result?.error||'No se pudo generar el PDF.');if(result.opened||result.downloaded){if(status)status.textContent=result.opened?'Rúbrica abierta en otra pestaña: usa Imprimir y «Guardar como PDF».':'Se ha descargado la rúbrica: ábrela e imprímela como PDF.';return {ok:true,web:true}}download(result.fileName||'rubrica.pdf',new Uint8Array(result.bytes),'application/pdf');if(status)status.textContent='PDF descargado: '+(result.fileName||'rubrica.pdf')+'.'}else if(format==='xlsx'){const result=await window.desktopAPI.exportarRubricaExcel(data);if(!result?.ok)throw Error(result?.error||'No se confirmó Excel.');download('rubrica.xlsx',new Uint8Array(result.bytes),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}else throw Error('Formato desconocido.');return {ok:true}}catch(e){document.getElementById('rubricExportStatus').textContent='No se pudo exportar: '+e.message;return {ok:false,error:e.message}}}
 async function copyRubricJson(){try{await navigator.clipboard.writeText(JSON.stringify(RubricContract.validate(RB_EXPORT),null,2));document.getElementById('rubricExportStatus').textContent='JSON copiado.';return {ok:true}}catch(e){document.getElementById('rubricExportStatus').innerHTML=`<p>Copia manualmente:</p><textarea aria-label="JSON para copiar">${esc(JSON.stringify(RB_EXPORT,null,2))}</textarea>`;return {ok:false}}}
 </script>
 <script>/* individual-model.js */
@@ -3593,6 +3634,7 @@ Object.assign(api,{
    return {ok:true,bytes:Array.from(Z.buildZip(entries)),fileName:`${clean(first.course.name)||'materia'} - informes - ${clean(first.evaluation.label)||'evaluación'} - ${first.generatedOn}.zip`,count:entries.length};
   }catch(e){return fail(e)}
  },
+ exportarRubricaPdf:async(data,opts)=>{try{const R=window.RubricContract;return openReport(R.printHtml(data,{...(opts||{}),web:true}),R.printFileName(data,'html'))}catch(e){return fail(e)}},
  cancelarInformes:async()=>{cancelled=true;return {ok:true}},
  alProgresoInforme:callback=>{listeners.add(callback);return ()=>listeners.delete(callback)}
 });
