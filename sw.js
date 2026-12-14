@@ -1,5 +1,5 @@
 /* Modo sin conexión: guarda en caché únicamente los archivos de la aplicación, nunca datos. */
-const CACHE = 'cuaderno-1.10.8-tut1796989058';
+const CACHE = 'cuaderno-1.10.9-tut1797251562';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
