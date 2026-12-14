@@ -37,6 +37,12 @@ IMPORTANTE: si vuelves a generar index.html desde la versión de escritorio, el 
 Después de regenerar, ejecuta en esta carpeta:  python3 tutorial/aplicar-tutorial.py
 (lo vuelve a insertar sin duplicarlo y renueva la caché de sw.js). Luego sube los cambios.
 
+CORRECCIÓN CON IA (OPCIONAL, DESACTIVADA POR DEFECTO)
+Cada docente la activa en «Copias». La app no se conecta a ninguna IA: descarga un PDF con los nombres tapados y unas
+instrucciones, y se pega la respuesta. No incluye OCR (los exámenes sin la cabecera de la app se asignan a mano) ni el
+conector de Claude Desktop. Las páginas se guardan solo en el navegador, fuera de las copias JSON.
+La carpeta vendor/ (jsQR y pdf.js, con sus licencias) hay que subirla con el resto.
+
 LISTA DE COTEJO CON ÍTEMS
 Desde la versión de escritorio 1.7.3 la lista de cotejo con ítems y escalas forma parte del código
 de escritorio, así que se conserva al regenerar index.html desde escritorio.

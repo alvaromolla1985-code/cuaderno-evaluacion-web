@@ -126,6 +126,11 @@ const PAGES = {
       `${T('Exportar materia')} / ${T('Importar copia de materia')}: copia solo esta materia; al importarla se añade como materia independiente.`],
     note: [`<strong>Cuidado:</strong> aquí ${T('Restaurar esta materia')} y ${T('Restaurar toda la app')} significan <strong>vaciar</strong> (borrar), no recuperar una copia. Guarda una copia antes.`] }
 };
+// Corrección con IA: solo si la app la trae (llega con npm run update:web).
+if (typeof aiEnabled === 'function') {
+  PAGES.Evaluar.steps.push(`Si activas la corrección con IA (en ${T('Copias')}), el botón ${T('Corrección con IA')} prepara los exámenes escaneados para la IA que elijas y luego revisas y validas su propuesta. Dentro de esa ventana, «Cómo se usa» explica cada paso.`);
+  PAGES.Copias.steps.push(`${T('Corrección con IA activada')}: muestra el botón en Evaluar. Los exámenes preparados se guardan solo en este navegador, fuera de las copias; bórralos aquí cuando termines.`);
+}
 function pageHelpHtml(h){
   return `<p>${h.what}</p><h3>Cómo se usa</h3><ol>${h.steps.map(s => `<li>${s}</li>`).join('')}</ol>${h.note && h.note.length ? `<h3>Ten en cuenta</h3><ul>${h.note.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}`;
 }
