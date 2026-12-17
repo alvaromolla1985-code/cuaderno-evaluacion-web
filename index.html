@@ -6029,7 +6029,7 @@ W.modules = W.modules || {};
 
 </script>
 <script>/* data-store.js: validateData */
-(function(){const {validateBank,validateLevels}=RubricContract;
+(function(){const {validateBank,validateLevels,validateIndicators}=RubricContract;
 function validateData(data) {
   const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const requireValue = (valid, label) => { if (!valid) throw new Error(`Datos no válidos: ${label}`); };
